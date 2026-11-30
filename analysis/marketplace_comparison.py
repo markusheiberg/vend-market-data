@@ -184,6 +184,7 @@ def trends_rows(trends):
 def kpi_rows(kpis):
     section_of = {"arpl": "homes_arpa", "arpa_residential_for_sale": "homes_arpa",
                   "arpa_total": "homes_arpa", "published_listings": "hemnet_booli_content",
+                  "paid_listings": "hemnet_booli_content",
                   "naa_total": "finn_hjem_content", "naa_residential_for_sale": "finn_hjem_content",
                   "arpa_mobility": "cars_arpa", "ads_mobility": "cars_arpa"}
     out = []
@@ -191,7 +192,10 @@ def kpi_rows(kpis):
         section = section_of.get(r["metric"])
         if section is None:
             section = "cars_arpa" if "mobility" in r["metric"] else "homes_arpa"
-        series = "_".join(x for x in (r["company"].lower().replace(" ", "_"), r.get("segment", "")) if x)
+        # The segment text names the definition (e.g. ARPL per PUBLISHED vs per PAID
+        # listing, Vend's restated bases), so it is part of the series: a chart
+        # must never join two definitions into one line.
+        series = f"{r['company']}: {r.get('segment', '')}".strip(": ")
         note = "; ".join(x for x in (r.get("note", ""),
                                      f"YoY {r['yoy_pct']}%" if r.get("yoy_pct") else "") if x)
         out.append(row(section=section, country=r.get("country", ""), site=r.get("site", ""),
