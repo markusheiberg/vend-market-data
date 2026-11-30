@@ -1,6 +1,6 @@
 # Vend market digest
 
-Generated 2026-11-30 17:19 UTC. Data up to **2026-11-29**.
+Generated 2026-11-30 17:43 UTC. Data up to **2026-11-29**.
 Read `CATALOG.md` for what each series means and `events.csv` before trusting a jump.
 
 ## Series with no value today
@@ -93,3 +93,4 @@ None.
 - **E12** 2026-09-02→ongoing · leboncoin.fr mobility_cars · info: DataDome blocks the scraper and robots.txt disallows the path. Only two manual observations exist; the series is not tracked.
 - **E19** 2026-11-09→2026-11-18 · * * · info: vend-market-data build failed on all 10 scheduled runs 2026-11-09 to 11-18: package_table() raised on a blank package_share value from finn-mobility-packages week 2026-11-09 (finn 0/0/0 after finn refused every ad fetch with 403). facts/ and digest/ stayed at data up to 2026-11-07. Fixed 2026-11-19 (7b65649); rebuilt to data up to 2026-11-18 after the upstream zero rows were deleted.
 - **E20** 2026-11-09→2026-11-15 · * mobility_cars · info: No Tradera vs Blocket private car census for the week of 2026-11-09: on 2026-11-15 22:59 UTC tradera.com answered the census's first request with 403 four times and the run wrote nothing. One-off in 30 days; vend-scraper-v2 read Tradera normally the same night. Not recoverable: the census is a point-in-time snapshot. finn-mobility-packages health.md now flags a missed census.
+- **E21** 2026-11-02→2026-11-16 · finn.no real_estate_* · info: finn.no real estate counts NULL for 15 nights (used homes, new builds, real_estate_other): every /realestate/ search URL loaded with no count on it, 14 of 14 URLs each night, while finn cars, other mobility and jobs parsed normally in the same run. Most likely finn blocking our Cloud Run egress on /realestate/: the homes package crawl got HTTP 403 on that same search URL on 11-08 and 11-15. Recovered by itself on 11-17 with no code change. Not recoverable (finn shows only today's stock); weeks 11-02 and 11-09 have no weekly value.
