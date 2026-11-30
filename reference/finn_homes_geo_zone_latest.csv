@@ -1,24 +1,24 @@
 geo_zone,zone_description,price_bracket,large_count,medium_count,small_count,total_count,distinct_postal_codes
-Geo 1,Deler av Nord-Norge,LAV,8,4,4,16,15
-Geo 1,Deler av Nord-Norge,UNDER,109,34,44,187,108
-Geo 1,Deler av Nord-Norge,VANLIG,286,91,22,399,131
-Geo 1,Deler av Nord-Norge,OVER,99,36,8,143,77
-Geo 1,Deler av Nord-Norge,HOY,160,50,8,218,81
-Geo 2,Mindre byer og steder,LAV,234,81,71,386,252
-Geo 2,Mindre byer og steder,UNDER,938,206,65,1209,540
-Geo 2,Mindre byer og steder,VANLIG,1581,497,86,2164,745
-Geo 2,Mindre byer og steder,OVER,683,234,38,955,460
-Geo 2,Mindre byer og steder,HOY,1096,372,38,1506,570
+Geo 1,Deler av Nord-Norge,LAV,10,3,4,17,15
+Geo 1,Deler av Nord-Norge,UNDER,106,33,43,182,105
+Geo 1,Deler av Nord-Norge,VANLIG,288,88,22,398,132
+Geo 1,Deler av Nord-Norge,OVER,95,33,7,135,71
+Geo 1,Deler av Nord-Norge,HOY,158,46,8,212,82
+Geo 2,Mindre byer og steder,LAV,229,79,71,379,245
+Geo 2,Mindre byer og steder,UNDER,917,198,67,1182,522
+Geo 2,Mindre byer og steder,VANLIG,1540,466,85,2091,736
+Geo 2,Mindre byer og steder,OVER,659,235,38,932,456
+Geo 2,Mindre byer og steder,HOY,1042,353,37,1432,567
 Geo 2,Mindre byer og steder,UNKNOWN,0,0,1,1,1
-Geo 3,Større byer og Østlandet,LAV,155,74,29,258,139
-Geo 3,Større byer og Østlandet,UNDER,920,453,12,1385,424
-Geo 3,Større byer og Østlandet,VANLIG,2128,997,28,3153,706
-Geo 3,Større byer og Østlandet,OVER,1032,557,13,1602,592
-Geo 3,Større byer og Østlandet,HOY,2167,1262,39,3468,756
+Geo 3,Større byer og Østlandet,LAV,152,73,29,254,144
+Geo 3,Større byer og Østlandet,UNDER,908,441,15,1364,414
+Geo 3,Større byer og Østlandet,VANLIG,2034,966,27,3027,682
+Geo 3,Større byer og Østlandet,OVER,971,522,14,1507,577
+Geo 3,Større byer og Østlandet,HOY,2035,1190,39,3264,741
 Geo 3,Større byer og Østlandet,UNKNOWN,0,1,0,1,1
-Geo 4,"Oslo, Asker og Bærum",LAV,38,47,173,258,74
-Geo 4,"Oslo, Asker og Bærum",UNDER,68,57,3,128,69
-Geo 4,"Oslo, Asker og Bærum",VANLIG,682,712,12,1406,344
-Geo 4,"Oslo, Asker og Bærum",OVER,291,341,3,635,237
-Geo 4,"Oslo, Asker og Bærum",HOY,511,661,9,1181,276
-UNKNOWN,,UNKNOWN,3,3,0,6,2
+Geo 4,"Oslo, Asker og Bærum",LAV,36,48,175,259,75
+Geo 4,"Oslo, Asker og Bærum",UNDER,68,56,1,125,67
+Geo 4,"Oslo, Asker og Bærum",VANLIG,660,657,14,1331,343
+Geo 4,"Oslo, Asker og Bærum",OVER,268,323,4,595,235
+Geo 4,"Oslo, Asker og Bærum",HOY,498,617,8,1123,267
+UNKNOWN,,UNKNOWN,3,5,0,8,2
