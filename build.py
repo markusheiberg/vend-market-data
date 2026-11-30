@@ -375,11 +375,15 @@ def apply_exclusions(rows: list[dict], events: list[dict], metric_key="metric") 
 # Same thresholds as the BigQuery weekly_avg view: a stock needs 2 clean days in
 # the week, a flow 4, or the week is left out rather than averaged from a scrap.
 MIN_DAYS = {"listings": 2, "new_listings": 4}
-# Lean on purpose: every column is repeated ~10k times, and the file has to fit
-# whole in a project. grain is always weekly; quality_flag and source live in
-# facts/listings.csv for anyone who needs them.
+# Lean on purpose: every column is repeated ~3k times, and the file has to fit
+# whole in a project. grain is always weekly and source lives in
+# facts/listings.csv. quality_flag is KEPT, though it was once left out the same
+# way: weekly-grain rows pass through with their flags (exclude:E02/E09 package
+# glitches, interpolated bilinfo weeks), and a reader holding only this file
+# could not tell a glitch from a value. Blank on every daily mean, which is
+# built from clean days only, so it costs ~2% (measured 2026-11-30: +4.7 KB).
 WEEKLY_COLS = ["date", "country", "site", "vertical", "segment", "package", "metric",
-               "value", "unit", "is_sample", "valid_days"]
+               "value", "unit", "is_sample", "quality_flag", "valid_days"]
 
 
 def weekly_rollup(listings: list[dict]) -> list[dict]:

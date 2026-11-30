@@ -11,9 +11,9 @@ a source file as a filterable Excel table, unchanged.
 The wide sheets apply the catalog's trend rules visibly rather than silently:
 
   * exclude:E## values are BLANKED and the cell tinted grey, with the event id
-    in a cell comment. listings_weekly.csv has no quality_flag column, so the
-    weekly-grain rows E02 and E09 cover would otherwise show their glitch
-    values unmarked; the flags are looked up from listings.csv.
+    in a cell comment. Flags are read from listings.csv, the one place every
+    row carries one (listings_weekly.csv has had the column only since
+    2026-11-30, when it was added for exactly these E02 and E09 rows).
   * outlier (daily only) keeps the raw value, tinted orange: the upstream filter
     blanked it, and on a trending series it may be genuine (E16).
   * interpolated (bilinfo) keeps the value, tinted blue: fine for trends.
@@ -183,7 +183,7 @@ def wide_sheet(wb, title, intro, cells, dates, flags):
 
 
 def weekly(wb, listings, weekly_rows):
-    # quality flags live only in listings.csv; weekly-grain rows are copied as-is
+    # flags from listings.csv: the canonical copy, and present in every build
     flag_of = {}
     for row in listings:
         if row["grain"] == "weekly" and row["quality_flag"]:

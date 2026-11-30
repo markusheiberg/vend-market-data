@@ -101,6 +101,13 @@ class BuildTest(unittest.TestCase):
         self.assertEqual(blk[-1]["valid_days"], "3")    # Mon Oct 5-7 clean, Oct 8 flagged
         # weekly package rows pass through
         self.assertTrue(any(r["metric"] == "package_share" for r in weekly))
+        # ...WITH their flags: the E02 glitch weeks must be marked here too, or a
+        # reader holding only this file takes them for real values
+        blk_pkg = [r for r in weekly if r["site"] == "blocket.se"
+                   and r["metric"] == "package_share" and r["date"] == "2026-05-11"]
+        self.assertTrue(blk_pkg and all(r["quality_flag"] == "exclude:E02" for r in blk_pkg))
+        # daily means come from clean days only, so they never carry a flag
+        self.assertTrue(all(r["quality_flag"] == "" for r in weekly if r["valid_days"]))
 
     def test_bilinfo_interpolation_and_implied_flows(self):
         _write(self.src / "vend-scraper-v2/data/bilinfo_weekly.csv",
