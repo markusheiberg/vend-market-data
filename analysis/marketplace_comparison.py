@@ -5,17 +5,17 @@ Sections (column `section`), in the order of the storyline:
   1 hemnet_booli_content    hemnet stock + new listings (weekly, ours) and Hemnet's
                             reported published listings (quarterly). Booli: no data,
                             see NOTE rows
-  2 hemnet_booli_trends     Google Trends hemnet, booli: each on its OWN scale, 5y weekly,
-                            yearly means and a 2022=100 index
+  2 hemnet_booli_trends     Google Trends booli vs hemnet (one compare request), 5y weekly:
+                            relative values, share of pair, yearly means, 2022=100 index
   3 finn_hjem_content       finn.no used homes vs hjem.no stock (weekly) + hjem/finn ratio
-  4 finn_hjem_trends        Google Trends finn bolig, hjem.no, each on its own scale
+  4 finn_hjem_trends        Google Trends finn bolig vs hjem.no (one compare request)
   5 homes_arpa              Hemnet ARPL (SEK) vs finn residential-for-sale ARPA (NOK),
                             quarterly as reported; finn homes package mix (weekly, ours)
   6 se_cars_content         Swedish cars: tradera vs blocket, dealer and private
                             (weekly, ours) + tradera/blocket ratios
   7 cars_arpa               Vend-reported mobility ARPA where stated; blocket dealer
                             package mix (weekly, ours)
-  8 cars_trends             Google Trends blocket, tradera, each on its own scale
+  8 cars_trends             Google Trends blocket vs tradera (one compare request)
 
 Every row says where it came from (`source`) and carries any caveat (`note`,
 `quality_flag`). Rows flagged exclude:E## are kept but have value blank, the same
@@ -28,8 +28,8 @@ Inputs (defaults relative to the repo root):
   --kpis    reported KPI CSV           reference/reported_kpis.csv (from filings)
 
 Google Trends weeks start on Sunday; they are shifted +1 day to the Monday so
-they line up with our weeks. Every term is its own Trends request, so a value is
-relative to that term's own peak week: compare shapes, never sizes.
+they line up with our weeks. Each pair is one Trends compare request, so its two
+terms are relative to each other; values never compare across pairs.
 
     python analysis/marketplace_comparison.py --trends ../vend-scraper-v2/data/google_trends.csv
 """
@@ -58,21 +58,18 @@ NOTES = {
         "USED homes only (is_new_property=false); NULL 2026-11-02..16 (E21)",
 }
 
-# One term per Trends request: each value is relative to THAT term's own peak
-# week (=100). Lines compare shapes over time, never sizes (requested 2026-11-30:
-# no shared scale). comparison id -> (section, pair label, order within the pair).
-TREND_TERMS = {
-    "hemnet": ("hemnet_booli_trends", "hemnet_vs_booli", 1),
-    "booli": ("hemnet_booli_trends", "hemnet_vs_booli", 2),
-    "blocket": ("cars_trends", "blocket_vs_tradera", 1),
-    "tradera": ("cars_trends", "blocket_vs_tradera", 2),
-    "finn_bolig": ("finn_hjem_trends", "finn_bolig_vs_hjem", 1),
-    "hjem_no": ("finn_hjem_trends", "finn_bolig_vs_hjem", 2),
+# One Trends request per PAIR (Trends' compare function): the two terms are
+# relative to each other, the pair's higher peak week = 100. Values compare
+# within a pair, never across pairs. comparison id -> section, in storyline order.
+TREND_PAIRS = {
+    "booli_vs_hemnet": "hemnet_booli_trends",
+    "blocket_vs_tradera": "cars_trends",
+    "finn_bolig_vs_hjem": "finn_hjem_trends",
 }
-TREND_NOTE = "own scale: this term's peak week = 100; compare shape, not size"
+TREND_NOTE = "relative to the other term of this pair (pair's higher peak week = 100)"
 TREND_NOTES = {
-    "hjem_no": TREND_NOTE + "; low search volume, so single weeks spike and zeros are "
-               "below Google's reporting threshold",
+    "finn_bolig_vs_hjem": TREND_NOTE + "; hjem.no is small next to finn bolig and often "
+                          "below Google's reporting threshold (reads 0)",
 }
 INDEX_BASE_YEAR = 2022
 # Below this yearly mean the base year is noise, not a level: hjem.no's 2022 mean
@@ -158,37 +155,55 @@ def weekly_rows(weekly):
 
 def trends_rows(trends):
     out = []
-    by_term_year = defaultdict(list)
+    weekly = defaultdict(dict)            # (comp, monday) -> {term: value}
+    meta = {}
     for r in trends:
         comp = r["comparison"]
-        if comp not in TREND_TERMS:
+        if comp not in TREND_PAIRS:
             continue
-        section, pair, _ = TREND_TERMS[comp]
         sunday = dt.date.fromisoformat(r["week_start"])
         monday = (sunday + dt.timedelta(days=1)).isoformat()
         partial = str(r.get("is_partial", "")).lower() in ("true", "1")
-        series = f"{pair}:{r['term']}"
-        out.append(row(section=section, country=GEO_COUNTRY.get(r["geo"], r["geo"]),
-                       site="google_trends", series=series, metric="search_interest",
-                       freq="weekly", date=monday, value=r["value"], unit="index_own_peak_100",
-                       source=f"Google Trends {r.get('timeframe', '')} fetched {r.get('fetched_at', '')[:10]}",
-                       quality_flag="partial_week" if partial else "",
-                       note=TREND_NOTES.get(comp, TREND_NOTE)))
-        if not partial:
-            by_term_year[(section, r["geo"], series, sunday.year)].append(int(r["value"]))
-    # Yearly means, plus the same rebased to INDEX_BASE_YEAR = 100: the index puts
-    # two own-scale terms on a comparable trajectory without implying their sizes.
-    years = sorted({k[3] for k in by_term_year})
-    means = {k: sum(v) / len(v) for k, v in by_term_year.items()}
-    for (section, geo, series, year), m in sorted(means.items()):
-        partial_year = year in (years[0], years[-1])
-        n = len(by_term_year[(section, geo, series, year)])
-        out.append(row(section=section, country=geo, site="google_trends", series=series,
-                       metric="search_interest_year_mean", freq="yearly", date=f"{year}-01-01",
-                       value=round(m, 2), unit="index_own_peak_100",
-                       source="derived from Google Trends weekly",
-                       quality_flag="partial_year" if partial_year else "", note=f"{n} full weeks"))
-        base = means.get((section, geo, series, INDEX_BASE_YEAR))
+        weekly[(comp, monday)][r["term"]] = int(r["value"])
+        meta[(comp, monday)] = (r["geo"], partial, sunday.year,
+                                f"Google Trends {r.get('timeframe', '')} fetched {r.get('fetched_at', '')[:10]}")
+
+    by_year = defaultdict(list)            # (comp, term, year) -> values
+    share_year = defaultdict(lambda: [0, 0])  # (comp, term, year) -> [term sum, pair sum]
+    for (comp, monday), vals in sorted(weekly.items()):
+        geo, partial, year, source = meta[(comp, monday)]
+        section, total = TREND_PAIRS[comp], sum(vals.values())
+        flag = "partial_week" if partial else ""
+        for term, v in vals.items():
+            series = f"{comp}:{term}"
+            common = dict(section=section, country=geo, site="google_trends", series=series,
+                          freq="weekly", date=monday, source=source, quality_flag=flag)
+            out.append(row(metric="search_interest", value=v, unit="index_pair_peak_100",
+                           note=TREND_NOTES.get(comp, TREND_NOTE), **common))
+            out.append(row(metric="share_of_pair", value=round(100 * v / total, 1) if total else "",
+                           unit="pct", note="this term / (both terms) that week; blank when both are 0",
+                           **common))
+            if not partial:
+                by_year[(comp, term, year)].append(v)
+                share_year[(comp, term, year)][0] += v
+                share_year[(comp, term, year)][1] += total
+
+    years = sorted({k[2] for k in by_year})
+    means = {k: sum(v) / len(v) for k, v in by_year.items()}
+    for (comp, term, year), m in sorted(means.items()):
+        section, geo = TREND_PAIRS[comp], next(g for (c, _), (g, *_r) in meta.items() if c == comp)
+        series = f"{comp}:{term}"
+        flag = "partial_year" if year in (years[0], years[-1]) else ""
+        n = len(by_year[(comp, term, year)])
+        common = dict(section=section, country=geo, site="google_trends", series=series,
+                      freq="yearly", date=f"{year}-01-01", source="derived from Google Trends weekly",
+                      quality_flag=flag)
+        out.append(row(metric="search_interest_year_mean", value=round(m, 2),
+                       unit="index_pair_peak_100", note=f"{n} full weeks", **common))
+        t, pair_total = share_year[(comp, term, year)]
+        out.append(row(metric="share_of_pair_year", value=round(100 * t / pair_total, 1) if pair_total else "",
+                       unit="pct", note="sum of this term / sum of both terms over the year", **common))
+        base = means.get((comp, term, INDEX_BASE_YEAR))
         if base is not None and base < INDEX_MIN_BASE:
             if year == INDEX_BASE_YEAR:
                 out.append(row(section=section, country=geo, site="google_trends", series=series,
@@ -197,13 +212,9 @@ def trends_rows(trends):
                                note=f"no index: {INDEX_BASE_YEAR} mean is {base:.2f}, too little "
                                     f"search volume to be a base (needs >= {INDEX_MIN_BASE})"))
         elif base:
-            out.append(row(section=section, country=geo, site="google_trends", series=series,
-                           metric=f"search_interest_index_{INDEX_BASE_YEAR}", freq="yearly",
-                           date=f"{year}-01-01", value=round(100 * m / base, 1),
+            out.append(row(metric=f"search_interest_index_{INDEX_BASE_YEAR}", value=round(100 * m / base, 1),
                            unit=f"index_{INDEX_BASE_YEAR}=100",
-                           source="derived from Google Trends weekly",
-                           quality_flag="partial_year" if partial_year else "",
-                           note=f"yearly mean / {INDEX_BASE_YEAR} mean x 100: trajectory, not size"))
+                           note=f"yearly mean / {INDEX_BASE_YEAR} mean x 100", **common))
     return out
 
 
