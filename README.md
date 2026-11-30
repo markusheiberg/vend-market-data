@@ -8,6 +8,11 @@ Start with [`digest/latest.md`](digest/latest.md). [`CATALOG.md`](CATALOG.md)
 explains every file and column. [`events.csv`](events.csv) lists every known
 outage, glitch and methodology break.
 
+**In Excel:** [`vend_market_data_latest.xlsx`](https://github.com/markusheiberg/vend-market-data/releases/download/workbook-latest/vend_market_data_latest.xlsx)
+holds all of it in one workbook (README sheet first, then Weekly), rebuilt after
+each morning's build by `build_workbook.py`; dated copies are on the
+[`workbook-latest`](https://github.com/markusheiberg/vend-market-data/releases/tag/workbook-latest) release.
+
 ## Using it from a Claude Cowork project
 
 Connect this repo (GitHub connector) or a synced copy of it as the project's

@@ -79,3 +79,33 @@ jobs:
       - name: Diff (branch run, not committed)
         if: github.ref != 'refs/heads/main'
         run: git status --short
+
+      # The combined Excel (build_workbook.py), from the facts just committed.
+      # Deliberately AFTER the commit: a workbook failure fails the run visibly
+      # but cannot cost the day's data. Built on branch runs too, so a change to
+      # it is tested before main; only main publishes.
+      - name: Build combined workbook
+        id: wb
+        run: |
+          set -euo pipefail
+          pip install --quiet openpyxl
+          OUT="vend_market_data_$(date -u '+%Y-%m-%d').xlsx"
+          python build_workbook.py --out "$OUT"
+          echo "out=$OUT" >> "$GITHUB_OUTPUT"
+
+      # Rolling release, as vend-scraper-v2 publishes market_data.xlsx: one stable
+      # link (vend_market_data_latest.xlsx) plus a dated copy per day.
+      - name: Publish workbook to rolling release
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          OUT="${{ steps.wb.outputs.out }}"
+          gh release view workbook-latest >/dev/null 2>&1 || \
+            gh release create workbook-latest \
+              --title "Latest combined workbook" \
+              --notes "vend_market_data_latest.xlsx: everything in facts/, reference/ and events.csv as one Excel, rebuilt each morning by build.yml. Dated copies alongside."
+          cp "$OUT" vend_market_data_latest.xlsx
+          gh release upload workbook-latest "$OUT" vend_market_data_latest.xlsx --clobber
+          echo "Published $OUT and vend_market_data_latest.xlsx to release workbook-latest"
