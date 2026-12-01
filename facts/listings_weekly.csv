@@ -3186,6 +3186,13 @@ date,country,site,vertical,segment,package,metric,value,unit,is_sample,quality_f
 2026-11-23,DK,bilhandel.dk,mobility_cars,private,,listings,2109,listings,0,,2
 2026-11-23,SE,blocket.se,mobility_cars,dealer,,listings,134137.4,listings,0,,7
 2026-11-23,SE,blocket.se,mobility_cars,dealer,,new_listings,4607.3,listings,0,,7
+2026-11-23,SE,blocket.se,mobility_cars,dealer,,sample_fraction,0.1,fraction,0,,
+2026-11-23,SE,blocket.se,mobility_cars,dealer,basis,package_sample_count,9381,sampled_listings,1,,
+2026-11-23,SE,blocket.se,mobility_cars,dealer,basis,package_share,70,pct,1,,
+2026-11-23,SE,blocket.se,mobility_cars,dealer,pluss,package_sample_count,116,sampled_listings,1,,
+2026-11-23,SE,blocket.se,mobility_cars,dealer,pluss,package_share,0.9,pct,1,,
+2026-11-23,SE,blocket.se,mobility_cars,dealer,premium,package_sample_count,3900,sampled_listings,1,,
+2026-11-23,SE,blocket.se,mobility_cars,dealer,premium,package_share,29.1,pct,1,,
 2026-11-23,SE,blocket.se,mobility_cars,private,,listings,24976.4,listings,0,,7
 2026-11-23,SE,blocket.se,mobility_cars,private,,new_listings,989.3,listings,0,,7
 2026-11-23,SE,blocket.se,mobility_other,dealer,,listings,64811.3,listings,0,,7
@@ -3200,6 +3207,13 @@ date,country,site,vertical,segment,package,metric,value,unit,is_sample,quality_f
 2026-11-23,NO,finn.no,jobs_positions,,,new_listings,963.9,listings,0,,7
 2026-11-23,NO,finn.no,mobility_cars,dealer,,listings,60184.4,listings,0,,7
 2026-11-23,NO,finn.no,mobility_cars,dealer,,new_listings,1688,listings,0,,7
+2026-11-23,NO,finn.no,mobility_cars,dealer,,sample_fraction,0.1,fraction,0,,
+2026-11-23,NO,finn.no,mobility_cars,dealer,basis,package_sample_count,2109,sampled_listings,1,,
+2026-11-23,NO,finn.no,mobility_cars,dealer,basis,package_share,35,pct,1,,
+2026-11-23,NO,finn.no,mobility_cars,dealer,pluss,package_sample_count,1404,sampled_listings,1,,
+2026-11-23,NO,finn.no,mobility_cars,dealer,pluss,package_share,23.3,pct,1,,
+2026-11-23,NO,finn.no,mobility_cars,dealer,premium,package_sample_count,2513,sampled_listings,1,,
+2026-11-23,NO,finn.no,mobility_cars,dealer,premium,package_share,41.7,pct,1,,
 2026-11-23,NO,finn.no,mobility_cars,private,,listings,17706.9,listings,0,,7
 2026-11-23,NO,finn.no,mobility_cars,private,,new_listings,725.6,listings,0,,7
 2026-11-23,NO,finn.no,mobility_other,dealer,,listings,29658.3,listings,0,,7
