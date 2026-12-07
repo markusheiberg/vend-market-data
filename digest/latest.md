@@ -1,12 +1,11 @@
 # Vend market digest
 
-Generated 2026-12-06 14:22 UTC. Data up to **2026-12-05**.
+Generated 2026-12-07 16:55 UTC. Data up to **2026-12-06**.
 Read `CATALOG.md` for what each series means and `events.csv` before trusting a jump.
 
 ## Series with no value today
 
-- hemnet.se · real_estate_homes_incl_upcoming · - · listings
-- hemnet.se · real_estate_homes_incl_upcoming · - · new_listings
+None. Every daily series that reported in the last 30 days reported today.
 
 ## Listings stock (daily series)
 
@@ -16,33 +15,33 @@ outlier filter (raw shown). ⚠️ = latest value older than a day.
 
 | site | vertical | segment | latest | date | 7d vs prior 7d | vs 4 weeks ago |
 |---|---|---|---:|---|---:|---:|
-| bilbasen.dk | mobility_cars | dealer | 52 146 | 2026-12-05 | +2.0% | +6.1% |
-| bilbasen.dk | mobility_cars | private | 3 768 | 2026-12-05 | -4.5% | -12.4% |
-| bilhandel.dk | mobility_cars | dealer | 28 085 | 2026-12-05 | -0.5% | +5.7% |
-| bilhandel.dk | mobility_cars | private | 312 | 2026-12-05 | -71.5% | -85.3% |
+| bilbasen.dk | mobility_cars | dealer | 51 704 | 2026-12-06 | +2.0% | +6.4% |
+| bilbasen.dk | mobility_cars | private | 3 750 | 2026-12-06 | -4.3% | -12.9% |
+| bilhandel.dk | mobility_cars | dealer | 27 889 | 2026-12-06 | -1.2% | +5.5% |
+| bilhandel.dk | mobility_cars | private | 317 | 2026-12-06 | -62.7% | -85.3% |
 | biltorvet.dk | mobility_cars | dealer | 44 631 | 2026-10-20 ⚠️ |  |  |
 | biltorvet.dk | mobility_cars | private | 2 284 | 2026-10-20 ⚠️ |  |  |
-| blocket.se | mobility_cars | dealer | 136 711 | 2026-12-05 | +1.2% | +6.0% |
-| blocket.se | mobility_cars | private | 24 098 | 2026-12-05 | -2.9% | -7.8% |
-| blocket.se | mobility_other | dealer | 65 000 | 2026-12-05 | +0.2% | +2.2% |
-| blocket.se | mobility_other | private | 8 850 | 2026-12-05 | -9.8% | -29.6% |
-| etuovi.com | real_estate_homes | - | 49 137 | 2026-12-05 | -1.9% | -3.7% |
-| finn.no | jobs_listings | - | 12 484 | 2026-12-05 | -4.1% | -6.8% |
-| finn.no | jobs_positions | - | 26 170 | 2026-12-05 | -1.7% | -5.1% |
-| finn.no | mobility_cars | dealer | 62 062 | 2026-12-05 | +2.0% | +7.8% |
-| finn.no | mobility_cars | private | 16 376 | 2026-12-05 | -5.1% | -11.8% |
-| finn.no | mobility_other | dealer | 29 692 | 2026-12-05 | -0.5% | +0.3% |
-| finn.no | mobility_other | private | 5 593 | 2026-12-05 | -8.2% | -29.5% |
-| finn.no | real_estate_homes | - | 18 638 | 2026-12-05 | -5.7% |  |
-| finn.no | real_estate_homes_new | - | 17 287 | 2026-12-05 | +0.4% |  |
-| finn.no | real_estate_other | - | 25 532 | 2026-12-05 | -1.4% |  |
+| blocket.se | mobility_cars | dealer | 136 550 | 2026-12-06 | +1.3% | +6.1% |
+| blocket.se | mobility_cars | private | 24 048 | 2026-12-06 | -2.8% | -8.2% |
+| blocket.se | mobility_other | dealer | 64 767 | 2026-12-06 | +0.1% | +2.0% |
+| blocket.se | mobility_other | private | 8 760 | 2026-12-06 | -9.6% | -29.7% |
+| etuovi.com | real_estate_homes | - | 49 025 | 2026-12-06 | -2.0% | -3.9% |
+| finn.no | jobs_listings | - | 12 438 | 2026-12-06 | -4.2% | -7.8% |
+| finn.no | jobs_positions | - | 26 136 | 2026-12-06 | -2.0% | -5.8% |
+| finn.no | mobility_cars | dealer | 61 420 | 2026-12-06 | +2.2% | +7.8% |
+| finn.no | mobility_cars | private | 16 451 | 2026-12-06 | -5.2% | -12.6% |
+| finn.no | mobility_other | dealer | 29 413 | 2026-12-06 | -0.5% | +0.2% |
+| finn.no | mobility_other | private | 5 562 | 2026-12-06 | -7.9% | -29.4% |
+| finn.no | real_estate_homes | - | 18 422 | 2026-12-06 | -6.1% |  |
+| finn.no | real_estate_homes_new | - | 17 255 | 2026-12-06 | +0.1% |  |
+| finn.no | real_estate_other | - | 25 574 | 2026-12-06 | -1.1% |  |
 | hemnet.se | real_estate_homes | - | 41 229 | 2026-10-25 ⚠️ |  |  |
-| hemnet.se | real_estate_homes_incl_upcoming | - | 65 356 | 2026-12-04 |  |  |
+| hemnet.se | real_estate_homes_incl_upcoming | - | 65 361 | 2026-12-06 |  |  |
 | hemnet.se | real_estate_homes_upcoming | - | 5 723 | 2026-10-05 ⚠️ |  |  |
-| hjem.no | real_estate_homes | - | 7 235 | 2026-12-05 | -5.6% | -12.5% |
-| oikotie.fi | real_estate_homes | - | 45 438 | 2026-12-05 | -1.7% | -3.4% |
-| tradera.com | mobility_cars | dealer | 56 012 | 2026-12-05 | +1.1% | +6.9% |
-| tradera.com | mobility_cars | private | 3 252 | 2026-12-05 | +0.3% | +1.8% |
+| hjem.no | real_estate_homes | - | 7 189 | 2026-12-06 | -5.8% | -13.1% |
+| oikotie.fi | real_estate_homes | - | 45 339 | 2026-12-06 | -1.7% | -3.6% |
+| tradera.com | mobility_cars | dealer | 55 798 | 2026-12-06 | +1.2% | +6.7% |
+| tradera.com | mobility_cars | private | 3 259 | 2026-12-06 | +0.4% | +1.6% |
 | wayke.se | mobility_cars | dealer | 53 039 | 2026-10-08 ⚠️ |  |  |
 
 ## Package mix
@@ -54,7 +53,7 @@ full crawl of used homes.
 |---|---|---|---|---|
 | blocket.se | mobility_cars | 2026-11-23 | basis 70.0 / pluss 0.9 / premium 29.1 | basis 67.2 / pluss 1.8 / premium 31.0 |
 | finn.no | mobility_cars | 2026-11-23 | basis 35.0 / pluss 23.3 / premium 41.7 | basis 35.2 / pluss 23.9 / premium 40.9 |
-| finn.no | real_estate_homes | 2026-11-29 | large 64.0 / medium 32.5 / small 3.6 | large 63.1 / medium 33.9 / small 3.0 |
+| finn.no | real_estate_homes | 2026-12-06 | large 63.9 / medium 32.4 / small 3.8 | large 63.4 / medium 33.5 / small 3.1 |
 
 ## Danish dealer market (bilinfo, weekly)
 
