@@ -370,3 +370,75 @@ observed_date,country,site,vertical,currency,event,source,year,category,subcateg
 2026-10-27,,,,,new,dba_boost,2026,boost,abonnement,Premium,,100 fremhævede,2499,,,0,,2026-10-27T16:52:07.896215+00:00,https://boost.dba.dk/
 2026-10-27,,,,,new,dba_boost,2026,boost,abonnement,Ultimate,,200 fremhævede,3499,,,0,,2026-10-27T16:52:07.896215+00:00,https://boost.dba.dk/
 2026-10-27,,,,,new,finn_private_cars,2026,bil,privatannonse,fra,,14 dager,359,,,1,,2026-10-27T19:21:11.014469+00:00,https://www.finn.no/mobility/sell-car
+2026-12-08,SE,blocket.se,mobility_cars,SEK,new,blocket_cars,2027,bil,bilannonser,Bas,,1 - 50,612,,,0,,2026-12-08T05:00:14.715597+00:00,https://www.blocket.se/for-foretag/fordon/priser
+2026-12-08,SE,blocket.se,mobility_cars,SEK,new,blocket_cars,2027,bil,bilannonser,Plus,,1 - 50,740,,,0,,2026-12-08T05:00:14.715597+00:00,https://www.blocket.se/for-foretag/fordon/priser
+2026-12-08,SE,blocket.se,mobility_cars,SEK,new,blocket_cars,2027,bil,bilannonser,Premium,,1 - 50,842,,,0,,2026-12-08T05:00:14.715597+00:00,https://www.blocket.se/for-foretag/fordon/priser
+2026-12-08,SE,blocket.se,mobility_cars,SEK,new,blocket_cars,2027,bil,bilannonser,Bas,,51 - 200,600,611.69,,0,,2026-12-08T05:00:14.715597+00:00,https://www.blocket.se/for-foretag/fordon/priser
+2026-12-08,SE,blocket.se,mobility_cars,SEK,new,blocket_cars,2027,bil,bilannonser,Plus,,51 - 200,725.45,739.63,,0,,2026-12-08T05:00:14.715597+00:00,https://www.blocket.se/for-foretag/fordon/priser
+2026-12-08,SE,blocket.se,mobility_cars,SEK,new,blocket_cars,2027,bil,bilannonser,Premium,,51 - 200,825.5,841.57,,0,,2026-12-08T05:00:14.715597+00:00,https://www.blocket.se/for-foretag/fordon/priser
+2026-12-08,SE,blocket.se,mobility_cars,SEK,new,blocket_cars,2027,bil,bilannonser,Bas,,201 - 500,511.2,599.26,,0,,2026-12-08T05:00:14.715597+00:00,https://www.blocket.se/for-foretag/fordon/priser
+2026-12-08,SE,blocket.se,mobility_cars,SEK,new,blocket_cars,2027,bil,bilannonser,Plus,,201 - 500,618.5,724.83,,0,,2026-12-08T05:00:14.715597+00:00,https://www.blocket.se/for-foretag/fordon/priser
+2026-12-08,SE,blocket.se,mobility_cars,SEK,new,blocket_cars,2027,bil,bilannonser,Premium,,201 - 500,703.4,824.49,,0,,2026-12-08T05:00:14.715597+00:00,https://www.blocket.se/for-foretag/fordon/priser
+2026-12-08,SE,blocket.se,mobility_cars,SEK,new,blocket_cars,2027,bil,bilannonser,Bas,,501 - 1000,446.6,510.94,,0,,2026-12-08T05:00:14.715597+00:00,https://www.blocket.se/for-foretag/fordon/priser
+2026-12-08,SE,blocket.se,mobility_cars,SEK,new,blocket_cars,2027,bil,bilannonser,Plus,,501 - 1000,539.75,618.19,,0,,2026-12-08T05:00:14.715597+00:00,https://www.blocket.se/for-foretag/fordon/priser
+2026-12-08,SE,blocket.se,mobility_cars,SEK,new,blocket_cars,2027,bil,bilannonser,Premium,,501 - 1000,614.2,703.04,,0,,2026-12-08T05:00:14.715597+00:00,https://www.blocket.se/for-foretag/fordon/priser
+2026-12-08,SE,blocket.se,mobility_cars,SEK,new,blocket_cars,2027,bil,bilannonser,Bas,,1001 - 5000,358.12,446.49,,0,,2026-12-08T05:00:14.715597+00:00,https://www.blocket.se/for-foretag/fordon/priser
+2026-12-08,SE,blocket.se,mobility_cars,SEK,new,blocket_cars,2027,bil,bilannonser,Plus,,1001 - 5000,432.75,539.62,,0,,2026-12-08T05:00:14.715597+00:00,https://www.blocket.se/for-foretag/fordon/priser
+2026-12-08,SE,blocket.se,mobility_cars,SEK,new,blocket_cars,2027,bil,bilannonser,Premium,,1001 - 5000,492.44,614.05,,0,,2026-12-08T05:00:14.715597+00:00,https://www.blocket.se/for-foretag/fordon/priser
+2026-12-08,SE,blocket.se,mobility_cars,SEK,new,blocket_cars,2027,bil,bilannonser,Bas,,5 001 - 10 000,287.06,358.09,,0,,2026-12-08T05:00:14.715597+00:00,https://www.blocket.se/for-foretag/fordon/priser
+2026-12-08,SE,blocket.se,mobility_cars,SEK,new,blocket_cars,2027,bil,bilannonser,Plus,,5 001 - 10 000,346.88,432.72,,0,,2026-12-08T05:00:14.715597+00:00,https://www.blocket.se/for-foretag/fordon/priser
+2026-12-08,SE,blocket.se,mobility_cars,SEK,new,blocket_cars,2027,bil,bilannonser,Premium,,5 001 - 10 000,394.72,492.4,,0,,2026-12-08T05:00:14.715597+00:00,https://www.blocket.se/for-foretag/fordon/priser
+2026-12-08,SE,blocket.se,mobility_cars,SEK,new,blocket_cars,2027,bil,bilannonser,Bas,,10 001 - 20 000,248.53,287.05,,0,,2026-12-08T05:00:14.715597+00:00,https://www.blocket.se/for-foretag/fordon/priser
+2026-12-08,SE,blocket.se,mobility_cars,SEK,new,blocket_cars,2027,bil,bilannonser,Plus,,10 001 - 20 000,300.44,346.87,,0,,2026-12-08T05:00:14.715597+00:00,https://www.blocket.se/for-foretag/fordon/priser
+2026-12-08,SE,blocket.se,mobility_cars,SEK,new,blocket_cars,2027,bil,bilannonser,Premium,,10 001 - 20 000,341.86,394.71,,0,,2026-12-08T05:00:14.715597+00:00,https://www.blocket.se/for-foretag/fordon/priser
+2026-12-08,SE,blocket.se,mobility_cars,SEK,new,blocket_cars,2027,bil,bilannonser,Bas,,20 001 - 40 000,226.77,248.53,,0,,2026-12-08T05:00:14.715597+00:00,https://www.blocket.se/for-foretag/fordon/priser
+2026-12-08,SE,blocket.se,mobility_cars,SEK,new,blocket_cars,2027,bil,bilannonser,Plus,,20 001 - 40 000,274.22,300.43,,0,,2026-12-08T05:00:14.715597+00:00,https://www.blocket.se/for-foretag/fordon/priser
+2026-12-08,SE,blocket.se,mobility_cars,SEK,new,blocket_cars,2027,bil,bilannonser,Premium,,20 001 - 40 000,311.93,341.86,,0,,2026-12-08T05:00:14.715597+00:00,https://www.blocket.se/for-foretag/fordon/priser
+2026-12-08,SE,blocket.se,mobility_cars,SEK,new,blocket_cars,2027,bil,bilannonser,Bas,,40 001 - 60 000,217.51,226.76,,0,,2026-12-08T05:00:14.715597+00:00,https://www.blocket.se/for-foretag/fordon/priser
+2026-12-08,SE,blocket.se,mobility_cars,SEK,new,blocket_cars,2027,bil,bilannonser,Plus,,40 001 - 60 000,263.15,274.22,,0,,2026-12-08T05:00:14.715597+00:00,https://www.blocket.se/for-foretag/fordon/priser
+2026-12-08,SE,blocket.se,mobility_cars,SEK,new,blocket_cars,2027,bil,bilannonser,Premium,,40 001 - 60 000,299.29,311.93,,0,,2026-12-08T05:00:14.715597+00:00,https://www.blocket.se/for-foretag/fordon/priser
+2026-12-08,SE,blocket.se,mobility_cars,SEK,new,blocket_cars,2027,bil,bilannonser,Bas,,60 001 - 80 000,211.38,217.51,,0,,2026-12-08T05:00:14.715597+00:00,https://www.blocket.se/for-foretag/fordon/priser
+2026-12-08,SE,blocket.se,mobility_cars,SEK,new,blocket_cars,2027,bil,bilannonser,Plus,,60 001 - 80 000,255.61,263.15,,0,,2026-12-08T05:00:14.715597+00:00,https://www.blocket.se/for-foretag/fordon/priser
+2026-12-08,SE,blocket.se,mobility_cars,SEK,new,blocket_cars,2027,bil,bilannonser,Premium,,60 001 - 80 000,290.97,299.29,,0,,2026-12-08T05:00:14.715597+00:00,https://www.blocket.se/for-foretag/fordon/priser
+2026-12-08,SE,blocket.se,mobility_cars,SEK,new,blocket_cars,2027,bil,bilannonser,Bas,,80 001 - 100 000,202.31,211.38,,0,,2026-12-08T05:00:14.715597+00:00,https://www.blocket.se/for-foretag/fordon/priser
+2026-12-08,SE,blocket.se,mobility_cars,SEK,new,blocket_cars,2027,bil,bilannonser,Plus,,80 001 - 100 000,244.49,255.61,,0,,2026-12-08T05:00:14.715597+00:00,https://www.blocket.se/for-foretag/fordon/priser
+2026-12-08,SE,blocket.se,mobility_cars,SEK,new,blocket_cars,2027,bil,bilannonser,Premium,,80 001 - 100 000,278.37,290.96,,0,,2026-12-08T05:00:14.715597+00:00,https://www.blocket.se/for-foretag/fordon/priser
+2026-12-08,SE,blocket.se,mobility_cars,SEK,new,blocket_cars,2027,bil,bilannonser,Bas,,Fler än 100 000,202.31,,,0,,2026-12-08T05:00:14.715597+00:00,https://www.blocket.se/for-foretag/fordon/priser
+2026-12-08,SE,blocket.se,mobility_cars,SEK,new,blocket_cars,2027,bil,bilannonser,Plus,,Fler än 100 000,244.49,,,0,,2026-12-08T05:00:14.715597+00:00,https://www.blocket.se/for-foretag/fordon/priser
+2026-12-08,SE,blocket.se,mobility_cars,SEK,new,blocket_cars,2027,bil,bilannonser,Premium,,Fler än 100 000,278.37,,,0,,2026-12-08T05:00:14.715597+00:00,https://www.blocket.se/for-foretag/fordon/priser
+2026-12-08,SE,blocket.se,mobility_cars,SEK,removed,blocket_cars,2026,bil,bilannonser,Bas,,1 - 50,,,,,,2026-12-08T05:00:14.715597+00:00,https://www.blocket.se/for-foretag/fordon/priser
+2026-12-08,SE,blocket.se,mobility_cars,SEK,removed,blocket_cars,2026,bil,bilannonser,Plus,,1 - 50,,,,,,2026-12-08T05:00:14.715597+00:00,https://www.blocket.se/for-foretag/fordon/priser
+2026-12-08,SE,blocket.se,mobility_cars,SEK,removed,blocket_cars,2026,bil,bilannonser,Premium,,1 - 50,,,,,,2026-12-08T05:00:14.715597+00:00,https://www.blocket.se/for-foretag/fordon/priser
+2026-12-08,SE,blocket.se,mobility_cars,SEK,removed,blocket_cars,2026,bil,bilannonser,Bas,,51 - 200,,,,,,2026-12-08T05:00:14.715597+00:00,https://www.blocket.se/for-foretag/fordon/priser
+2026-12-08,SE,blocket.se,mobility_cars,SEK,removed,blocket_cars,2026,bil,bilannonser,Plus,,51 - 200,,,,,,2026-12-08T05:00:14.715597+00:00,https://www.blocket.se/for-foretag/fordon/priser
+2026-12-08,SE,blocket.se,mobility_cars,SEK,removed,blocket_cars,2026,bil,bilannonser,Premium,,51 - 200,,,,,,2026-12-08T05:00:14.715597+00:00,https://www.blocket.se/for-foretag/fordon/priser
+2026-12-08,SE,blocket.se,mobility_cars,SEK,removed,blocket_cars,2026,bil,bilannonser,Bas,,201 - 500,,,,,,2026-12-08T05:00:14.715597+00:00,https://www.blocket.se/for-foretag/fordon/priser
+2026-12-08,SE,blocket.se,mobility_cars,SEK,removed,blocket_cars,2026,bil,bilannonser,Plus,,201 - 500,,,,,,2026-12-08T05:00:14.715597+00:00,https://www.blocket.se/for-foretag/fordon/priser
+2026-12-08,SE,blocket.se,mobility_cars,SEK,removed,blocket_cars,2026,bil,bilannonser,Premium,,201 - 500,,,,,,2026-12-08T05:00:14.715597+00:00,https://www.blocket.se/for-foretag/fordon/priser
+2026-12-08,SE,blocket.se,mobility_cars,SEK,removed,blocket_cars,2026,bil,bilannonser,Bas,,501 - 1000,,,,,,2026-12-08T05:00:14.715597+00:00,https://www.blocket.se/for-foretag/fordon/priser
+2026-12-08,SE,blocket.se,mobility_cars,SEK,removed,blocket_cars,2026,bil,bilannonser,Plus,,501 - 1000,,,,,,2026-12-08T05:00:14.715597+00:00,https://www.blocket.se/for-foretag/fordon/priser
+2026-12-08,SE,blocket.se,mobility_cars,SEK,removed,blocket_cars,2026,bil,bilannonser,Premium,,501 - 1000,,,,,,2026-12-08T05:00:14.715597+00:00,https://www.blocket.se/for-foretag/fordon/priser
+2026-12-08,SE,blocket.se,mobility_cars,SEK,removed,blocket_cars,2026,bil,bilannonser,Bas,,1001 - 5000,,,,,,2026-12-08T05:00:14.715597+00:00,https://www.blocket.se/for-foretag/fordon/priser
+2026-12-08,SE,blocket.se,mobility_cars,SEK,removed,blocket_cars,2026,bil,bilannonser,Plus,,1001 - 5000,,,,,,2026-12-08T05:00:14.715597+00:00,https://www.blocket.se/for-foretag/fordon/priser
+2026-12-08,SE,blocket.se,mobility_cars,SEK,removed,blocket_cars,2026,bil,bilannonser,Premium,,1001 - 5000,,,,,,2026-12-08T05:00:14.715597+00:00,https://www.blocket.se/for-foretag/fordon/priser
+2026-12-08,SE,blocket.se,mobility_cars,SEK,removed,blocket_cars,2026,bil,bilannonser,Bas,,5 001 - 10 000,,,,,,2026-12-08T05:00:14.715597+00:00,https://www.blocket.se/for-foretag/fordon/priser
+2026-12-08,SE,blocket.se,mobility_cars,SEK,removed,blocket_cars,2026,bil,bilannonser,Plus,,5 001 - 10 000,,,,,,2026-12-08T05:00:14.715597+00:00,https://www.blocket.se/for-foretag/fordon/priser
+2026-12-08,SE,blocket.se,mobility_cars,SEK,removed,blocket_cars,2026,bil,bilannonser,Premium,,5 001 - 10 000,,,,,,2026-12-08T05:00:14.715597+00:00,https://www.blocket.se/for-foretag/fordon/priser
+2026-12-08,SE,blocket.se,mobility_cars,SEK,removed,blocket_cars,2026,bil,bilannonser,Bas,,10 001 - 20 000,,,,,,2026-12-08T05:00:14.715597+00:00,https://www.blocket.se/for-foretag/fordon/priser
+2026-12-08,SE,blocket.se,mobility_cars,SEK,removed,blocket_cars,2026,bil,bilannonser,Plus,,10 001 - 20 000,,,,,,2026-12-08T05:00:14.715597+00:00,https://www.blocket.se/for-foretag/fordon/priser
+2026-12-08,SE,blocket.se,mobility_cars,SEK,removed,blocket_cars,2026,bil,bilannonser,Premium,,10 001 - 20 000,,,,,,2026-12-08T05:00:14.715597+00:00,https://www.blocket.se/for-foretag/fordon/priser
+2026-12-08,SE,blocket.se,mobility_cars,SEK,removed,blocket_cars,2026,bil,bilannonser,Bas,,20 001 - 40 000,,,,,,2026-12-08T05:00:14.715597+00:00,https://www.blocket.se/for-foretag/fordon/priser
+2026-12-08,SE,blocket.se,mobility_cars,SEK,removed,blocket_cars,2026,bil,bilannonser,Plus,,20 001 - 40 000,,,,,,2026-12-08T05:00:14.715597+00:00,https://www.blocket.se/for-foretag/fordon/priser
+2026-12-08,SE,blocket.se,mobility_cars,SEK,removed,blocket_cars,2026,bil,bilannonser,Premium,,20 001 - 40 000,,,,,,2026-12-08T05:00:14.715597+00:00,https://www.blocket.se/for-foretag/fordon/priser
+2026-12-08,SE,blocket.se,mobility_cars,SEK,removed,blocket_cars,2026,bil,bilannonser,Bas,,40 001 - 60 000,,,,,,2026-12-08T05:00:14.715597+00:00,https://www.blocket.se/for-foretag/fordon/priser
+2026-12-08,SE,blocket.se,mobility_cars,SEK,removed,blocket_cars,2026,bil,bilannonser,Plus,,40 001 - 60 000,,,,,,2026-12-08T05:00:14.715597+00:00,https://www.blocket.se/for-foretag/fordon/priser
+2026-12-08,SE,blocket.se,mobility_cars,SEK,removed,blocket_cars,2026,bil,bilannonser,Premium,,40 001 - 60 000,,,,,,2026-12-08T05:00:14.715597+00:00,https://www.blocket.se/for-foretag/fordon/priser
+2026-12-08,SE,blocket.se,mobility_cars,SEK,removed,blocket_cars,2026,bil,bilannonser,Bas,,60 001 - 80 000,,,,,,2026-12-08T05:00:14.715597+00:00,https://www.blocket.se/for-foretag/fordon/priser
+2026-12-08,SE,blocket.se,mobility_cars,SEK,removed,blocket_cars,2026,bil,bilannonser,Plus,,60 001 - 80 000,,,,,,2026-12-08T05:00:14.715597+00:00,https://www.blocket.se/for-foretag/fordon/priser
+2026-12-08,SE,blocket.se,mobility_cars,SEK,removed,blocket_cars,2026,bil,bilannonser,Premium,,60 001 - 80 000,,,,,,2026-12-08T05:00:14.715597+00:00,https://www.blocket.se/for-foretag/fordon/priser
+2026-12-08,SE,blocket.se,mobility_cars,SEK,removed,blocket_cars,2026,bil,bilannonser,Bas,,80 001 - 100 000,,,,,,2026-12-08T05:00:14.715597+00:00,https://www.blocket.se/for-foretag/fordon/priser
+2026-12-08,SE,blocket.se,mobility_cars,SEK,removed,blocket_cars,2026,bil,bilannonser,Plus,,80 001 - 100 000,,,,,,2026-12-08T05:00:14.715597+00:00,https://www.blocket.se/for-foretag/fordon/priser
+2026-12-08,SE,blocket.se,mobility_cars,SEK,removed,blocket_cars,2026,bil,bilannonser,Premium,,80 001 - 100 000,,,,,,2026-12-08T05:00:14.715597+00:00,https://www.blocket.se/for-foretag/fordon/priser
+2026-12-08,SE,blocket.se,mobility_cars,SEK,removed,blocket_cars,2026,bil,bilannonser,Bas,,Fler än 100 000,,,,,,2026-12-08T05:00:14.715597+00:00,https://www.blocket.se/for-foretag/fordon/priser
+2026-12-08,SE,blocket.se,mobility_cars,SEK,removed,blocket_cars,2026,bil,bilannonser,Plus,,Fler än 100 000,,,,,,2026-12-08T05:00:14.715597+00:00,https://www.blocket.se/for-foretag/fordon/priser
+2026-12-08,SE,blocket.se,mobility_cars,SEK,removed,blocket_cars,2026,bil,bilannonser,Premium,,Fler än 100 000,,,,,,2026-12-08T05:00:14.715597+00:00,https://www.blocket.se/for-foretag/fordon/priser
