@@ -10927,6 +10927,12 @@ date,grain,country,site,vertical,segment,package,metric,value,unit,is_sample,qua
 2026-11-30,daily,DK,bilbasen.dk,mobility_cars,private,,listings,3885,listings,0,,vend-scraper-v2/daily_filtered
 2026-11-30,daily,DK,bilhandel.dk,mobility_cars,dealer,,listings,27410,listings,0,,vend-scraper-v2/daily_filtered
 2026-11-30,daily,DK,bilhandel.dk,mobility_cars,private,,listings,314,listings,0,outlier,vend-scraper-v2/daily_filtered
+2026-11-30,weekly,DK,bilinfo.dk,mobility_cars,,,adj_days_to_sell,58,days,0,,"vend-scraper-v2/bilinfo_weekly, x 1.3659 before 2026-06-08"
+2026-11-30,weekly,DK,bilinfo.dk,mobility_cars,,,avg_days_to_sell,58,days,0,,vend-scraper-v2/bilinfo_weekly
+2026-11-30,weekly,DK,bilinfo.dk,mobility_cars,,,implied_cars_added,6824,cars_per_week,0,,"vend-market-data, as build_bilinfo_workbook.add_implied_flows"
+2026-11-30,weekly,DK,bilinfo.dk,mobility_cars,,,implied_cars_sold,6324,cars_per_week,0,,"vend-market-data, as build_bilinfo_workbook.add_implied_flows"
+2026-11-30,weekly,DK,bilinfo.dk,mobility_cars,,,supply_cars,52900,listings,0,,vend-scraper-v2/bilinfo_weekly
+2026-11-30,weekly,DK,bilinfo.dk,mobility_cars,,,visits,420000,visitors,0,,vend-scraper-v2/bilinfo_weekly
 2026-11-30,daily,SE,blocket.se,mobility_cars,dealer,,listings,134178,listings,0,,vend-scraper-v2/daily_filtered
 2026-11-30,daily,SE,blocket.se,mobility_cars,dealer,,new_listings,5014,listings,0,,vend-scraper-v2/daily_filtered
 2026-11-30,weekly,SE,blocket.se,mobility_cars,dealer,,sample_fraction,0.1,fraction,0,,finn-mobility-packages/weekly_package_mix
@@ -11289,3 +11295,40 @@ date,grain,country,site,vertical,segment,package,metric,value,unit,is_sample,qua
 2026-12-08,daily,FI,oikotie.fi,real_estate_homes,,,new_listings,507,listings,0,,vend-scraper-v2/daily_filtered
 2026-12-08,daily,SE,tradera.com,mobility_cars,dealer,,listings,56460,listings,0,,vend-scraper-v2/daily_filtered
 2026-12-08,daily,SE,tradera.com,mobility_cars,private,,listings,3255,listings,0,,vend-scraper-v2/daily_filtered
+2026-12-09,daily,DK,bilbasen.dk,mobility_cars,dealer,,listings,52556,listings,0,,vend-scraper-v2/daily_filtered
+2026-12-09,daily,DK,bilbasen.dk,mobility_cars,private,,listings,3657,listings,0,,vend-scraper-v2/daily_filtered
+2026-12-09,daily,DK,bilhandel.dk,mobility_cars,dealer,,listings,28254,listings,0,,vend-scraper-v2/daily_filtered
+2026-12-09,daily,DK,bilhandel.dk,mobility_cars,private,,listings,330,listings,0,,vend-scraper-v2/daily_filtered
+2026-12-09,daily,SE,blocket.se,mobility_cars,dealer,,listings,138013,listings,0,,vend-scraper-v2/daily_filtered
+2026-12-09,daily,SE,blocket.se,mobility_cars,dealer,,new_listings,5514,listings,0,,vend-scraper-v2/daily_filtered
+2026-12-09,daily,SE,blocket.se,mobility_cars,private,,listings,23884,listings,0,,vend-scraper-v2/daily_filtered
+2026-12-09,daily,SE,blocket.se,mobility_cars,private,,new_listings,817,listings,0,,vend-scraper-v2/daily_filtered
+2026-12-09,daily,SE,blocket.se,mobility_other,dealer,,listings,65159,listings,0,,vend-scraper-v2/daily_filtered
+2026-12-09,daily,SE,blocket.se,mobility_other,dealer,,new_listings,1372,listings,0,,vend-scraper-v2/daily_filtered
+2026-12-09,daily,SE,blocket.se,mobility_other,private,,listings,8474,listings,0,,vend-scraper-v2/daily_filtered
+2026-12-09,daily,SE,blocket.se,mobility_other,private,,new_listings,195,listings,0,,vend-scraper-v2/daily_filtered
+2026-12-09,daily,FI,etuovi.com,real_estate_homes,,,listings,48774,listings,0,,vend-scraper-v2/daily_filtered
+2026-12-09,daily,FI,etuovi.com,real_estate_homes,,,new_listings,307,listings,0,,vend-scraper-v2/daily_filtered
+2026-12-09,daily,NO,finn.no,jobs_listings,,,listings,12677,listings,0,,vend-scraper-v2/daily_filtered
+2026-12-09,daily,NO,finn.no,jobs_listings,,,new_listings,708,listings,0,,vend-scraper-v2/daily_filtered
+2026-12-09,daily,NO,finn.no,jobs_positions,,,listings,26471,listings,0,,vend-scraper-v2/daily_filtered
+2026-12-09,daily,NO,finn.no,jobs_positions,,,new_listings,1349,listings,0,,vend-scraper-v2/daily_filtered
+2026-12-09,daily,NO,finn.no,mobility_cars,dealer,,listings,63363,listings,0,,vend-scraper-v2/daily_filtered
+2026-12-09,daily,NO,finn.no,mobility_cars,dealer,,new_listings,2235,listings,0,,vend-scraper-v2/daily_filtered
+2026-12-09,daily,NO,finn.no,mobility_cars,private,,listings,16091,listings,0,,vend-scraper-v2/daily_filtered
+2026-12-09,daily,NO,finn.no,mobility_cars,private,,new_listings,664,listings,0,,vend-scraper-v2/daily_filtered
+2026-12-09,daily,NO,finn.no,mobility_other,dealer,,listings,29734,listings,0,,vend-scraper-v2/daily_filtered
+2026-12-09,daily,NO,finn.no,mobility_other,dealer,,new_listings,706,listings,0,,vend-scraper-v2/daily_filtered
+2026-12-09,daily,NO,finn.no,mobility_other,private,,listings,5386,listings,0,,vend-scraper-v2/daily_filtered
+2026-12-09,daily,NO,finn.no,mobility_other,private,,new_listings,205,listings,0,,vend-scraper-v2/daily_filtered
+2026-12-09,daily,NO,finn.no,real_estate_homes,,,listings,18148,listings,0,,vend-scraper-v2/daily_filtered
+2026-12-09,daily,NO,finn.no,real_estate_homes,,,new_listings,138,listings,0,,vend-scraper-v2/daily_filtered
+2026-12-09,daily,NO,finn.no,real_estate_homes_new,,,listings,17228,listings,0,,vend-scraper-v2/daily_filtered
+2026-12-09,daily,NO,finn.no,real_estate_homes_new,,,new_listings,79,listings,0,,vend-scraper-v2/daily_filtered
+2026-12-09,daily,NO,finn.no,real_estate_other,,,listings,25619,listings,0,,vend-scraper-v2/daily_filtered
+2026-12-09,daily,NO,finn.no,real_estate_other,,,new_listings,356,listings,0,,vend-scraper-v2/daily_filtered
+2026-12-09,daily,NO,hjem.no,real_estate_homes,,,listings,7077,listings,0,,vend-scraper-v2/daily_filtered
+2026-12-09,daily,FI,oikotie.fi,real_estate_homes,,,listings,45090,listings,0,,vend-scraper-v2/daily_filtered
+2026-12-09,daily,FI,oikotie.fi,real_estate_homes,,,new_listings,536,listings,0,,vend-scraper-v2/daily_filtered
+2026-12-09,daily,SE,tradera.com,mobility_cars,dealer,,listings,56631,listings,0,,vend-scraper-v2/daily_filtered
+2026-12-09,daily,SE,tradera.com,mobility_cars,private,,listings,3266,listings,0,,vend-scraper-v2/daily_filtered

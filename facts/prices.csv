@@ -442,3 +442,9 @@ observed_date,country,site,vertical,currency,event,source,year,category,subcateg
 2026-12-08,SE,blocket.se,mobility_cars,SEK,removed,blocket_cars,2026,bil,bilannonser,Bas,,Fler än 100 000,,,,,,2026-12-08T05:00:14.715597+00:00,https://www.blocket.se/for-foretag/fordon/priser
 2026-12-08,SE,blocket.se,mobility_cars,SEK,removed,blocket_cars,2026,bil,bilannonser,Plus,,Fler än 100 000,,,,,,2026-12-08T05:00:14.715597+00:00,https://www.blocket.se/for-foretag/fordon/priser
 2026-12-08,SE,blocket.se,mobility_cars,SEK,removed,blocket_cars,2026,bil,bilannonser,Premium,,Fler än 100 000,,,,,,2026-12-08T05:00:14.715597+00:00,https://www.blocket.se/for-foretag/fordon/priser
+2026-12-10,,,,,new,finn_cars_2027,2027,bil,bilannonser,Basis,,15001+,185,,,0,,2026-12-10T05:00:54.599509+00:00,https://www.finn.no/bedriftskunde/motor/pakker-priser-og-rabatter-for-2027
+2026-12-10,,,,,new,finn_cars_2027,2027,bil,bilannonser,Pluss,,15001+,223,,,0,,2026-12-10T05:00:54.599509+00:00,https://www.finn.no/bedriftskunde/motor/pakker-priser-og-rabatter-for-2027
+2026-12-10,,,,,new,finn_cars_2027,2027,bil,bilannonser,Premium,,15001+,249,,,0,,2026-12-10T05:00:54.599509+00:00,https://www.finn.no/bedriftskunde/motor/pakker-priser-og-rabatter-for-2027
+2026-12-10,,,,,removed,finn_cars_2027,2027,bil,bilannonser,Basis,,15001-30000,,,,,,2026-12-10T05:00:54.599509+00:00,https://www.finn.no/bedriftskunde/motor/pakker-priser-og-rabatter-for-2027
+2026-12-10,,,,,removed,finn_cars_2027,2027,bil,bilannonser,Pluss,,15001-30000,,,,,,2026-12-10T05:00:54.599509+00:00,https://www.finn.no/bedriftskunde/motor/pakker-priser-og-rabatter-for-2027
+2026-12-10,,,,,removed,finn_cars_2027,2027,bil,bilannonser,Premium,,15001-30000,,,,,,2026-12-10T05:00:54.599509+00:00,https://www.finn.no/bedriftskunde/motor/pakker-priser-og-rabatter-for-2027
