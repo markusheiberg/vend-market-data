@@ -80,7 +80,7 @@ hemnet_booli_content,SE,hemnet.se,hemnet_real_estate_homes,new_listings,weekly,2
 hemnet_booli_content,SE,hemnet.se,hemnet_real_estate_homes,new_listings,weekly,2026-10-19,2457.4,listings,vend-market-data facts/listings_weekly.csv,,"for-sale only until 2026-10-05; 2026-10-06..10-25 INCLUDES upcoming (hemnet redesign), not comparable with earlier weeks; series ends 10-25"
 hemnet_booli_content,SE,hemnet.se,hemnet_real_estate_homes_incl_upcoming,listings,weekly,2026-11-16,68512.5,listings,vend-market-data facts/listings_weekly.csv,,"for-sale + upcoming, one count, from 2026-11-19; wider than the old for-sale series"
 hemnet_booli_content,SE,hemnet.se,hemnet_real_estate_homes_incl_upcoming,listings,weekly,2026-11-30,65723.8,listings,vend-market-data facts/listings_weekly.csv,,"for-sale + upcoming, one count, from 2026-11-19; wider than the old for-sale series"
-hemnet_booli_content,SE,hemnet.se,hemnet_real_estate_homes_incl_upcoming,listings,weekly,2026-12-07,64304.8,listings,vend-market-data facts/listings_weekly.csv,,"for-sale + upcoming, one count, from 2026-11-19; wider than the old for-sale series"
+hemnet_booli_content,SE,hemnet.se,hemnet_real_estate_homes_incl_upcoming,listings,weekly,2026-12-07,64175.4,listings,vend-market-data facts/listings_weekly.csv,,"for-sale + upcoming, one count, from 2026-11-19; wider than the old for-sale series"
 hemnet_booli_content,SE,hemnet.se,hemnet_real_estate_homes_incl_upcoming,new_listings,weekly,2026-12-07,1082.2,listings,vend-market-data facts/listings_weekly.csv,,"for-sale + upcoming, one count, from 2026-11-19; wider than the old for-sale series"
 hemnet_booli_content,SE,hemnet.se,hemnet_real_estate_homes_upcoming,listings,weekly,2026-05-18,5472.3,listings,vend-market-data facts/listings_weekly.csv,,hemnet 'Kommande'; ends 2026-10-05
 hemnet_booli_content,SE,hemnet.se,hemnet_real_estate_homes_upcoming,listings,weekly,2026-05-25,5394.3,listings,vend-market-data facts/listings_weekly.csv,,hemnet 'Kommande'; ends 2026-10-05
@@ -1249,7 +1249,7 @@ finn_hjem_content,NO,finn.no,finn_real_estate_homes,listings,weekly,2026-10-26,2
 finn_hjem_content,NO,finn.no,finn_real_estate_homes,listings,weekly,2026-11-16,21050.8,listings,vend-market-data facts/listings_weekly.csv,,USED homes only (is_new_property=false); NULL 2026-11-02..16 (E21)
 finn_hjem_content,NO,finn.no,finn_real_estate_homes,listings,weekly,2026-11-23,20292.7,listings,vend-market-data facts/listings_weekly.csv,,USED homes only (is_new_property=false); NULL 2026-11-02..16 (E21)
 finn_hjem_content,NO,finn.no,finn_real_estate_homes,listings,weekly,2026-11-30,19048.9,listings,vend-market-data facts/listings_weekly.csv,,USED homes only (is_new_property=false); NULL 2026-11-02..16 (E21)
-finn_hjem_content,NO,finn.no,finn_real_estate_homes,listings,weekly,2026-12-07,17856.2,listings,vend-market-data facts/listings_weekly.csv,,USED homes only (is_new_property=false); NULL 2026-11-02..16 (E21)
+finn_hjem_content,NO,finn.no,finn_real_estate_homes,listings,weekly,2026-12-07,17740.3,listings,vend-market-data facts/listings_weekly.csv,,USED homes only (is_new_property=false); NULL 2026-11-02..16 (E21)
 finn_hjem_content,NO,finn.no,finn_real_estate_homes,new_listings,weekly,2026-03-16,423.9,listings,vend-market-data facts/listings_weekly.csv,,USED homes only (is_new_property=false); NULL 2026-11-02..16 (E21)
 finn_hjem_content,NO,finn.no,finn_real_estate_homes,new_listings,weekly,2026-03-23,316.9,listings,vend-market-data facts/listings_weekly.csv,,USED homes only (is_new_property=false); NULL 2026-11-02..16 (E21)
 finn_hjem_content,NO,finn.no,finn_real_estate_homes,new_listings,weekly,2026-03-30,590,listings,vend-market-data facts/listings_weekly.csv,,USED homes only (is_new_property=false); NULL 2026-11-02..16 (E21)
@@ -1286,7 +1286,7 @@ finn_hjem_content,NO,finn.no,finn_real_estate_homes,new_listings,weekly,2026-10-
 finn_hjem_content,NO,finn.no,finn_real_estate_homes,new_listings,weekly,2026-11-16,314.7,listings,vend-market-data facts/listings_weekly.csv,,USED homes only (is_new_property=false); NULL 2026-11-02..16 (E21)
 finn_hjem_content,NO,finn.no,finn_real_estate_homes,new_listings,weekly,2026-11-23,256.9,listings,vend-market-data facts/listings_weekly.csv,,USED homes only (is_new_property=false); NULL 2026-11-02..16 (E21)
 finn_hjem_content,NO,finn.no,finn_real_estate_homes,new_listings,weekly,2026-11-30,182.7,listings,vend-market-data facts/listings_weekly.csv,,USED homes only (is_new_property=false); NULL 2026-11-02..16 (E21)
-finn_hjem_content,NO,finn.no,finn_real_estate_homes,new_listings,weekly,2026-12-07,128.3,listings,vend-market-data facts/listings_weekly.csv,,USED homes only (is_new_property=false); NULL 2026-11-02..16 (E21)
+finn_hjem_content,NO,finn.no,finn_real_estate_homes,new_listings,weekly,2026-12-07,112.6,listings,vend-market-data facts/listings_weekly.csv,,USED homes only (is_new_property=false); NULL 2026-11-02..16 (E21)
 finn_hjem_content,NO,derived,hjem_over_finn_used_homes,listings_ratio,weekly,2026-04-27,0.4134,ratio,derived from listings_weekly,,hjem.no stock / finn.no USED-homes stock
 finn_hjem_content,NO,derived,hjem_over_finn_used_homes,listings_ratio,weekly,2026-05-04,0.4148,ratio,derived from listings_weekly,,hjem.no stock / finn.no USED-homes stock
 finn_hjem_content,NO,derived,hjem_over_finn_used_homes,listings_ratio,weekly,2026-05-11,0.4124,ratio,derived from listings_weekly,,hjem.no stock / finn.no USED-homes stock
@@ -1317,7 +1317,7 @@ finn_hjem_content,NO,derived,hjem_over_finn_used_homes,listings_ratio,weekly,202
 finn_hjem_content,NO,derived,hjem_over_finn_used_homes,listings_ratio,weekly,2026-11-16,0.3856,ratio,derived from listings_weekly,,hjem.no stock / finn.no USED-homes stock
 finn_hjem_content,NO,derived,hjem_over_finn_used_homes,listings_ratio,weekly,2026-11-23,0.3861,ratio,derived from listings_weekly,,hjem.no stock / finn.no USED-homes stock
 finn_hjem_content,NO,derived,hjem_over_finn_used_homes,listings_ratio,weekly,2026-11-30,0.3875,ratio,derived from listings_weekly,,hjem.no stock / finn.no USED-homes stock
-finn_hjem_content,NO,derived,hjem_over_finn_used_homes,listings_ratio,weekly,2026-12-07,0.3907,ratio,derived from listings_weekly,,hjem.no stock / finn.no USED-homes stock
+finn_hjem_content,NO,derived,hjem_over_finn_used_homes,listings_ratio,weekly,2026-12-07,0.3912,ratio,derived from listings_weekly,,hjem.no stock / finn.no USED-homes stock
 finn_hjem_content,NO,hjem.no,hjem_real_estate_homes,listings,weekly,2026-04-27,8054,listings,vend-market-data facts/listings_weekly.csv,,
 finn_hjem_content,NO,hjem.no,hjem_real_estate_homes,listings,weekly,2026-05-04,8345,listings,vend-market-data facts/listings_weekly.csv,,
 finn_hjem_content,NO,hjem.no,hjem_real_estate_homes,listings,weekly,2026-05-11,8419,listings,vend-market-data facts/listings_weekly.csv,,
@@ -1350,7 +1350,7 @@ finn_hjem_content,NO,hjem.no,hjem_real_estate_homes,listings,weekly,2026-11-09,8
 finn_hjem_content,NO,hjem.no,hjem_real_estate_homes,listings,weekly,2026-11-16,8116.9,listings,vend-market-data facts/listings_weekly.csv,,
 finn_hjem_content,NO,hjem.no,hjem_real_estate_homes,listings,weekly,2026-11-23,7835.1,listings,vend-market-data facts/listings_weekly.csv,,
 finn_hjem_content,NO,hjem.no,hjem_real_estate_homes,listings,weekly,2026-11-30,7382,listings,vend-market-data facts/listings_weekly.csv,,
-finn_hjem_content,NO,hjem.no,hjem_real_estate_homes,listings,weekly,2026-12-07,6976.3,listings,vend-market-data facts/listings_weekly.csv,,
+finn_hjem_content,NO,hjem.no,hjem_real_estate_homes,listings,weekly,2026-12-07,6939.6,listings,vend-market-data facts/listings_weekly.csv,,
 finn_hjem_trends,NO,google_trends,finn_bolig_vs_hjem:finn bolig,search_interest,weekly,2021-12-13,56,index_pair_peak_100,Google Trends today 5-y fetched 2026-12-14,,relative to the other term of this pair (pair's higher peak week = 100); hjem.no is small next to finn bolig and often below Google's reporting threshold (reads 0)
 finn_hjem_trends,NO,google_trends,finn_bolig_vs_hjem:finn bolig,search_interest,weekly,2021-12-20,35,index_pair_peak_100,Google Trends today 5-y fetched 2026-12-14,,relative to the other term of this pair (pair's higher peak week = 100); hjem.no is small next to finn bolig and often below Google's reporting threshold (reads 0)
 finn_hjem_trends,NO,google_trends,finn_bolig_vs_hjem:finn bolig,search_interest,weekly,2021-12-27,45,index_pair_peak_100,Google Trends today 5-y fetched 2026-12-14,,relative to the other term of this pair (pair's higher peak week = 100); hjem.no is small next to finn bolig and often below Google's reporting threshold (reads 0)
@@ -2627,7 +2627,7 @@ se_cars_content,SE,blocket.se,blocket_mobility_cars_dealer,listings,weekly,2026-
 se_cars_content,SE,blocket.se,blocket_mobility_cars_dealer,listings,weekly,2026-11-16,132678.7,listings,vend-market-data facts/listings_weekly.csv,,
 se_cars_content,SE,blocket.se,blocket_mobility_cars_dealer,listings,weekly,2026-11-23,134137.4,listings,vend-market-data facts/listings_weekly.csv,,
 se_cars_content,SE,blocket.se,blocket_mobility_cars_dealer,listings,weekly,2026-11-30,135937.6,listings,vend-market-data facts/listings_weekly.csv,,
-se_cars_content,SE,blocket.se,blocket_mobility_cars_dealer,listings,weekly,2026-12-07,138169.3,listings,vend-market-data facts/listings_weekly.csv,,
+se_cars_content,SE,blocket.se,blocket_mobility_cars_dealer,listings,weekly,2026-12-07,138220,listings,vend-market-data facts/listings_weekly.csv,,
 se_cars_content,SE,blocket.se,blocket_mobility_cars_dealer,new_listings,weekly,2026-03-16,4732.7,listings,vend-market-data facts/listings_weekly.csv,,
 se_cars_content,SE,blocket.se,blocket_mobility_cars_dealer,new_listings,weekly,2026-03-23,4657.7,listings,vend-market-data facts/listings_weekly.csv,,
 se_cars_content,SE,blocket.se,blocket_mobility_cars_dealer,new_listings,weekly,2026-03-30,3863.6,listings,vend-market-data facts/listings_weekly.csv,,
@@ -2666,7 +2666,7 @@ se_cars_content,SE,blocket.se,blocket_mobility_cars_dealer,new_listings,weekly,2
 se_cars_content,SE,blocket.se,blocket_mobility_cars_dealer,new_listings,weekly,2026-11-16,4837.1,listings,vend-market-data facts/listings_weekly.csv,,
 se_cars_content,SE,blocket.se,blocket_mobility_cars_dealer,new_listings,weekly,2026-11-23,4607.3,listings,vend-market-data facts/listings_weekly.csv,,
 se_cars_content,SE,blocket.se,blocket_mobility_cars_dealer,new_listings,weekly,2026-11-30,4513.3,listings,vend-market-data facts/listings_weekly.csv,,
-se_cars_content,SE,blocket.se,blocket_mobility_cars_dealer,new_listings,weekly,2026-12-07,5003.8,listings,vend-market-data facts/listings_weekly.csv,,
+se_cars_content,SE,blocket.se,blocket_mobility_cars_dealer,new_listings,weekly,2026-12-07,4552.7,listings,vend-market-data facts/listings_weekly.csv,,
 se_cars_content,SE,blocket.se,blocket_mobility_cars_private,listings,weekly,2026-03-16,15642.6,listings,vend-market-data facts/listings_weekly.csv,,
 se_cars_content,SE,blocket.se,blocket_mobility_cars_private,listings,weekly,2026-03-23,16743.3,listings,vend-market-data facts/listings_weekly.csv,,
 se_cars_content,SE,blocket.se,blocket_mobility_cars_private,listings,weekly,2026-03-30,17707,listings,vend-market-data facts/listings_weekly.csv,,
@@ -2705,7 +2705,7 @@ se_cars_content,SE,blocket.se,blocket_mobility_cars_private,listings,weekly,2026
 se_cars_content,SE,blocket.se,blocket_mobility_cars_private,listings,weekly,2026-11-16,25848.4,listings,vend-market-data facts/listings_weekly.csv,,
 se_cars_content,SE,blocket.se,blocket_mobility_cars_private,listings,weekly,2026-11-23,24976.4,listings,vend-market-data facts/listings_weekly.csv,,
 se_cars_content,SE,blocket.se,blocket_mobility_cars_private,listings,weekly,2026-11-30,24280.3,listings,vend-market-data facts/listings_weekly.csv,,
-se_cars_content,SE,blocket.se,blocket_mobility_cars_private,listings,weekly,2026-12-07,23717.8,listings,vend-market-data facts/listings_weekly.csv,,
+se_cars_content,SE,blocket.se,blocket_mobility_cars_private,listings,weekly,2026-12-07,23636.6,listings,vend-market-data facts/listings_weekly.csv,,
 se_cars_content,SE,blocket.se,blocket_mobility_cars_private,median_price,weekly,2026-10-05,73000,SEK,vend-market-data facts/listings_weekly.csv,,
 se_cars_content,SE,blocket.se,blocket_mobility_cars_private,median_price,weekly,2026-10-12,72000,SEK,vend-market-data facts/listings_weekly.csv,,
 se_cars_content,SE,blocket.se,blocket_mobility_cars_private,median_price,weekly,2026-10-19,70000,SEK,vend-market-data facts/listings_weekly.csv,,
@@ -2749,7 +2749,7 @@ se_cars_content,SE,blocket.se,blocket_mobility_cars_private,new_listings,weekly,
 se_cars_content,SE,blocket.se,blocket_mobility_cars_private,new_listings,weekly,2026-11-16,992.9,listings,vend-market-data facts/listings_weekly.csv,,
 se_cars_content,SE,blocket.se,blocket_mobility_cars_private,new_listings,weekly,2026-11-23,989.3,listings,vend-market-data facts/listings_weekly.csv,,
 se_cars_content,SE,blocket.se,blocket_mobility_cars_private,new_listings,weekly,2026-11-30,961.6,listings,vend-market-data facts/listings_weekly.csv,,
-se_cars_content,SE,blocket.se,blocket_mobility_cars_private,new_listings,weekly,2026-12-07,843.2,listings,vend-market-data facts/listings_weekly.csv,,
+se_cars_content,SE,blocket.se,blocket_mobility_cars_private,new_listings,weekly,2026-12-07,849.7,listings,vend-market-data facts/listings_weekly.csv,,
 se_cars_content,SE,tradera.com,tradera_mobility_cars_dealer,listings,weekly,2026-05-11,37423.1,listings,vend-market-data facts/listings_weekly.csv,,"tradera began syndicating dealer cars from Wayke 2026-05: most dealer stock is Wayke inventory, not dealers listing on tradera directly (E18)"
 se_cars_content,SE,tradera.com,tradera_mobility_cars_dealer,listings,weekly,2026-05-18,39079.8,listings,vend-market-data facts/listings_weekly.csv,,"tradera began syndicating dealer cars from Wayke 2026-05: most dealer stock is Wayke inventory, not dealers listing on tradera directly (E18)"
 se_cars_content,SE,tradera.com,tradera_mobility_cars_dealer,listings,weekly,2026-05-25,40748.2,listings,vend-market-data facts/listings_weekly.csv,,"tradera began syndicating dealer cars from Wayke 2026-05: most dealer stock is Wayke inventory, not dealers listing on tradera directly (E18)"
@@ -2780,7 +2780,7 @@ se_cars_content,SE,tradera.com,tradera_mobility_cars_dealer,listings,weekly,2026
 se_cars_content,SE,tradera.com,tradera_mobility_cars_dealer,listings,weekly,2026-11-16,54263.3,listings,vend-market-data facts/listings_weekly.csv,,"tradera began syndicating dealer cars from Wayke 2026-05: most dealer stock is Wayke inventory, not dealers listing on tradera directly (E18)"
 se_cars_content,SE,tradera.com,tradera_mobility_cars_dealer,listings,weekly,2026-11-23,55000.4,listings,vend-market-data facts/listings_weekly.csv,,"tradera began syndicating dealer cars from Wayke 2026-05: most dealer stock is Wayke inventory, not dealers listing on tradera directly (E18)"
 se_cars_content,SE,tradera.com,tradera_mobility_cars_dealer,listings,weekly,2026-11-30,55646,listings,vend-market-data facts/listings_weekly.csv,,"tradera began syndicating dealer cars from Wayke 2026-05: most dealer stock is Wayke inventory, not dealers listing on tradera directly (E18)"
-se_cars_content,SE,tradera.com,tradera_mobility_cars_dealer,listings,weekly,2026-12-07,56581.7,listings,vend-market-data facts/listings_weekly.csv,,"tradera began syndicating dealer cars from Wayke 2026-05: most dealer stock is Wayke inventory, not dealers listing on tradera directly (E18)"
+se_cars_content,SE,tradera.com,tradera_mobility_cars_dealer,listings,weekly,2026-12-07,56604.1,listings,vend-market-data facts/listings_weekly.csv,,"tradera began syndicating dealer cars from Wayke 2026-05: most dealer stock is Wayke inventory, not dealers listing on tradera directly (E18)"
 se_cars_content,SE,tradera.com,tradera_mobility_cars_private,listings,weekly,2026-04-20,1717,listings,vend-market-data facts/listings_weekly.csv,,
 se_cars_content,SE,tradera.com,tradera_mobility_cars_private,listings,weekly,2026-04-27,1771.6,listings,vend-market-data facts/listings_weekly.csv,,
 se_cars_content,SE,tradera.com,tradera_mobility_cars_private,listings,weekly,2026-05-04,1867.3,listings,vend-market-data facts/listings_weekly.csv,,
@@ -2814,7 +2814,7 @@ se_cars_content,SE,tradera.com,tradera_mobility_cars_private,listings,weekly,202
 se_cars_content,SE,tradera.com,tradera_mobility_cars_private,listings,weekly,2026-11-16,3278.4,listings,vend-market-data facts/listings_weekly.csv,,
 se_cars_content,SE,tradera.com,tradera_mobility_cars_private,listings,weekly,2026-11-23,3231.4,listings,vend-market-data facts/listings_weekly.csv,,
 se_cars_content,SE,tradera.com,tradera_mobility_cars_private,listings,weekly,2026-11-30,3244,listings,vend-market-data facts/listings_weekly.csv,,
-se_cars_content,SE,tradera.com,tradera_mobility_cars_private,listings,weekly,2026-12-07,3232.7,listings,vend-market-data facts/listings_weekly.csv,,
+se_cars_content,SE,tradera.com,tradera_mobility_cars_private,listings,weekly,2026-12-07,3229.1,listings,vend-market-data facts/listings_weekly.csv,,
 se_cars_content,SE,tradera.com,tradera_mobility_cars_private,median_price,weekly,2026-10-05,50000,SEK,vend-market-data facts/listings_weekly.csv,,
 se_cars_content,SE,tradera.com,tradera_mobility_cars_private,median_price,weekly,2026-10-12,52000,SEK,vend-market-data facts/listings_weekly.csv,,
 se_cars_content,SE,tradera.com,tradera_mobility_cars_private,median_price,weekly,2026-10-19,54000,SEK,vend-market-data facts/listings_weekly.csv,,
@@ -2884,7 +2884,7 @@ se_cars_content,SE,derived,tradera_over_blocket_private,listings_ratio,weekly,20
 se_cars_content,SE,derived,tradera_over_blocket_private,listings_ratio,weekly,2026-11-16,0.1268,ratio,derived from listings_weekly,,"private car stock, tradera / blocket"
 se_cars_content,SE,derived,tradera_over_blocket_private,listings_ratio,weekly,2026-11-23,0.1294,ratio,derived from listings_weekly,,"private car stock, tradera / blocket"
 se_cars_content,SE,derived,tradera_over_blocket_private,listings_ratio,weekly,2026-11-30,0.1336,ratio,derived from listings_weekly,,"private car stock, tradera / blocket"
-se_cars_content,SE,derived,tradera_over_blocket_private,listings_ratio,weekly,2026-12-07,0.1363,ratio,derived from listings_weekly,,"private car stock, tradera / blocket"
+se_cars_content,SE,derived,tradera_over_blocket_private,listings_ratio,weekly,2026-12-07,0.1366,ratio,derived from listings_weekly,,"private car stock, tradera / blocket"
 cars_arpa,DK,bilbasen.dk/dba.dk,Vend Marketplaces: Denmark Private,ads_mobility,quarterly,2024-12-31,40,thousand_ads,Schibsted Marketplaces Q4 2024 slides - Mobility KPIs (p7) https://web.quartr.com/m/sources/s81991469953,,NAA.; YoY 2%
 cars_arpa,DK,bilbasen.dk/dba.dk,Vend Marketplaces: Denmark Private,ads_mobility,quarterly,2025-03-31,36,thousand_ads,Schibsted Marketplaces Q1 2025 slides - Mobility KPIs (p5) https://web.quartr.com/m/sources/s64073198185,,NAA.; YoY -30%
 cars_arpa,DK,bilbasen.dk/dba.dk,Vend Marketplaces: Denmark Private,ads_mobility,quarterly,2025-06-30,30,thousand_ads,Vend Q2 2025 slides - Mobility (p6) https://web.quartr.com/m/sources/s70796237550,,NAA.; YoY -51%

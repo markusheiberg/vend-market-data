@@ -37,6 +37,7 @@ terms are relative to each other; values never compare across pairs.
 """
 import argparse
 import csv
+import sys
 import datetime as dt
 from collections import defaultdict
 from pathlib import Path
@@ -268,12 +269,28 @@ def main():
     ap.add_argument("--out", default=ROOT / "analysis" / "marketplace_comparison.csv")
     a = ap.parse_args()
 
-    rows = weekly_rows(read(a.weekly))
-    for path, fn in ((a.trends, trends_rows), (a.kpis, kpi_rows)):
-        if Path(path).exists():
-            rows += fn(read(path))
-        else:
-            print(f"  missing {path}: section skipped")
+    # Every input is required, and all are checked BEFORE the output is touched.
+    # Until 2026-12-14 a missing input printed "section skipped" and the script
+    # still overwrote the CSV without those sections: run as documented with
+    # --trends ../vend-scraper-v2/... from a checkout where that path did not
+    # exist, it silently wrote a file with no Google Trends data at all.
+    missing = [f"  --{name} {path}" for name, path in
+               (("weekly", a.weekly), ("trends", a.trends), ("kpis", a.kpis))
+               if not Path(path).is_file()]
+    if missing:
+        sys.exit("ERROR: input file(s) not found, nothing written:\n" + "\n".join(missing)
+                 + "\nPass the real path, e.g. --trends /path/to/vend-scraper-v2/data/google_trends.csv")
+
+    trends = read(a.trends)
+    # A Trends export missing a configured pair (a run where Google refused one
+    # request exports without it) would drop that pair just as silently.
+    absent = sorted(set(TREND_PAIRS) - {r["comparison"] for r in trends})
+    if absent:
+        sys.exit(f"ERROR: {a.trends} has no rows for {absent}; nothing written. "
+                 "Re-run the google-trends job (vend-scraper-v2 ops.yml -> run-trends) "
+                 "and export, or remove the pair from TREND_PAIRS.")
+
+    rows = weekly_rows(read(a.weekly)) + trends_rows(trends) + kpi_rows(read(a.kpis))
     rows += note_rows()
     order = ["hemnet_booli_content", "hemnet_booli_trends", "finn_hjem_content", "finn_hjem_trends",
              "homes_arpa", "se_cars_content", "cars_arpa", "cars_trends"]
