@@ -15,7 +15,9 @@ Sections (column `section`), in the order of the storyline:
                             (weekly, ours) + tradera/blocket ratios
   7 cars_arpa               Vend-reported mobility ARPA where stated; blocket dealer
                             package mix (weekly, ours)
-  8 cars_trends             Google Trends blocket vs tradera (one compare request)
+  8 cars_trends             Google Trends, two separate compare requests: blocket vs
+                            tradera (brand terms, whole-marketplace interest) and
+                            blocket bil vs tradera bil (cars-specific, low volume)
 
 Every row says where it came from (`source`) and carries any caveat (`note`,
 `quality_flag`). Rows flagged exclude:E## are kept but have value blank, the same
@@ -64,12 +66,17 @@ NOTES = {
 TREND_PAIRS = {
     "booli_vs_hemnet": "hemnet_booli_trends",
     "blocket_vs_tradera": "cars_trends",
+    "blocket_bil_vs_tradera_bil": "cars_trends",
     "finn_bolig_vs_hjem": "finn_hjem_trends",
 }
 TREND_NOTE = "relative to the other term of this pair (pair's higher peak week = 100)"
 TREND_NOTES = {
     "finn_bolig_vs_hjem": TREND_NOTE + "; hjem.no is small next to finn bolig and often "
                           "below Google's reporting threshold (reads 0)",
+    "blocket_bil_vs_tradera_bil": TREND_NOTE + "; car-specific searches, low volume: tradera "
+                                  "bil is below Google's reporting threshold (reads 0) in most "
+                                  "weeks. A separate request from the blocket vs tradera brand "
+                                  "pair, so the two pairs compare nothing with each other",
 }
 INDEX_BASE_YEAR = 2022
 # Below this yearly mean the base year is noise, not a level: hjem.no's 2022 mean
