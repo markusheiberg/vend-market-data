@@ -3345,3 +3345,9 @@ date,country,site,vertical,segment,package,metric,value,unit,is_sample,quality_f
 2026-12-07,FI,oikotie.fi,real_estate_homes,,,new_listings,409,listings,0,,7
 2026-12-07,SE,tradera.com,mobility_cars,dealer,,listings,56604.1,listings,0,,7
 2026-12-07,SE,tradera.com,mobility_cars,private,,listings,3229.1,listings,0,,7
+2026-12-13,NO,finn.no,real_estate_homes,,large,package_count,10836,listings,0,,
+2026-12-13,NO,finn.no,real_estate_homes,,large,package_share,63.6,pct,0,,
+2026-12-13,NO,finn.no,real_estate_homes,,medium,package_count,5532,listings,0,,
+2026-12-13,NO,finn.no,real_estate_homes,,medium,package_share,32.5,pct,0,,
+2026-12-13,NO,finn.no,real_estate_homes,,small,package_count,677,listings,0,,
+2026-12-13,NO,finn.no,real_estate_homes,,small,package_share,4,pct,0,,

@@ -1,6 +1,6 @@
 # Vend market digest
 
-Generated 2026-12-14 14:15 UTC. Data up to **2026-12-13**.
+Generated 2026-12-14 22:28 UTC. Data up to **2026-12-13**.
 Read `CATALOG.md` for what each series means and `events.csv` before trusting a jump.
 
 ## Series with no value today
@@ -53,7 +53,7 @@ full crawl of used homes.
 |---|---|---|---|---|
 | blocket.se | mobility_cars | 2026-11-30 | basis 71.8 / pluss 1.1 / premium 27.0 | basis 68.1 / pluss 1.8 / premium 30.2 |
 | finn.no | mobility_cars | 2026-11-30 | basis 32.3 / pluss 24.6 / premium 43.1 | basis 36.3 / pluss 22.4 / premium 41.4 |
-| finn.no | real_estate_homes | 2026-12-06 | large 63.9 / medium 32.4 / small 3.8 | large 63.4 / medium 33.5 / small 3.1 |
+| finn.no | real_estate_homes | 2026-12-13 | large 63.6 / medium 32.5 / small 4.0 | large 63.7 / medium 33.1 / small 3.2 |
 
 ## Danish dealer market (bilinfo, weekly)
 

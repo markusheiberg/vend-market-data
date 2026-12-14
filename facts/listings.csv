@@ -11475,6 +11475,12 @@ date,grain,country,site,vertical,segment,package,metric,value,unit,is_sample,qua
 2026-12-13,daily,NO,finn.no,mobility_other,private,,new_listings,191,listings,0,,vend-scraper-v2/daily_filtered
 2026-12-13,daily,NO,finn.no,real_estate_homes,,,listings,17045,listings,0,,vend-scraper-v2/daily_filtered
 2026-12-13,daily,NO,finn.no,real_estate_homes,,,new_listings,18,listings,0,,vend-scraper-v2/daily_filtered
+2026-12-13,weekly,NO,finn.no,real_estate_homes,,large,package_count,10836,listings,0,,finn-bolig-packages/packages_history
+2026-12-13,weekly,NO,finn.no,real_estate_homes,,large,package_share,63.6,pct,0,,finn-bolig-packages/packages_history
+2026-12-13,weekly,NO,finn.no,real_estate_homes,,medium,package_count,5532,listings,0,,finn-bolig-packages/packages_history
+2026-12-13,weekly,NO,finn.no,real_estate_homes,,medium,package_share,32.5,pct,0,,finn-bolig-packages/packages_history
+2026-12-13,weekly,NO,finn.no,real_estate_homes,,small,package_count,677,listings,0,,finn-bolig-packages/packages_history
+2026-12-13,weekly,NO,finn.no,real_estate_homes,,small,package_share,4,pct,0,,finn-bolig-packages/packages_history
 2026-12-13,daily,NO,finn.no,real_estate_homes_new,,,listings,17199,listings,0,,vend-scraper-v2/daily_filtered
 2026-12-13,daily,NO,finn.no,real_estate_homes_new,,,new_listings,72,listings,0,,vend-scraper-v2/daily_filtered
 2026-12-13,daily,NO,finn.no,real_estate_other,,,listings,25262,listings,0,,vend-scraper-v2/daily_filtered
