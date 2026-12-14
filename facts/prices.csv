@@ -448,3 +448,14 @@ observed_date,country,site,vertical,currency,event,source,year,category,subcateg
 2026-12-10,,,,,removed,finn_cars_2027,2027,bil,bilannonser,Basis,,15001-30000,,,,,,2026-12-10T05:00:54.599509+00:00,https://www.finn.no/bedriftskunde/motor/pakker-priser-og-rabatter-for-2027
 2026-12-10,,,,,removed,finn_cars_2027,2027,bil,bilannonser,Pluss,,15001-30000,,,,,,2026-12-10T05:00:54.599509+00:00,https://www.finn.no/bedriftskunde/motor/pakker-priser-og-rabatter-for-2027
 2026-12-10,,,,,removed,finn_cars_2027,2027,bil,bilannonser,Premium,,15001-30000,,,,,,2026-12-10T05:00:54.599509+00:00,https://www.finn.no/bedriftskunde/motor/pakker-priser-og-rabatter-for-2027
+2026-12-14,NO,finn.no,mobility_cars,NOK,new,finn_cars,2026,bil,bilannonser,Basis,,15001+,157,,,0,,2026-12-14T06:10:00.838489+00:00,https://www.finn.no/bedriftskunde/motor/priser/priser-bilannonsering
+2026-12-14,NO,finn.no,mobility_cars,NOK,new,finn_cars,2026,bil,bilannonser,Pluss,,15001+,189,,,0,,2026-12-14T06:10:00.838489+00:00,https://www.finn.no/bedriftskunde/motor/priser/priser-bilannonsering
+2026-12-14,NO,finn.no,mobility_cars,NOK,new,finn_cars,2026,bil,bilannonser,Premium,,15001+,211,,,0,,2026-12-14T06:10:00.838489+00:00,https://www.finn.no/bedriftskunde/motor/priser/priser-bilannonsering
+2026-12-14,NO,finn.no,mobility_cars,NOK,removed,finn_cars,2026,bil,bilannonser,Basis,,15001-30000,,,,,,2026-12-14T06:10:00.838489+00:00,https://www.finn.no/bedriftskunde/motor/priser/priser-bilannonsering
+2026-12-14,NO,finn.no,mobility_cars,NOK,removed,finn_cars,2026,bil,bilannonser,Pluss,,15001-30000,,,,,,2026-12-14T06:10:00.838489+00:00,https://www.finn.no/bedriftskunde/motor/priser/priser-bilannonsering
+2026-12-14,NO,finn.no,mobility_cars,NOK,removed,finn_cars,2026,bil,bilannonser,Premium,,15001-30000,,,,,,2026-12-14T06:10:00.838489+00:00,https://www.finn.no/bedriftskunde/motor/priser/priser-bilannonsering
+2026-12-14,,,,,removed,dba_boost,2026,boost,abonnement,Standard,,10 fremhævede,,,,,,2026-12-14T06:10:00.838489+00:00,https://boost.dba.dk/
+2026-12-14,,,,,removed,dba_boost,2026,boost,abonnement,Advanced,,20 fremhævede,,,,,,2026-12-14T06:10:00.838489+00:00,https://boost.dba.dk/
+2026-12-14,,,,,removed,dba_boost,2026,boost,abonnement,Plus,,50 fremhævede,,,,,,2026-12-14T06:10:00.838489+00:00,https://boost.dba.dk/
+2026-12-14,,,,,removed,dba_boost,2026,boost,abonnement,Premium,,100 fremhævede,,,,,,2026-12-14T06:10:00.838489+00:00,https://boost.dba.dk/
+2026-12-14,,,,,removed,dba_boost,2026,boost,abonnement,Ultimate,,200 fremhævede,,,,,,2026-12-14T06:10:00.838489+00:00,https://boost.dba.dk/
