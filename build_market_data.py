@@ -573,6 +573,7 @@ CALIBRATION = [
 ]
 BY_LABEL = {c[0]: c[1] for c in CALIBRATION}
 FIRST_SEEN = "finn.no used homes, first seen"
+EST_NOTE = ""
 ANCHORED = "finn.no residential for sale, thin months anchored on Eiendom Norge"
 ANCHORED_TOTAL = "finn.no real estate total, homes anchored on Eiendom Norge"
 EN_LISTED = "Eiendom Norge homes listed (official, monthly)"
@@ -689,7 +690,7 @@ def sheet_pre_silent(wb, rows: list[dict], series: dict, first_seen: list[tuple]
         r += 1
     r += 2
     ws.cell(row=r, column=1, value="Scraped new listings over the same two months").font = BLOCK
-    ws.cell(row=r + 1, column=1, value="Scraped = the days in the period, a missing day filled with the mean of the "
+    ws.cell(row=r + 1, column=1, value=(EST_NOTE + " " if EST_NOTE else "") + "Scraped = the days in the period, a missing day filled with the mean of the "
             "same weekday; it counts renewals and bumps, so the ratio sits above 1. Reported mobility covers all "
             "vehicles: 'cars only' shows how much of it the cars are. 'First seen' counts homes new in each weekly "
             "crawl, so renewals are out. 'Anchored' replaces a month with a hole in it by Eiendom Norge's homes "
@@ -786,7 +787,7 @@ SPLICE = [
 def sheet_calibration(wb, series: dict, kpis: list[dict], first_seen: list[tuple], en: dict):
     ws = wb.create_sheet("Volume calibration")
     title(ws, "Scraped new listings against reported volumes, per quarter",
-          "Scraped = the days in the quarter, a missing day filled with the mean of the same weekday, so gaps "
+          (EST_NOTE + " " if EST_NOTE else "") + "Scraped = the days in the quarter, a missing day filled with the mean of the same weekday, so gaps "
           "neither shrink nor tilt it. The scrape counts every ad published that day, renewals and bumps included, "
           "so the ratio sits above 1. Reported mobility covers all vehicles; the 'cars only' rows show the cars' part "
           "of it. 'First seen' counts homes new in each weekly crawl (renewals out). What matters is "
@@ -1008,9 +1009,16 @@ def main():
     sheet_position(wb, series, read_csv(overlap_path) if overlap_path.exists() else [], listings)
     first_seen = first_seen_runs(src)
     en = en_listed(ext)
-    sheet_calibration(wb, series, read_csv(ROOT / "manual" / "reported_kpis.csv"), first_seen, en)
+    # the volume sums read the flagged gap estimates; stock and position sheets stay as scraped
+    est_path = ROOT / "facts" / "listings_estimates.csv"
+    flows, added = vm.with_estimates(series, read_csv(est_path) if est_path.exists() else [])
+    global EST_NOTE
+    EST_NOTE = ("Includes estimated days from facts/listings_estimates.csv (counted as valid days): "
+                + "; ".join(f"{k[0]} {k[1]} {n} days" for k, n in sorted(added.items()) if k[3] == "new_listings")
+                + ". See manual/gap_estimates.csv for the method.") if added else ""
+    sheet_calibration(wb, flows, read_csv(ROOT / "manual" / "reported_kpis.csv"), first_seen, en)
     ps_path = ROOT / "facts" / "pre_silent.csv"
-    sheet_pre_silent(wb, read_csv(ps_path) if ps_path.exists() else [], series, first_seen, en)
+    sheet_pre_silent(wb, read_csv(ps_path) if ps_path.exists() else [], flows, first_seen, en)
     sheet_stock_history(wb, stock)
     sheet_splice(wb, series, stock)
     sheet_external_data(wb, ext)

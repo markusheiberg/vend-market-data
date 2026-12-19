@@ -34,8 +34,9 @@ commits `facts/`, `reference/` and `digest/`. Read `CATALOG.md` for the schema.
   letters; the `note` column carries each figure's footnote.
 - **Estimates never go into `facts/listings.csv`.** `gap_estimates.py` writes best
   guesses for the gaps in `manual/gap_estimates.csv` to `facts/listings_estimates.csv`,
-  flagged `estimate:<event id>`. The workbooks do not read it: their quarterly sums
-  fill a gap themselves (`volume_model.anchored_flow`). In BigQuery the same rows
+  flagged `estimate:<event id>`. `Market_data.xlsx` reads it for its volume sums
+  (Volume calibration, Pre-silent volumes) through `volume_model.with_estimates`, which
+  fills only days with no clean scraped value; the stock and position sheets stay as scraped. In BigQuery the same rows
   are `market_scraper.market_counts_estimates`, loaded by vend-scraper-v2's
   `ops.yml` → `load-estimates`; never `market_counts`.
 - `build_market_data.py` builds `Market_data.xlsx`, the analyst workbook, by
