@@ -118,7 +118,10 @@ def exclude_note(events: list[dict], site: str, vertical: str, day: date) -> str
 # ------------------------------------------------------------------ upstream workbooks
 
 def run_builder(script: Path, csv_path: Path, out: Path):
-    r = subprocess.run([sys.executable, script.name, "--csv", str(csv_path), "--out", str(out)],
+    # The builder runs in its own directory (it imports workbook_config), so
+    # every path handed to it must be absolute.
+    r = subprocess.run([sys.executable, script.name, "--csv", str(csv_path.resolve()),
+                        "--out", str(out.resolve())],
                        cwd=script.parent, capture_output=True, text=True)
     if r.returncode != 0:
         raise RuntimeError(f"{script.name} failed:\n{r.stdout[-2000:]}\n{r.stderr[-2000:]}")
@@ -517,7 +520,7 @@ def main():
     ap.add_argument("--sources", default=None, help="dir holding the source repo checkouts")
     ap.add_argument("--out", default="Market_data.xlsx")
     args = ap.parse_args()
-    src = Path(args.sources) if args.sources else ROOT / "sources"
+    src = (Path(args.sources) if args.sources else ROOT / "sources").resolve()
     if not (src / "vend-scraper-v2").exists():
         src = ROOT.parent
     scraper = src / "vend-scraper-v2"

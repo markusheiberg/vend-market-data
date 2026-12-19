@@ -280,10 +280,30 @@ def ofv_used_articles(sitemap: str, today: date, days: int = 100) -> list[str]:
 
 
 def fetch_ofv_used(today):
-    out = []
-    for url in ofv_used_articles(http(OFV_SITEMAP).decode("utf-8", "replace"), today):
-        out += parse_ofv_used_article(get_text(url), url, today)
-    return out + parse_ofv_used_page(get_text(OFV_STAT), today)   # the page wins
+    """Both routes, independently: the page failing must not cost the article's
+    month, and the other way round. Raises only when neither gives a row."""
+    out, problems = [], []
+    try:
+        for url in ofv_used_articles(http(OFV_SITEMAP).decode("utf-8", "replace"), today):
+            out += parse_ofv_used_article(get_text(url), url, today)
+    except Exception as e:
+        problems.append(f"articles: {e}")
+    try:
+        time.sleep(PAUSE)
+        raw = http(OFV_STAT).decode("utf-8", "replace")
+        try:
+            out += parse_ofv_used_page(page_text(raw), today)   # the page wins
+        except ValueError as e:
+            # What was served instead: tells a block page from a changed layout.
+            raise ValueError(f"{e} ({len(raw)} bytes, 'Eierskifter' x{raw.count('Eierskifter')}, "
+                             f"'Forrige' x{raw.count('Forrige')})")
+    except Exception as e:
+        problems.append(f"page: {e}")
+    for msg in problems:
+        print(f"::warning::OFV used cars, {msg}")
+    if not out:
+        raise ValueError("; ".join(problems) or "no rows")
+    return out
 
 
 # -- Sweden, used cars: Vroom's monthly "Bilmarknaden" release (dealer sales of
