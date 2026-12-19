@@ -439,7 +439,14 @@ def listings_table(listings: list[dict], as_of: date) -> list[str]:
                 and not r["quality_flag"].startswith("exclude")):
             key = (r["site"], r["vertical"], r["segment"])
             d = date.fromisoformat(r["date"])
-            series[key][d] = float(r["value"])
+            v = float(r["value"])
+            # ...except a zero. A live stock of 0 is a failed scrape, never a
+            # move: oikotie.fi wrote 0 for 2026-11-09..15, and four weeks later
+            # those zeros in the comparison window read as "+32.6%" on a stock
+            # that had fallen 7%.
+            if v <= 0:
+                continue
+            series[key][d] = v
             if r["quality_flag"] == "outlier":
                 flagged.add((key, d))
 

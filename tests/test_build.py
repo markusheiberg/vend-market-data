@@ -198,6 +198,20 @@ class BuildTest(unittest.TestCase):
         self.assertIn("Missing inputs", digest)          # absent files are reported, not fatal
         self.assertIn("| finn.no | mobility_cars | dealer | 1 037 |", digest)
 
+    def test_digest_ignores_zero_stock(self):
+        """A stock of 0 is a failed scrape: it must not drag a window average."""
+        as_of = date(2026, 12, 18)
+        rows = []
+        for i in range(40):
+            d = as_of - timedelta(days=i)
+            zero = date(2026, 11, 17) <= d <= date(2026, 11, 20)      # in the 4-weeks-ago window
+            rows.append({"grain": "daily", "metric": "listings", "site": "oikotie.fi",
+                         "vertical": "real_estate_homes", "segment": "", "date": d.isoformat(),
+                         "value": "0" if zero else "1000", "quality_flag": "outlier" if zero else ""})
+        line = [l for l in build.listings_table(rows, as_of) if l.startswith("| oikotie.fi")][0]
+        self.assertIn("| +0.0% |", line.replace("| +0.0% | +0.0% |", "| +0.0% |"))
+        self.assertNotIn("+3", line)
+
     def test_missing_input_keeps_previous_data(self):
         self._build()
         before_changes = _read(self.out / "facts/price_changes.csv")
