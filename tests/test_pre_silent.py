@@ -94,5 +94,30 @@ class PeriodFlowTest(unittest.TestCase):
         self.assertEqual(vm.period_flow({}, date(2026, 10, 1), date(2026, 11, 30)), (None, 0, 61))
 
 
+class FillTest(unittest.TestCase):
+    def test_missing_days_take_their_weekday_mean(self):
+        # two weeks: weekdays 100, weekends 10. The second weekend is missing.
+        first = date(2026, 10, 5)                                   # a Monday
+        s = {date.fromordinal(first.toordinal() + i): (10.0 if i % 7 >= 5 else 100.0) for i in range(12)}
+        tot, n, days = vm.filled_total(s, first, date(2026, 10, 18))
+        self.assertEqual((tot, n, days), (10 * 100 + 4 * 10, 12, 14))      # a plain mean would give 1,190
+
+    def test_weekday_never_scraped_takes_the_overall_mean(self):
+        s = {date(2026, 10, 5): 100.0, date(2026, 10, 6): 50.0}
+        self.assertEqual(vm.filled_total(s, date(2026, 10, 5), date(2026, 10, 7))[0], 225.0)
+
+    def test_quarterly_flow_uses_it(self):
+        s = {date(2026, 7, 1): 10.0}
+        self.assertEqual(vm.quarterly_flow(s)["2026Q3"], (920.0, 1, 92))
+
+    def test_interval_flow_spreads_runs_and_skips_gaps(self):
+        runs = [(date(2026, 9, 27), date(2026, 10, 4), 700),        # 3 of its 7 days fall in September
+                (date(2026, 10, 4), date(2026, 10, 11), 1400)]
+        tot, n, days = vm.interval_flow(runs, date(2026, 10, 1), date(2026, 10, 31))
+        self.assertEqual((n, days), (11, 31))
+        self.assertAlmostEqual(tot, (4 * 100 + 7 * 200) / 11 * 31)
+        self.assertEqual(vm.interval_flow([], date(2026, 10, 1), date(2026, 10, 31)), (None, 0, 31))
+
+
 if __name__ == "__main__":
     unittest.main()

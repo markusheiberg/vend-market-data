@@ -32,7 +32,7 @@ import sys
 import tempfile
 from collections import defaultdict
 from copy import copy
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 from openpyxl import load_workbook
@@ -542,36 +542,87 @@ def sheet_stock_history(wb, stock: list[dict]):
 K = lambda site, vertical, segment, metric="new_listings": (site, vertical, segment, metric)
 
 # label, scraped series summed, (reported metric, reported segment), note
+MOB = "cars + other mobility"
 CALIBRATION = [
     ("finn.no mobility, professional", [K("finn.no", "mobility_cars", "dealer"), K("finn.no", "mobility_other", "dealer")],
-     ("ads_mobility", "Norway Professional"), "cars + other mobility, dealers"),
+     ("ads_mobility", "Norway Professional"), f"{MOB}, dealers"),
+    ("finn.no cars only, professional", [K("finn.no", "mobility_cars", "dealer")],
+     ("ads_mobility", "Norway Professional"), "cars only, dealers (reported covers all mobility)"),
     ("finn.no mobility, private", [K("finn.no", "mobility_cars", "private"), K("finn.no", "mobility_other", "private")],
-     ("ads_mobility", "Norway Private"), "cars + other mobility, private"),
+     ("ads_mobility", "Norway Private"), f"{MOB}, private"),
+    ("finn.no cars only, private", [K("finn.no", "mobility_cars", "private")],
+     ("ads_mobility", "Norway Private"), "cars only, private (reported covers all mobility)"),
     ("blocket.se mobility, professional", [K("blocket.se", "mobility_cars", "dealer"), K("blocket.se", "mobility_other", "dealer")],
-     ("ads_mobility", "Sweden Professional (like-for-like, excl. spare parts/accessories)"), "cars + other mobility, dealers"),
+     ("ads_mobility", "Sweden Professional (like-for-like, excl. spare parts/accessories)"), f"{MOB}, dealers"),
+    ("blocket.se cars only, professional", [K("blocket.se", "mobility_cars", "dealer")],
+     ("ads_mobility", "Sweden Professional (like-for-like, excl. spare parts/accessories)"),
+     "cars only, dealers (reported covers all mobility)"),
     ("blocket.se mobility, private", [K("blocket.se", "mobility_cars", "private"), K("blocket.se", "mobility_other", "private")],
-     ("ads_mobility", "Sweden Private (like-for-like, excl. spare parts/accessories)"), "cars + other mobility, private"),
+     ("ads_mobility", "Sweden Private (like-for-like, excl. spare parts/accessories)"), f"{MOB}, private"),
+    ("blocket.se cars only, private", [K("blocket.se", "mobility_cars", "private")],
+     ("ads_mobility", "Sweden Private (like-for-like, excl. spare parts/accessories)"),
+     "cars only, private (reported covers all mobility)"),
     ("finn.no residential for sale", [K("finn.no", "real_estate_homes", "")],
-     ("naa_residential_for_sale", "Residential for sale"), "used homes"),
+     ("naa_residential_for_sale", "Residential for sale"), "used homes, finn's published-today counter"),
     ("finn.no real estate total", [K("finn.no", "real_estate_homes", ""), K("finn.no", "real_estate_other", "")],
      ("naa_total", "Norway total excl. new construction"), "used homes + leisure, plots, abroad, rentals"),
     ("hemnet.se published listings", [K("hemnet.se", "real_estate_homes", "")],
      ("published_listings", "Published listings during the quarter"), "for-sale; the scraped series ends 2026-10-25"),
 ]
+BY_LABEL = {c[0]: c[1] for c in CALIBRATION}
+FIRST_SEEN = "finn.no used homes, first seen"
 
 # pre-silent letter series (vertical, segment) -> the scraped new listings it is read against
 PRE_SILENT = [
-    (("Mobility", "Norway Professional"), CALIBRATION[0][1]),
-    (("Mobility", "Norway Private"), CALIBRATION[1][1]),
-    (("Mobility", "Sweden Professional"), CALIBRATION[2][1]),
-    (("Mobility", "Sweden Private"), CALIBRATION[3][1]),
-    (("Real Estate", "Norway Residential for sale"), CALIBRATION[4][1]),
-    (("Real Estate", "Norway Total"), CALIBRATION[5][1]),
-    (("Jobs", "Norway Total"), [K("finn.no", "jobs_listings", "")]),
+    (("Mobility", "Norway Professional"), "finn.no mobility, professional"),
+    (("Mobility", "Norway Professional"), "finn.no cars only, professional"),
+    (("Mobility", "Norway Private"), "finn.no mobility, private"),
+    (("Mobility", "Norway Private"), "finn.no cars only, private"),
+    (("Mobility", "Sweden Professional"), "blocket.se mobility, professional"),
+    (("Mobility", "Sweden Professional"), "blocket.se cars only, professional"),
+    (("Mobility", "Sweden Private"), "blocket.se mobility, private"),
+    (("Mobility", "Sweden Private"), "blocket.se cars only, private"),
+    (("Real Estate", "Norway Residential for sale"), "finn.no residential for sale"),
+    (("Real Estate", "Norway Residential for sale"), FIRST_SEEN),
+    (("Real Estate", "Norway Total"), "finn.no real estate total"),
+    (("Jobs", "Norway Total"), "finn.no jobs"),
 ]
+BY_LABEL["finn.no jobs"] = [K("finn.no", "jobs_listings", "")]
 
 
-def sheet_pre_silent(wb, rows: list[dict], series: dict):
+def first_seen_runs(src: Path) -> list[tuple]:
+    """finn used homes seen for the first time in each weekly crawl, as
+    [(previous run date, run date, count)]. From finn-bolig-packages:
+    package_mix_new.csv when it is there (it marks partial runs), else the
+    geo grid of new listings. A run after a gap of more than 8 days, or one
+    marked unusable, is left out: what was listed and sold inside the gap was
+    never seen."""
+    data = src / "finn-bolig-packages" / "data"
+    rows = []
+    if (data / "package_mix_new.csv").exists():
+        for x in read_csv(data / "package_mix_new.csv"):
+            rows.append((d(x["run_date"]), float(x["days_since_prev"] or 7), int(float(x["total_new"])),
+                         x.get("usable", "yes") == "yes"))
+    elif (data / "geo_zone_new_history.csv").exists():
+        tot = defaultdict(int)
+        for x in read_csv(data / "geo_zone_new_history.csv"):
+            tot[x["run_date"]] += int(float(x["total_count"]))
+        prev = None
+        for day in sorted(tot):
+            rows.append((d(day), float((d(day) - prev).days) if prev else 7.0, tot[day], True))
+            prev = d(day)
+    return [(run - timedelta(days=round(span)), run, n) for run, span, n, ok in rows if ok and span <= 8]
+
+
+def flow_for(label: str, series: dict, first_seen: list[tuple]):
+    """label -> a function (first day, last day) -> (total, valid days, days)."""
+    if label == FIRST_SEEN:
+        return lambda a, b: vm.interval_flow(first_seen, a, b)
+    s = vm.combine(series, BY_LABEL[label])
+    return lambda a, b: vm.period_flow(s, a, b)
+
+
+def sheet_pre_silent(wb, rows: list[dict], series: dict, first_seen: list[tuple]):
     ws = wb.create_sheet("Pre-silent volumes")
     title(ws, "Vend's pre-silent newsletters: the first two months of each quarter, combined",
           "As reported about two weeks before quarter end (facts/pre_silent.csv, read from vend.com). Ads in "
@@ -602,24 +653,26 @@ def sheet_pre_silent(wb, rows: list[dict], series: dict):
         r += 1
     r += 2
     ws.cell(row=r, column=1, value="Scraped new listings over the same two months").font = BLOCK
-    ws.cell(row=r + 1, column=1, value="Scraped = mean valid day x days in the period; it counts renewals and bumps, "
-            "so the ratio sits above 1. A stable ratio from letter to letter means the scrape tracks the reported "
+    ws.cell(row=r + 1, column=1, value="Scraped = the days in the period, a missing day filled with the mean of the "
+            "same weekday; it counts renewals and bumps, so the ratio sits above 1. Reported mobility covers all "
+            "vehicles: 'cars only' shows how much of it the cars are. 'First seen' counts homes new in each weekly "
+            "crawl, so renewals are out. A stable ratio from letter to letter means the scrape tracks the reported "
             "volume. Blank under 60% day coverage. The change columns compare each letter with the one before "
             "(a different season, so read reported against scraped, not the change itself); a gap inside the "
             "rounding band is not a miss. Compare with the quarterly ratios on Volume calibration.").font = SUB
     r += 2
-    header(ws, r, ["vertical", "segment", "period", "reported", "reported y/y %", "scraped", "valid days", "days",
+    header(ws, r, ["scraped series", "reported segment", "period", "reported", "reported y/y %", "scraped", "valid days", "days",
                    "scraped / reported", "reported change vs previous letter", "scraped change vs previous letter",
                    "scraped - reported (pp)", "rounding in reported change (+/- pp)"])
     r += 1
-    for (vertical, segment), skeys in PRE_SILENT:
-        s, prev = vm.combine(series, skeys), None
+    for (vertical, segment), slabel in PRE_SILENT:
+        flow, prev = flow_for(slabel, series, first_seen), None
         for p in periods:
             x = by.get((vertical, "New approved ads", segment, p[2]))
             if not x:
                 prev = None
                 continue
-            tot, n, days = vm.period_flow(s, d(p[0]), d(p[1]))
+            tot, n, days = flow(d(p[0]), d(p[1]))
             if tot is None:
                 prev = None
                 continue
@@ -631,7 +684,7 @@ def sheet_pre_silent(wb, rows: list[dict], series: dict):
             sc = tot / prev[1] - 1 if ok and prev else None
             # the letter rounds to whole thousands: half a thousand either way at each end
             band = (500 / rep + 500 / prev[0]) * (1 + rc) * 100 if ok and prev else None
-            vals = [vertical, segment, label(p), rep, float(x["yoy_pct"]) if x["yoy_pct"] != "" else None,
+            vals = [slabel, segment, label(p), rep, float(x["yoy_pct"]) if x["yoy_pct"] != "" else None,
                     tot, n, days, ratio, rc, sc, (sc - rc) * 100 if rc is not None else None, band]
             for j, v in enumerate(vals):
                 put(ws, r, 1 + j, v, NUM if j in (3, 5) else "0.0" if j in (4, 11, 12) else "0.00" if j == 8
@@ -653,7 +706,8 @@ def sheet_pre_silent(wb, rows: list[dict], series: dict):
                 v = d(v) if v else None
             put(ws, r + 2 + i, 1 + j, v)
     widths(ws, 14, 13, 4 + 2 * len(periods))
-    ws.column_dimensions["B"].width = 26
+    ws.column_dimensions["A"].width = 34
+    ws.column_dimensions["B"].width = 28
     ws.column_dimensions["C"].width = 30
     ws.freeze_panes = "E5"
 
@@ -690,21 +744,29 @@ SPLICE = [
 ]
 
 
-def sheet_calibration(wb, series: dict, kpis: list[dict]):
+def sheet_calibration(wb, series: dict, kpis: list[dict], first_seen: list[tuple]):
     ws = wb.create_sheet("Volume calibration")
     title(ws, "Scraped new listings against reported volumes, per quarter",
-          "Scraped = mean valid day x days in the quarter, so missing days do not shrink it. The scrape counts "
-          "every ad published that day, renewals and bumps included, so the ratio sits above 1. What matters is "
+          "Scraped = the days in the quarter, a missing day filled with the mean of the same weekday, so gaps "
+          "neither shrink nor tilt it. The scrape counts every ad published that day, renewals and bumps included, "
+          "so the ratio sits above 1. Reported mobility covers all vehicles; the 'cars only' rows show the cars' part "
+          "of it. 'First seen' counts homes new in each weekly crawl (renewals out). What matters is "
           "whether it is STABLE: then the scrape's y/y can stand in for the reported volume's. Ratio is blank "
           "under 60% day coverage.")
     header(ws, 4, ["series", "quarter", "scraped new listings", "valid days", "days", "reported", "scraped / reported",
                    "ratio vs previous quarter", "reported series", "scraped series", "note"])
     r = 5
-    for label, keys, (metric, segment), what in CALIBRATION:
+    fs_quarters = sorted({vm.quarter(run) for _, run, _ in first_seen})
+    fs_flow = {q: vm.interval_flow(first_seen, *vm.quarter_bounds(q)) for q in fs_quarters}
+    entries = [(c[0], vm.quarterly_flow(vm.combine(series, c[1])), c[2], c[3]) for c in CALIBRATION]
+    at = next(i for i, e in enumerate(entries) if e[0] == "finn.no residential for sale") + 1
+    entries.insert(at, (FIRST_SEEN, fs_flow, ("naa_residential_for_sale", "Residential for sale"),
+                        "homes new in each weekly crawl of finn-bolig-packages; from 2026-10"))
+    for label, flows, (metric, segment), what in entries:
         rep = {k["period"]: float(k["value"]) * 1000 for k in kpis
                if k["metric"] == metric and k["segment"] == segment and "Q" in k["period"]
                and k["unit"].startswith("thousand")}
-        rows = vm.calibrate(vm.quarterly_flow(vm.combine(series, keys)), rep)
+        rows = vm.calibrate(flows, rep)
         prev = None
         for x in rows:
             if x["scraped"] is None:
@@ -895,9 +957,10 @@ def main():
     series = vm.daily_series(listings)
     overlap_path = src / "finn-bolig-packages" / "data" / "hjem_overlap_history.csv"
     sheet_position(wb, series, read_csv(overlap_path) if overlap_path.exists() else [], listings)
-    sheet_calibration(wb, series, read_csv(ROOT / "manual" / "reported_kpis.csv"))
+    first_seen = first_seen_runs(src)
+    sheet_calibration(wb, series, read_csv(ROOT / "manual" / "reported_kpis.csv"), first_seen)
     ps_path = ROOT / "facts" / "pre_silent.csv"
-    sheet_pre_silent(wb, read_csv(ps_path) if ps_path.exists() else [], series)
+    sheet_pre_silent(wb, read_csv(ps_path) if ps_path.exists() else [], series, first_seen)
     sheet_stock_history(wb, stock)
     sheet_splice(wb, series, stock)
     sheet_external_data(wb, ext)
