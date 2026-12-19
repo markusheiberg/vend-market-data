@@ -27,6 +27,11 @@ commits `facts/`, `reference/` and `digest/`. Read `CATALOG.md` for the schema.
 - `build_price_data.py` builds `Price_data.xlsx`: reported ARPA, announced and
   current price lists, recorded price changes, and the package mix for cars and
   homes. Anything about price or mix goes there, not in `Market_data.xlsx`.
+  `price_model.py` holds the list-price ARPA arithmetic (pure functions, tested). The
+  estimate is list price x mix and nothing else: do not fold assumed discounts or
+  upsell into it, since the gap to reported ARPA is the thing being read.
+  `reference/reported_kpis.csv` is the one hand-maintained file under `reference/`:
+  add each quarter's ARPA rows from the report, with source.
 - Tests: `python -m unittest discover -s tests` (stdlib, offline). To build
   locally, symlink the four checkouts into `sources/` and run `python build.py`.
 - Commits to `main` happen only from the workflow on `main`; a branch run prints
