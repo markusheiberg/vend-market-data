@@ -39,6 +39,11 @@ commits `facts/`, `reference/` and `digest/`. Read `CATALOG.md` for the schema.
   fills only days with no clean scraped value; the stock and position sheets stay as scraped. In BigQuery the same rows
   are `market_scraper.market_counts_estimates`, loaded by vend-scraper-v2's
   `ops.yml` → `load-estimates`; never `market_counts`.
+- **A gap is proposed before it is filled.** `gap_estimates.py` lists every run of 5 or
+  more missing days with clean data on both sides and no row in `manual/gap_estimates.csv`,
+  with the fill it would write, in `digest/gap_proposals.md`; the weekly health issue
+  carries the same list. Only the user decides: a row with `decision` = `estimate`
+  fills it, `leave` keeps the hole and ends the proposal. Do not add either row unasked.
 - `build_market_data.py` builds `Market_data.xlsx`, the analyst workbook, by
   running vend-scraper-v2's workbook builders and adding sheets. A layout change
   to the scraper sheets belongs in vend-scraper-v2, not here. It holds volumes only.
