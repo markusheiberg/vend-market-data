@@ -64,5 +64,19 @@ class EstimateTest(unittest.TestCase):
         self.assertEqual(list(out[0]), ge.COLS)
 
 
+class OverlayTest(unittest.TestCase):
+    def test_estimate_fills_a_hole_and_never_replaces_a_scraped_day(self):
+        import volume_model as vm
+        key = ("finn.no", "real_estate_homes", "", "new_listings")
+        series = {key: {D("2026-11-01"): 10.0}}
+        est = [listing(D("2026-11-01"), "new_listings", 99, "estimate:E21"),
+               listing(D("2026-11-02"), "new_listings", 20, "estimate:E21"),
+               listing(D("2026-11-03"), "new_listings", 30)]  # not flagged: ignored
+        out, added = vm.with_estimates(series, est)
+        self.assertEqual(out[key], {D("2026-11-01"): 10.0, D("2026-11-02"): 20.0})
+        self.assertEqual(added, {key: 1})
+        self.assertEqual(series[key], {D("2026-11-01"): 10.0})
+
+
 if __name__ == "__main__":
     unittest.main()

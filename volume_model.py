@@ -30,6 +30,23 @@ def daily_series(rows: list[dict]) -> dict:
     return out
 
 
+def with_estimates(series: dict, est_rows: list[dict]) -> tuple[dict, dict]:
+    """(series with the estimated days added, {key: days added}). An estimate
+    only fills a day the scrape has no clean value for; it never replaces one.
+    est_rows are facts/listings_estimates.csv: every row flagged `estimate:`."""
+    out = {k: dict(v) for k, v in series.items()}
+    added = defaultdict(int)
+    for r in est_rows:
+        if r["grain"] != "daily" or not r["quality_flag"].startswith("estimate:"):
+            continue
+        key = (r["site"], r["vertical"], r["segment"], r["metric"])
+        d = date.fromisoformat(r["date"])
+        if d not in out.setdefault(key, {}):
+            out[key][d] = float(r["value"])
+            added[key] += 1
+    return out, dict(added)
+
+
 def combine(series: dict, keys: list[tuple]) -> dict:
     """Sum of several series, on the days every one of them has a value: a
     day with one part missing would read as a drop."""
