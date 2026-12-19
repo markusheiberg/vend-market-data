@@ -79,7 +79,7 @@ def period_key(p: str):
 def sheet_arpa(wb, kpis: list[dict]):
     ws = wb.create_sheet("Reported ARPA")
     title(ws, "Reported ARPA / ARPL per quarter",
-          "As the companies report it (reference/reported_kpis.csv, each value with its source "
+          "As the companies report it (manual/reported_kpis.csv, each value with its source "
           "there). One row per series; definitions differ between rows, so read along a row, "
           "not down a column. Second block: y/y % as reported.")
     rows = [k for k in kpis if k["metric"].startswith(("arpa", "arpl")) and "Q" in k["period"]]
@@ -154,7 +154,7 @@ def sheet_changes(wb, changes: list[dict]):
     title(ws, "Recorded price changes",
           "Every price the monitor has seen move since its history starts (2026-07-12). A new "
           "year's list is reported here as a change from 2026-12 on. use = no is a scrape glitch "
-          "recorded in events.csv, not a price change.")
+          "recorded in manual/events.csv, not a price change.")
     cols = ["observed_date", "site", "source", "year", "category", "subcategory", "package", "geo",
             "unit_range", "currency", "old_value", "new_value", "change_pct", "use", "quality_flag"]
     header(ws, 4, cols)
@@ -253,7 +253,7 @@ def sheet_homes_new(wb, rows: list[dict]):
 
 # ------------------------------------------------------------------ estimated ARPA
 
-# The reported series each estimate is read against (reference/reported_kpis.csv).
+# The reported series each estimate is read against (manual/reported_kpis.csv).
 REPORTED = {
     "homes": ("arpa_residential_for_sale", "Residential for sale (quarterly series as published from Q1 2025)"),
     "cars_no": ("arpa_mobility", "Norway Professional"),
@@ -594,7 +594,7 @@ NOTES = [
     "                       upsell net of discounts. Homes use every zone x price band x package cell;",
     "                       cars show the list price per dealer volume tier, since dealer sizes are not public.",
     "Homes mix by geo     - finn-bolig-packages data/geo_zone_history.csv, one grid per weekly run.",
-    "Reported ARPA        - reference/reported_kpis.csv, hand-maintained from the quarterly reports.",
+    "Reported ARPA        - manual/reported_kpis.csv, hand-maintained from the quarterly reports.",
     "Announced prices     - next year's list against the current one, where the rows are comparable.",
     "Price changes        - vend-price-monitor, one row per price field that moved.",
     "Price list           - vend-price-monitor, the lists as last scraped.",
@@ -618,11 +618,11 @@ def main():
     if not (src / "finn-mobility-packages").exists():
         src = ROOT.parent
 
-    events = read_csv(ROOT / "events.csv")
+    events = read_csv(ROOT / "manual" / "events.csv")
     latest = read_csv(ROOT / "reference" / "price_list_latest.csv")
     wb = Workbook()
     wb.remove(wb.active)
-    kpis = read_csv(ROOT / "reference" / "reported_kpis.csv")
+    kpis = read_csv(ROOT / "manual" / "reported_kpis.csv")
     history = read_csv(ROOT / "facts" / "prices.csv")
     home_price_rows = read_csv(ROOT / "reference" / "finn_homes_package_prices.csv")
     homes_dir = src / "finn-bolig-packages" / "data"
@@ -636,7 +636,7 @@ def main():
                    if not exclude_note(events, "finn.no", "real_estate_homes", d(x["run_date"]))]
     cars = {w: car_quarters(w, car_mix, events, history) for w in CARS}
     sheet_estimated(wb, kpis, pm.homes_quarters(runs, homes_stock, new_mix), runs, cells, hp, cars, history,
-                    growth_2027(cells, runs, hp, cars, latest, read_csv(ROOT / "announced_manual.csv")))
+                    growth_2027(cells, runs, hp, cars, latest, read_csv(ROOT / "manual" / "announced.csv")))
     sheet_homes_geo(wb, cells, runs)
     sheet_arpa(wb, kpis)
     sheet_announced(wb, latest)

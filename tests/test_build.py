@@ -27,7 +27,8 @@ class BuildTest(unittest.TestCase):
         self.tmp = Path(tempfile.mkdtemp())
         self.src, self.out = self.tmp / "sources", self.tmp / "out"
         self.out.mkdir()
-        shutil.copyfile(ROOT / "events.csv", self.out / "events.csv")
+        (self.out / "manual").mkdir()
+        shutil.copyfile(ROOT / "manual" / "events.csv", self.out / "manual" / "events.csv")
 
         start = date(2026, 9, 1)
         daily = []

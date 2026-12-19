@@ -103,7 +103,7 @@ def put(ws, row, col, value, fmt=None):
 
 
 def exclude_note(events: list[dict], site: str, vertical: str, day: date) -> str:
-    """The exclude event covering a package observation, if any (events.csv)."""
+    """The exclude event covering a package observation, if any (manual/events.csv)."""
     for e in events:
         if e["flag"] != "exclude" or not e["metric"].startswith("package"):
             continue
@@ -163,7 +163,7 @@ def sheet_package_cars(wb, rows: list[dict], events: list[dict]):
           "Counts are a SAMPLE: use the % columns for trends. Until 2026-12 a random 5-10% of the "
           "stock; since then the newest 20% of each price bucket, about one week of new listings "
           "(sample_method). Shares are NOT comparable across that change. use_in_trend = no marks "
-          "a week the classification failed (events.csv); it is left out of the monthly averages.")
+          "a week the classification failed (manual/events.csv); it is left out of the monthly averages.")
     header(ws, 4, ["month_end", "week", "site", "premium", "pluss", "basis", "total",
                    "Premium %", "Pluss %", "Basis %", "sample_fraction", "use_in_trend", "note",
                    "sample_method"])
@@ -523,7 +523,7 @@ EXTRA_NOTES = [
     "Jobs market      - NAV new vacancies and FINN job positions y/y.",
     "Stock history    - finn.no and blocket.se live stock back to 2014, from the old tracker (history only).",
     "external_data    - every external value with its source, and whether it was fetched (api) or typed in (seed, manual).",
-    "External series are fetched by fetch_external.py (statistics APIs and monthly press releases); a month it misses is added by hand in external/manual.csv.",
+    "External series are fetched by fetch_external.py (statistics APIs and monthly press releases); a month it misses is added by hand in manual/external.csv.",
 ]
 
 
@@ -539,7 +539,7 @@ def main():
     if not (scraper / "build_workbook.py").exists():
         sys.exit(f"vend-scraper-v2 checkout not found under {src}")
 
-    events = read_csv(ROOT / "events.csv")
+    events = read_csv(ROOT / "manual" / "events.csv")
     ext = read_csv(ROOT / "facts" / "external.csv")
     stock = read_csv(ROOT / "external" / "seed" / "stock_history.csv")
 
