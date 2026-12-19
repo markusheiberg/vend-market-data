@@ -78,5 +78,39 @@ class OverlayTest(unittest.TestCase):
         self.assertEqual(series[key], {D("2026-11-01"): 10.0})
 
 
+class ProposalTest(unittest.TestCase):
+    def rows(self, hole):
+        out, d = [], D("2026-10-01")
+        while d <= D("2026-11-30"):
+            if not hole[0] <= d <= hole[1]:
+                out += [listing(d, "listings", 1000), listing(d, "new_listings", 10)]
+            d += timedelta(days=1)
+        return out
+
+    def spec(self, decision):
+        return [{"event_id": "E21", "site": "finn.no", "vertical": "real_estate_*", "segment": "",
+                 "date_from": "2026-11-02", "date_to": "2026-11-16", "anchor": "", "decision": decision, "note": ""}]
+
+    def test_an_undecided_gap_is_proposed_with_its_fill(self):
+        got = ge.proposals(self.rows((D("2026-11-02"), D("2026-11-16"))), [], [])
+        self.assertEqual(len(got), 1)
+        self.assertEqual((got[0]["date_from"], got[0]["date_to"], got[0]["days"]), ("2026-11-02", "2026-11-16", 15))
+        self.assertEqual((got[0]["new_listings_sum"], got[0]["stock_mean"]), (150, 1000))
+        self.assertIn("finn.no / real_estate_homes", ge.proposals_md(got))
+
+    def test_a_short_hole_is_not_proposed(self):
+        self.assertEqual(ge.proposals(self.rows((D("2026-11-02"), D("2026-11-05"))), [], []), [])
+
+    def test_a_decided_gap_is_not_proposed_and_leave_is_not_filled(self):
+        rows = self.rows((D("2026-11-02"), D("2026-11-16")))
+        for decision in ("estimate", "leave"):
+            self.assertEqual(ge.proposals(rows, [], self.spec(decision)), [])
+        self.assertEqual(ge.estimate(rows, [], [{**self.spec("leave")[0], "vertical": "real_estate_homes"}]), [])
+
+    def test_an_acknowledged_series_is_skipped(self):
+        acks = [{"site": "finn.no", "vertical": "real_estate_homes", "segment": "*", "metric": "*", "reason": ""}]
+        self.assertEqual(ge.proposals(self.rows((D("2026-11-02"), D("2026-11-16"))), [], [], acks), [])
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -19,9 +19,17 @@ Per gap and series:
                         weekday over the clean days 28 days before the gap and
                         14 after.
 
+A gap nobody has decided on is PROPOSED, not filled: `proposals()` lists every
+run of MIN_GAP_DAYS or more missing days that has clean days on both sides and
+no row in manual/gap_estimates.csv, with the values the estimator would give.
+The list goes to digest/gap_proposals.md and into the weekly health issue.
+Deciding is one row in manual/gap_estimates.csv: `decision` = `estimate` (fill
+it) or `leave` (keep the hole, stop proposing).
+
 Run after build.py:  python gap_estimates.py
 """
 import csv
+import fnmatch
 import statistics
 import sys
 from collections import defaultdict
@@ -34,6 +42,9 @@ ROOT = Path(__file__).resolve().parent
 COLS = ["date", "grain", "country", "site", "vertical", "segment", "package", "metric", "value", "unit",
         "is_sample", "quality_flag", "source"]
 BEFORE, AFTER = 28, 14
+MIN_GAP_DAYS = 5      # shorter holes are left to the weekday fill in the workbook
+# the outside monthly series a flow can be anchored on, where one exists
+ANCHORS = {("finn.no", "real_estate_homes", ""): "NO:homes_listed"}
 
 
 def gap_days(first: date, last: date) -> list[date]:
@@ -97,6 +108,8 @@ def estimate(listings: list[dict], external: list[dict], specs: list[dict]) -> l
         meta.setdefault((r["site"], r["vertical"], r["segment"], r["metric"]), r)
     rows = []
     for sp in specs:
+        if sp.get("decision", "estimate") != "estimate":
+            continue
         first, last = date.fromisoformat(sp["date_from"]), date.fromisoformat(sp["date_to"])
         anchor = {}
         if sp.get("anchor"):
@@ -123,6 +136,73 @@ def estimate(listings: list[dict], external: list[dict], specs: list[dict]) -> l
     return rows
 
 
+def missing_runs(s: dict) -> list[tuple]:
+    """(first, last) of each run of MIN_GAP_DAYS+ missing days between clean days."""
+    days, out = sorted(s), []
+    for a, b in zip(days, days[1:]):
+        if (b - a).days - 1 >= MIN_GAP_DAYS:
+            out.append((a + timedelta(days=1), b - timedelta(days=1)))
+    return out
+
+
+def decided(specs: list[dict], site, vertical, segment, first: date, last: date) -> bool:
+    return any(fnmatch.fnmatch(site, sp["site"]) and fnmatch.fnmatch(vertical, sp["vertical"])
+               and sp["segment"] in ("*", segment)
+               and date.fromisoformat(sp["date_from"]) <= last and first <= date.fromisoformat(sp["date_to"])
+               for sp in specs)
+
+
+def proposals(listings: list[dict], external: list[dict], specs: list[dict], acks: list[dict] = ()) -> list[dict]:
+    """One dict per undecided gap: the series, the days, and what the estimator
+    would write. A series acknowledged as ended (manual/health_ack.csv) is skipped."""
+    series = vm.daily_series(listings)
+    gaps = defaultdict(set)
+    for (site, vertical, segment, metric), s in series.items():
+        if any(fnmatch.fnmatch(site, a["site"]) and fnmatch.fnmatch(vertical, a["vertical"])
+               and a["segment"] in ("*", segment) and fnmatch.fnmatch(metric, a["metric"]) for a in acks):
+            continue
+        for run in missing_runs(s):
+            gaps[(site, vertical, segment)].add(run)
+    out = []
+    for (site, vertical, segment), runs in sorted(gaps.items()):
+        for first, last in sorted(runs):
+            if decided(specs, site, vertical, segment, first, last):
+                continue
+            anchor = ANCHORS.get((site, vertical, segment), "")
+            spec = {"event_id": "E??", "site": site, "vertical": vertical, "segment": segment,
+                    "date_from": first.isoformat(), "date_to": last.isoformat(), "anchor": anchor}
+            rows = estimate(listings, external, [spec])
+            flow = [float(r["value"]) for r in rows if r["metric"] == "new_listings"]
+            stock_ = [float(r["value"]) for r in rows if r["metric"] == "listings"]
+            out.append({**spec, "days": (last - first).days + 1,
+                        "new_listings_sum": round(sum(flow)) if flow else None,
+                        "stock_mean": round(statistics.mean(stock_)) if stock_ else None,
+                        "method": ("anchored on " + anchor if anchor else "weekday mean of the days around the gap")
+                        if flow else "stock only: straight line"})
+    return out
+
+
+def proposals_md(props: list[dict]) -> str:
+    lines = ["# Gaps with no decision", ""]
+    if not props:
+        return "\n".join(lines + ["None. Every gap of %d days or more is either estimated or left on purpose." % MIN_GAP_DAYS]) + "\n"
+    lines += [f"{len(props)} gaps of {MIN_GAP_DAYS} days or more have clean data on both sides and no row in "
+              "`manual/gap_estimates.csv`. The figures are what `gap_estimates.py` would write; nothing is filled "
+              "until a row says so. Add the row with `decision` = `estimate` to fill the gap, or `leave` to keep "
+              "the hole and stop this proposal. Give it an event id from `manual/events.csv`.", "",
+              "| series | from | to | days | proposed new listings | proposed mean stock | how |",
+              "|---|---|---|---:|---:|---:|---|"]
+    for p in props:
+        name = " / ".join(x or "-" for x in (p["site"], p["vertical"], p["segment"]))
+        n = lambda v: "" if v is None else f"{v:,}"
+        lines.append(f"| {name} | {p['date_from']} | {p['date_to']} | {p['days']} | {n(p['new_listings_sum'])} | "
+                     f"{n(p['stock_mean'])} | {p['method']} |")
+    lines += ["", "Rows to paste (set the event id and the decision):", "", "```"]
+    lines += [f"E??,{p['site']},{p['vertical']},{p['segment']},{p['date_from']},{p['date_to']},{p['anchor']},estimate,"
+              for p in props]
+    return "\n".join(lines + ["```"]) + "\n"
+
+
 def read(path: Path) -> list[dict]:
     if not path.exists():
         return []
@@ -131,8 +211,12 @@ def read(path: Path) -> list[dict]:
 
 
 def main() -> int:
-    rows = estimate(read(ROOT / "facts" / "listings.csv"), read(ROOT / "facts" / "external.csv"),
-                    read(ROOT / "manual" / "gap_estimates.csv"))
+    listings, external = read(ROOT / "facts" / "listings.csv"), read(ROOT / "facts" / "external.csv")
+    specs = read(ROOT / "manual" / "gap_estimates.csv")
+    rows = estimate(listings, external, specs)
+    props = proposals(listings, external, specs, read(ROOT / "manual" / "health_ack.csv"))
+    (ROOT / "digest" / "gap_proposals.md").write_text(proposals_md(props), encoding="utf-8")
+    print(f"{len(props)} gaps proposed -> digest/gap_proposals.md")
     out = ROOT / "facts" / "listings_estimates.csv"
     with out.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=COLS, lineterminator="\n")

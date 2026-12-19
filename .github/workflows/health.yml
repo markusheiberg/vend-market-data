@@ -45,5 +45,5 @@ jobs:
             gh issue close "$n" --comment "Superseded by this week's check."
           done
           if [[ "${{ steps.check.outputs.stale }}" != "0" ]]; then
-            gh issue create --label data-health --title "Data health $(date -u '+%Y-%m-%d'): series stopped arriving" --body-file health.md
+            gh issue create --label data-health --title "Data health $(date -u '+%Y-%m-%d'): series stopped or gaps to decide" --body-file health.md
           fi

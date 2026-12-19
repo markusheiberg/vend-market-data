@@ -7,6 +7,9 @@ which opens a GitHub issue when anything is listed.
 
     python health_check.py            # markdown report; exit 1 if anything is stale
 
+A gap that has closed but that nobody has decided on (estimate it or leave it)
+is listed too, with the proposed fill: see gap_estimates.py.
+
 A series known to be dead goes in manual/health_ack.csv (`*` matches anything)
 and is then left out.
 """
@@ -16,6 +19,8 @@ import sys
 from collections import defaultdict
 from datetime import date
 from pathlib import Path
+
+import gap_estimates as ge
 
 ROOT = Path(__file__).resolve().parent
 DAILY_DAYS = 3        # a daily series this far behind the newest daily value
@@ -90,9 +95,14 @@ def report(today: date) -> tuple[str, int]:
         lines += [f"{len(found)} series have stopped arriving. A series that is meant to be dead goes in "
                   "`manual/health_ack.csv`.", "", "| series | grain | last clean value | days behind |", "|---|---|---|---:|"]
         lines += [f"| {s} | {g} | {d} | {n} |" for s, g, d, n in found]
+    listings = read(ROOT / "facts" / "listings.csv")
+    props = ge.proposals(listings, read(ROOT / "facts" / "external.csv"),
+                         read(ROOT / "manual" / "gap_estimates.csv"), acks)
+    if props:
+        lines += ["", ge.proposals_md(props).replace("# Gaps", "## Gaps", 1).rstrip()]
     if acks:
         lines += ["", f"{len(acks)} series are acknowledged as ended and not checked (`manual/health_ack.csv`)."]
-    return "\n".join(lines) + "\n", len(found)
+    return "\n".join(lines) + "\n", len(found) + len(props)
 
 
 if __name__ == "__main__":
