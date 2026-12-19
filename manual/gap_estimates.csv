@@ -2,3 +2,7 @@ event_id,site,vertical,segment,date_from,date_to,anchor,decision,note
 E21,finn.no,real_estate_homes,,2026-11-02,2026-11-16,NO:homes_listed,estimate,New listings anchored on Eiendom Norge homes listed for the month; stock interpolated.
 E21,finn.no,real_estate_homes_new,,2026-11-02,2026-11-16,,estimate,No outside series for new builds: new listings by weekday from the days around the gap; stock interpolated.
 E21,finn.no,real_estate_other,,2026-11-02,2026-11-16,,estimate,"No outside series for leisure, plots, abroad and rentals: new listings by weekday from the days around the gap; stock interpolated."
+E06,bilbasen.dk,mobility_cars,dealer,2026-06-22,2026-08-13,,leave,53 days of dealer stock: too long for a straight line to mean anything. The hole stays.
+E29,hemnet.se,real_estate_homes_incl_upcoming,,2026-11-22,2026-11-28,,estimate,No outside series: new listings by weekday from the days around the gap; stock interpolated.
+E30,hjem.no,real_estate_homes,,2026-04-26,2026-04-30,,estimate,Stock only (hjem has no new-listings count): interpolated.
+E26,oikotie.fi,real_estate_homes,,2026-11-09,2026-11-15,,estimate,No outside series: new listings by weekday from the days around the gap; stock interpolated.
