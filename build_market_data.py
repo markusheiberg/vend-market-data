@@ -566,6 +566,8 @@ CALIBRATION = [
      ("naa_residential_for_sale", "Residential for sale"), "used homes, finn's published-today counter"),
     ("finn.no real estate total", [K("finn.no", "real_estate_homes", ""), K("finn.no", "real_estate_other", "")],
      ("naa_total", "Norway total excl. new construction"), "used homes + leisure, plots, abroad, rentals"),
+    ("finn.no jobs", [K("finn.no", "jobs_listings", "")],
+     ("naa_jobs", "Jobs Norway total (sourced ads not included)"), "job ads, finn's published-today counter"),
     ("hemnet.se published listings", [K("hemnet.se", "real_estate_homes", "")],
      ("published_listings", "Published listings during the quarter"), "for-sale; the scraped series ends 2026-10-25"),
 ]
@@ -587,7 +589,6 @@ PRE_SILENT = [
     (("Real Estate", "Norway Total"), "finn.no real estate total"),
     (("Jobs", "Norway Total"), "finn.no jobs"),
 ]
-BY_LABEL["finn.no jobs"] = [K("finn.no", "jobs_listings", "")]
 
 
 def first_seen_runs(src: Path) -> list[tuple]:
