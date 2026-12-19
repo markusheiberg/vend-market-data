@@ -79,6 +79,61 @@ def period_flow(s: dict, first: date, last: date):
     return filled_total(s, first, last)
 
 
+def months_in(first: date, last: date) -> list[tuple]:
+    """[(year, month)] of the whole calendar months [first, last] spans."""
+    out, y, m = [], first.year, first.month
+    while (y, m) <= (last.year, last.month):
+        out.append((y, m))
+        y, m = (y + 1, 1) if m == 12 else (y, m + 1)
+    return out
+
+
+def month_bounds(ym: tuple) -> tuple[date, date]:
+    return date(ym[0], ym[1], 1), date(ym[0], ym[1], calendar.monthrange(*ym)[1])
+
+
+def monthly_sum(monthly: dict, first: date, last: date):
+    """A monthly series over whole months as (total, days covered, days);
+    total None unless every month is there."""
+    days = last.toordinal() - first.toordinal() + 1
+    months = months_in(first, last)
+    have = [ym for ym in months if ym in monthly]
+    covered = sum(calendar.monthrange(*ym)[1] for ym in have)
+    return (sum(monthly[ym] for ym in months) if len(have) == len(months) else None, covered, days)
+
+
+def anchored_flow(s: dict, anchor: dict, first: date, last: date, min_cov: float = 0.9, back: int = 3):
+    """A daily flow over whole months, where a month with a hole is not filled
+    from its own days but from an outside monthly series that moves with it:
+    estimate = anchor of that month x the mean (scraped / anchor) of the last
+    `back` well-covered months before it. A month with at least `min_cov` of
+    its days is used as scraped. Returns (total, months estimated, months);
+    total None when a thin month has no anchor or no earlier ratio."""
+    def cov(ym):
+        tot, n, days = filled_total(s, *month_bounds(ym))
+        return tot, (n / days if days else 0)
+    months = months_in(first, last)
+    total, estimated = 0.0, 0
+    for ym in months:
+        tot, c = cov(ym)
+        if tot is not None and c >= min_cov:
+            total += tot
+            continue
+        ratios, y, m = [], ym[0], ym[1]
+        for _ in range(24):
+            y, m = (y - 1, 12) if m == 1 else (y, m - 1)
+            t, c2 = cov((y, m))
+            if t is not None and c2 >= min_cov and anchor.get((y, m)):
+                ratios.append(t / anchor[(y, m)])
+            if len(ratios) == back:
+                break
+        if not ratios or not anchor.get(ym):
+            return (None, estimated, len(months))
+        total += anchor[ym] * statistics.mean(ratios)
+        estimated += 1
+    return (total, estimated, len(months))
+
+
 def interval_flow(runs: list[tuple], first: date, last: date):
     """A flow counted per interval (new listings between two weekly crawls)
     as a total over [first, last]. `runs` = [(previous run date, run date,

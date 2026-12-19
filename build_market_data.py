@@ -573,6 +573,11 @@ CALIBRATION = [
 ]
 BY_LABEL = {c[0]: c[1] for c in CALIBRATION}
 FIRST_SEEN = "finn.no used homes, first seen"
+ANCHORED = "finn.no residential for sale, thin months anchored on Eiendom Norge"
+ANCHORED_TOTAL = "finn.no real estate total, homes anchored on Eiendom Norge"
+EN_LISTED = "Eiendom Norge homes listed (official, monthly)"
+HOMES = [K("finn.no", "real_estate_homes", "")]
+OTHER_RE = [K("finn.no", "real_estate_other", "")]
 
 # pre-silent letter series (vertical, segment) -> the scraped new listings it is read against
 PRE_SILENT = [
@@ -585,8 +590,11 @@ PRE_SILENT = [
     (("Mobility", "Sweden Private"), "blocket.se mobility, private"),
     (("Mobility", "Sweden Private"), "blocket.se cars only, private"),
     (("Real Estate", "Norway Residential for sale"), "finn.no residential for sale"),
+    (("Real Estate", "Norway Residential for sale"), ANCHORED),
     (("Real Estate", "Norway Residential for sale"), FIRST_SEEN),
+    (("Real Estate", "Norway Residential for sale"), EN_LISTED),
     (("Real Estate", "Norway Total"), "finn.no real estate total"),
+    (("Real Estate", "Norway Total"), ANCHORED_TOTAL),
     (("Jobs", "Norway Total"), "finn.no jobs"),
 ]
 
@@ -615,15 +623,42 @@ def first_seen_runs(src: Path) -> list[tuple]:
     return [(run - timedelta(days=round(span)), run, n) for run, span, n, ok in rows if ok and span <= 8]
 
 
-def flow_for(label: str, series: dict, first_seen: list[tuple]):
-    """label -> a function (first day, last day) -> (total, valid days, days)."""
+def en_listed(ext: list[dict]) -> dict:
+    """{(year, month): homes listed} from Eiendom Norge's monthly release."""
+    return {(d(x["date"]).year, d(x["date"]).month): float(x["value"]) for x in ext
+            if x["country"] == "NO" and x["series"] == "homes_listed" and x["value"] not in ("", None)}
+
+
+def flow_for(label: str, series: dict, first_seen: list[tuple], en: dict):
+    """label -> a function (first day, last day) -> (total, valid days, days).
+    Periods are whole months (a quarter, or a letter's two months)."""
+    def as_days(fn):
+        # the anchored estimators count months; show the days of the period as covered
+        def run(a, b):
+            tot, _, _ = fn(a, b)
+            days = b.toordinal() - a.toordinal() + 1
+            return (tot, days if tot is not None else 0, days)
+        return run
     if label == FIRST_SEEN:
         return lambda a, b: vm.interval_flow(first_seen, a, b)
+    if label == EN_LISTED:
+        return lambda a, b: vm.monthly_sum(en, a, b)
+    homes = vm.combine(series, HOMES)
+    if label == ANCHORED:
+        return as_days(lambda a, b: vm.anchored_flow(homes, en, a, b))
+    if label == ANCHORED_TOTAL:
+        other = vm.combine(series, OTHER_RE)
+
+        def total(a, b):
+            h, o = vm.anchored_flow(homes, en, a, b)[0], vm.period_flow(other, a, b)
+            ok = h is not None and o[0] is not None and o[1] / o[2] >= 0.6
+            return (h + o[0] if ok else None, 0, 0)
+        return as_days(total)
     s = vm.combine(series, BY_LABEL[label])
     return lambda a, b: vm.period_flow(s, a, b)
 
 
-def sheet_pre_silent(wb, rows: list[dict], series: dict, first_seen: list[tuple]):
+def sheet_pre_silent(wb, rows: list[dict], series: dict, first_seen: list[tuple], en: dict):
     ws = wb.create_sheet("Pre-silent volumes")
     title(ws, "Vend's pre-silent newsletters: the first two months of each quarter, combined",
           "As reported about two weeks before quarter end (facts/pre_silent.csv, read from vend.com). Ads in "
@@ -657,7 +692,10 @@ def sheet_pre_silent(wb, rows: list[dict], series: dict, first_seen: list[tuple]
     ws.cell(row=r + 1, column=1, value="Scraped = the days in the period, a missing day filled with the mean of the "
             "same weekday; it counts renewals and bumps, so the ratio sits above 1. Reported mobility covers all "
             "vehicles: 'cars only' shows how much of it the cars are. 'First seen' counts homes new in each weekly "
-            "crawl, so renewals are out. A stable ratio from letter to letter means the scrape tracks the reported "
+            "crawl, so renewals are out. 'Anchored' replaces a month with a hole in it by Eiendom Norge's homes "
+            "listed that month x the scraped / Eiendom Norge ratio of the three full months before it (finn's "
+            "real estate pages were blocked 2-16 Nov 2026). Eiendom Norge's own count is shown too: it is built on "
+            "finn's listings and sits within a few percent of the reported figure. A stable ratio from letter to letter means the scrape tracks the reported "
             "volume. Blank under 60% day coverage. The change columns compare each letter with the one before "
             "(a different season, so read reported against scraped, not the change itself); a gap inside the "
             "rounding band is not a miss. Compare with the quarterly ratios on Volume calibration.").font = SUB
@@ -667,7 +705,7 @@ def sheet_pre_silent(wb, rows: list[dict], series: dict, first_seen: list[tuple]
                    "scraped - reported (pp)", "rounding in reported change (+/- pp)"])
     r += 1
     for (vertical, segment), slabel in PRE_SILENT:
-        flow, prev = flow_for(slabel, series, first_seen), None
+        flow, prev = flow_for(slabel, series, first_seen, en), None
         for p in periods:
             x = by.get((vertical, "New approved ads", segment, p[2]))
             if not x:
@@ -745,7 +783,7 @@ SPLICE = [
 ]
 
 
-def sheet_calibration(wb, series: dict, kpis: list[dict], first_seen: list[tuple]):
+def sheet_calibration(wb, series: dict, kpis: list[dict], first_seen: list[tuple], en: dict):
     ws = wb.create_sheet("Volume calibration")
     title(ws, "Scraped new listings against reported volumes, per quarter",
           "Scraped = the days in the quarter, a missing day filled with the mean of the same weekday, so gaps "
@@ -757,12 +795,22 @@ def sheet_calibration(wb, series: dict, kpis: list[dict], first_seen: list[tuple
     header(ws, 4, ["series", "quarter", "scraped new listings", "valid days", "days", "reported", "scraped / reported",
                    "ratio vs previous quarter", "reported series", "scraped series", "note"])
     r = 5
-    fs_quarters = sorted({vm.quarter(run) for _, run, _ in first_seen})
-    fs_flow = {q: vm.interval_flow(first_seen, *vm.quarter_bounds(q)) for q in fs_quarters}
-    entries = [(c[0], vm.quarterly_flow(vm.combine(series, c[1])), c[2], c[3]) for c in CALIBRATION]
-    at = next(i for i, e in enumerate(entries) if e[0] == "finn.no residential for sale") + 1
-    entries.insert(at, (FIRST_SEEN, fs_flow, ("naa_residential_for_sale", "Residential for sale"),
-                        "homes new in each weekly crawl of finn-bolig-packages; from 2026-10"))
+    quarters = sorted({vm.quarter(day) for day in vm.combine(series, HOMES)})
+    res = ("naa_residential_for_sale", "Residential for sale")
+    tot = ("naa_total", "Norway total excl. new construction")
+    extra = {"finn.no residential for sale": [
+                 (ANCHORED, res, "a month with a hole = Eiendom Norge homes listed x the scraped / EN ratio of the 3 full months before"),
+                 (FIRST_SEEN, res, "homes new in each weekly crawl of finn-bolig-packages; from 2026-10"),
+                 (EN_LISTED, res, "Eiendom Norge's monthly release, built on finn's listings; no renewals")],
+             "finn.no real estate total": [
+                 (ANCHORED_TOTAL, tot, "homes anchored as above + leisure, plots, abroad, rentals as scraped")]}
+    entries = []
+    for c in CALIBRATION:
+        entries.append((c[0], vm.quarterly_flow(vm.combine(series, c[1])), c[2], c[3]))
+        for label, rk, what in extra.get(c[0], []):
+            fn = flow_for(label, series, first_seen, en)
+            flows = {q: fn(*vm.quarter_bounds(q)) for q in quarters}
+            entries.append((label, {q: v for q, v in flows.items() if v[0] is not None and v[1] / v[2] >= 0.3}, rk, what))
     for label, flows, (metric, segment), what in entries:
         rep = {k["period"]: float(k["value"]) * 1000 for k in kpis
                if k["metric"] == metric and k["segment"] == segment and "Q" in k["period"]
@@ -959,9 +1007,10 @@ def main():
     overlap_path = src / "finn-bolig-packages" / "data" / "hjem_overlap_history.csv"
     sheet_position(wb, series, read_csv(overlap_path) if overlap_path.exists() else [], listings)
     first_seen = first_seen_runs(src)
-    sheet_calibration(wb, series, read_csv(ROOT / "manual" / "reported_kpis.csv"), first_seen)
+    en = en_listed(ext)
+    sheet_calibration(wb, series, read_csv(ROOT / "manual" / "reported_kpis.csv"), first_seen, en)
     ps_path = ROOT / "facts" / "pre_silent.csv"
-    sheet_pre_silent(wb, read_csv(ps_path) if ps_path.exists() else [], series, first_seen)
+    sheet_pre_silent(wb, read_csv(ps_path) if ps_path.exists() else [], series, first_seen, en)
     sheet_stock_history(wb, stock)
     sheet_splice(wb, series, stock)
     sheet_external_data(wb, ext)

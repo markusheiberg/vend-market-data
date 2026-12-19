@@ -119,5 +119,33 @@ class FillTest(unittest.TestCase):
         self.assertEqual(vm.interval_flow([], date(2026, 10, 1), date(2026, 10, 31)), (None, 0, 31))
 
 
+class AnchorTest(unittest.TestCase):
+    def setUp(self):
+        # Aug-Oct fully scraped at 15, 16, 17 a day; November only its first 10 days
+        self.s = {}
+        for m, v, last in ((8, 15.0, 31), (9, 16.0, 30), (10, 17.0, 31), (11, 99.0, 10)):
+            for day in range(1, last + 1):
+                self.s[date(2026, m, day)] = v
+        self.anchor = {(2026, 8): 310.0, (2026, 9): 300.0, (2026, 10): 310.0, (2026, 11): 200.0}
+
+    def test_thin_month_takes_the_anchor_times_the_recent_ratio(self):
+        ratio = (15 * 31 / 310 + 16 * 30 / 300 + 17 * 31 / 310) / 3
+        tot, est, months = vm.anchored_flow(self.s, self.anchor, date(2026, 10, 1), date(2026, 11, 30))
+        self.assertEqual((est, months), (1, 2))
+        self.assertAlmostEqual(tot, 17 * 31 + 200 * ratio)
+
+    def test_full_months_are_left_as_scraped(self):
+        self.assertEqual(vm.anchored_flow(self.s, self.anchor, date(2026, 9, 1), date(2026, 10, 31)),
+                         (16.0 * 30 + 17.0 * 31, 0, 2))
+
+    def test_no_anchor_for_the_thin_month_gives_nothing(self):
+        del self.anchor[(2026, 11)]
+        self.assertIsNone(vm.anchored_flow(self.s, self.anchor, date(2026, 10, 1), date(2026, 11, 30))[0])
+
+    def test_monthly_sum_needs_every_month(self):
+        self.assertEqual(vm.monthly_sum(self.anchor, date(2026, 10, 1), date(2026, 11, 30)), (510.0, 61, 61))
+        self.assertEqual(vm.monthly_sum(self.anchor, date(2026, 11, 1), date(2026, 12, 31)), (None, 30, 61))
+
+
 if __name__ == "__main__":
     unittest.main()
