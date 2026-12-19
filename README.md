@@ -33,7 +33,8 @@ knowledge, and paste this into the project instructions:
 
 1. Create a fine-grained personal access token with **read-only Contents** on
    `vend-scraper-v2`, `finn-mobility-packages`, `finn-bolig-packages` and
-   `vend-price-monitor`.
+   `vend-price-monitor`, and on `google-traffic` for the Search interest sheet
+   (without it that clone only warns and the sheet stays empty).
 2. Add it to this repo as the Actions secret `SOURCES_TOKEN`.
 3. Run "Build consolidated data" from the Actions tab once.
 

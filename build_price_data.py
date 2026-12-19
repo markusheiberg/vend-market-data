@@ -4,6 +4,8 @@ that results. Kept apart from Market_data.xlsx, which is volumes.
   Estimated ARPA       list price x measured mix per vertical against reported ARPA: the gap
                        is upsell net of discounts
   Homes mix by geo     finn.no used homes per weekly run: zone x price band x package, priced
+  Jobs mix             finn.no job ads by full-time / part-time and occupation, priced
+  Private seller prices what private sellers are charged, where it is published
   Reported ARPA        Vend's and Hemnet's reported ARPA / ARPL per quarter, with y/y
   Announced prices     next year's published price lists against this year's, with %
   Price changes        every change the price monitor has recorded
@@ -33,7 +35,7 @@ import price_model as pm
 from build_market_data import (BLOCK, ROOT, SUB, d, exclude_note, header, put, read_csv,
                                sheet_package_cars, sheet_package_homes, title, widths)
 
-ORDER = ["Estimated ARPA", "Homes mix by geo", "Reported ARPA", "Announced prices", "Price changes", "Price list",
+ORDER = ["Estimated ARPA", "Homes mix by geo", "Jobs mix", "Reported ARPA", "Private seller prices", "Announced prices", "Price changes", "Price list",
          "Homes package prices", "Package mix cars", "Package mix homes",
          "Homes new listings", "Price news", "Notes"]
 
@@ -290,11 +292,38 @@ def car_quarters(which: str, mix: list[dict], events: list[dict], history: list[
     ok = [r for r in mix if not exclude_note(events, site, "mobility_cars", d(r["week"]))]
     out = []
     for q, v in sorted(pm.quarterly_shares(ok, file_site, cols).items(), key=lambda kv: period_key(kv[0])):
-        tiers = pm.tier_table(pm.list_at(history, source, pm.quarter_end(q)), tuple(cols))
+        tiers = raw = pm.tier_table(pm.list_at(history, source, pm.quarter_end(q)), tuple(cols))
         if which == "cars_no":
             tiers = pm.ladder_average(tiers)   # finn publishes a marginal ladder; blocket_cars is already an average
-        out.append({"quarter": q, **v, "tiers": [(t, pm.weighted(v["share"], p)) for t, p in tiers]})
+        out.append({"quarter": q, **v, "raw": raw, "dealer": None,
+                    "tiers": [(t, pm.weighted(v["share"], p)) for t, p in tiers]})
     return out
+
+
+# the scraper's package names -> the price list's
+DEALER_NAMES = {"cars_no": {"basis": "Basis", "pluss": "Pluss", "premium": "Premium"},
+                "cars_se": {"basis": "Bas", "pluss": "Plus", "premium": "Premium"}}
+
+
+def add_dealer_sizes(cars: dict, sizes: list[dict]) -> None:
+    """One list-price ARPA per quarter from the dealer size histograms: the
+    mean over that quarter's runs. finn's ladder is marginal, blocket's table
+    an average, as in car_quarters."""
+    for which, rows in cars.items():
+        runs = defaultdict(list)
+        for x in sizes:
+            if x["site"] == CARS[which][0]:
+                runs[x["run_timestamp"]].append(x)
+        for q in rows:
+            got = [pm.dealer_arpa(h, q["raw"], DEALER_NAMES[which], which == "cars_no")
+                   for ts, h in sorted(runs.items()) if pm.quarter(d(ts[:10])) == q["quarter"]]
+            got = [g for g in got if g]
+            if got:
+                tiers = sorted({t for g in got for t in g["tier_share"]}, key=pm.tier_floor)
+                q["dealer"] = {"arpa": sum(g["arpa"] for g in got) / len(got), "runs": len(got),
+                               "dealers": sum(g["dealers"] for g in got) / len(got),
+                               "tier_share": {t: sum(g["tier_share"].get(t, 0) for g in got) / len(got)
+                                              for t in tiers}}
 
 
 def latest_state(latest: list[dict], source: str) -> dict:
@@ -373,7 +402,115 @@ def last_common(rows: list[dict], rep: dict, field: str):
     return both[-1] if both else None
 
 
-def sheet_estimated(wb, kpis, homes_q, homes_runs, cells, prices, cars, history, growth):
+JOB_TABS = {"heltid": "full", "deltid": "part"}
+
+
+def job_prices(history: list[dict], day) -> dict:
+    """{('full' | 'part', 'Kategori N'): price} from the finn_jobb list in force."""
+    out = {}
+    for (_, sub, pk, _), p in pm.list_at(history, "finn_jobb", day).items():
+        tab = JOB_TABS.get(sub.lower()[:6])
+        if tab and pk:
+            out[(tab, pk)] = p
+    return out
+
+
+def job_estimate(jobs: dict, history: list[dict], day):
+    """The latest measured job mix priced at the list in force on `day`."""
+    if not jobs["mix"]:
+        return None
+    m = jobs["mix"][-1]
+    a = pm.job_arpa(m["full_share"], m["occupation"], jobs["categories"], job_prices(history, day))
+    return dict(a, full_share=m["full_share"], day=m["run_date"]) if a else None
+
+
+def sheet_jobs(wb, jobs: dict, history: list[dict]):
+    ws = wb.create_sheet("Jobs mix")
+    title(ws, "finn.no job ads by full-time / part-time and occupation, at list price",
+          "finn's job price list is a full-time and a part-time table of four categories set by occupation. "
+          "Counts are the filter counts on finn's job search, stored nightly. An ad can be both full-time and "
+          "part-time, so the share is of the two counts added. Low / high: every ad in the cheapest / dearest "
+          "category. Estimate: the occupations finn names as typical for a category (manual/job_categories.csv).")
+    mix, cats = jobs["mix"], jobs["categories"]
+    if not mix:
+        ws["A4"] = ("No data yet: vend-scraper-v2 stores the filter counts from the first nightly run after "
+                    "2026-12-19 (data/finn_job_facets.csv).")
+        return
+    names = sorted({c for c in cats.values()})
+    header(ws, 4, ["Date", "Full-time ads", "Part-time ads", "Full-time share", "List price low",
+                   "List price high", "List-price ARPA, mapped occupations", "Share of counted ads mapped",
+                   *[f"{c} share" for c in names]])
+    for i, m in enumerate(mix):
+        a = pm.job_arpa(m["full_share"], m["occupation"], cats, job_prices(history, m["run_date"])) or {}
+        vals = [m["run_date"], m["full"], m["part"], m["full_share"], a.get("low"), a.get("high"),
+                a.get("arpa"), a.get("coverage"), *[(a.get("cat_share") or {}).get(c) for c in names]]
+        for j, v in enumerate(vals):
+            put(ws, 5 + i, 1 + j, v, SHARE if j in (3, 7) or j >= 8 else MONEY if j else None)
+    r = 5 + len(mix) + 2
+    last = mix[-1]
+    ws.cell(row=r, column=1, value=f"Occupations on {last['run_date']} (finn shows its 15 largest)").font = BLOCK
+    header(ws, r + 1, ["Occupation", "Ads", "Share of counted", "Price category", "Basis"])
+    basis = jobs["basis"]
+    tot = sum(last["occupation"].values())
+    for i, (o, n) in enumerate(sorted(last["occupation"].items(), key=lambda kv: -kv[1])):
+        for j, v in enumerate([o, n, n / tot, cats.get(o, "not mapped"), basis.get(o, "")]):
+            put(ws, r + 2 + i, 1 + j, v, SHARE if j == 2 else MONEY if j == 1 else None)
+    widths(ws, 26, 16, 14)
+    ws.column_dimensions["E"].width = 40
+    ws.freeze_panes = "A5"
+
+
+PRIVATE_SOURCES = ("finn_private_cars", "blocket_private")
+
+
+def sheet_private(wb, latest: list[dict], changes: list[dict], kpis: list[dict]):
+    ws = wb.create_sheet("Private seller prices")
+    title(ws, "What private sellers are charged",
+          "Published consumer prices the monitor reads daily. finn states one 'from' price for a private car "
+          "ad (the real price depends on the car and shows only while creating the ad). Blocket publishes a "
+          "'from' price per category. Below: recorded changes, then reported private ARPA.")
+    cols = ["site", "category", "subcategory", "package", "unit", "price from", "currency", "price since"]
+    header(ws, 4, cols)
+    rows = [x for x in latest if x["source"] in PRIVATE_SOURCES]
+    r = 5
+    for x in sorted(rows, key=lambda x: (x["source"], x["category"], x["subcategory"])):
+        vals = [SITE.get(x["source"], x["source"]), x["category"], x["subcategory"], x["package"],
+                x["unit_range"], num(x["price_from_nok"]), "SEK" if x["source"].startswith("blocket") else "NOK",
+                d(x["price_since"]) if x.get("price_since") else None]
+        for j, v in enumerate(vals):
+            put(ws, r, 1 + j, v)
+        r += 1
+    r += 1
+    ws.cell(row=r, column=1, value="Recorded changes").font = BLOCK
+    header(ws, r + 1, ["date", "site", "category", "subcategory", "old", "new", "change %", "use"])
+    r += 2
+    moved = [c for c in changes if c["source"] in PRIVATE_SOURCES]
+    for c in sorted(moved, key=lambda c: c["observed_at"], reverse=True):
+        vals = [d(c["observed_date"]), c["site"], c["category"], c["subcategory"], num(c["old_value"]),
+                num(c["new_value"]), num(c["change_pct"]),
+                "no" if c.get("quality_flag", "").startswith("exclude") else "yes"]
+        for j, v in enumerate(vals):
+            put(ws, r, 1 + j, v, "0.0" if j == 6 else None)
+        r += 1
+    if not moved:
+        ws.cell(row=r, column=1, value="None since the history starts (2026-07-12).")
+        r += 1
+    r += 1
+    ws.cell(row=r, column=1, value="Reported private ARPA").font = BLOCK
+    header(ws, r + 1, ["segment", "period", "value", "unit", "y/y %"])
+    r += 2
+    priv = [k for k in kpis if "rivate" in k["segment"] and k["metric"].startswith("arpa") and "Q" in k["period"]]
+    for k in sorted(priv, key=lambda k: (k["segment"], period_key(k["period"]))):
+        for j, v in enumerate([k["segment"], k["period"], num(k["value"]), k["unit"], num(k["yoy_pct"])]):
+            put(ws, r, 1 + j, v, "0.0" if j == 4 else None)
+        r += 1
+    widths(ws, 34, 14, 8)
+    ws.column_dimensions["B"].width = 34
+    ws.column_dimensions["C"].width = 34
+    ws.freeze_panes = "A5"
+
+
+def sheet_estimated(wb, kpis, homes_q, homes_runs, cells, prices, cars, history, growth, job_data=None):
     ws = wb.create_sheet("Estimated ARPA")
     title(ws, "List-price ARPA at the measured mix, against reported ARPA",
           "List-price ARPA = the published price of the average ad at the package mix we measure, before "
@@ -400,7 +537,8 @@ def sheet_estimated(wb, kpis, homes_q, homes_runs, cells, prices, cars, history,
         line(["Homes, finn.no used homes", hq["quarter"], "NOK", hq["arpa"], None, None, rep_h[hq["quarter"]], *g,
               f"Reported is {abs(g[1]):.0%} {word} list price at mix: "
               + ("upsell is larger than discounts." if g[0] >= 0 else "discounts are larger than upsell.")
-              + " Stock mix; the new-listings column below prices the mix of new ads."], fm)
+              + (f" Stock mix. The quarter's NEW listings price at {hq['new_arpa']:,.0f}."
+                 if hq.get("new_arpa") else " Stock mix.")], fm)
     for which, label in (("cars_no", "Cars, finn.no dealers"), ("cars_se", "Cars, blocket.se dealers")):
         rep = reported(kpis, which)
         cq = last_common(cars[which], rep, "tiers")
@@ -408,6 +546,14 @@ def sheet_estimated(wb, kpis, homes_q, homes_runs, cells, prices, cars, history,
             continue
         hi, lo, rv = cq["tiers"][0][1], cq["tiers"][-1][1], rep[cq["quarter"]]
         where = pm.bracket(rv, cq["tiers"])
+        if cq["dealer"]:
+            g = gap_cells(rv, cq["dealer"]["arpa"])
+            word = "above" if g[0] >= 0 else "below"
+            line([label, cq["quarter"], CARS[which][4], cq["dealer"]["arpa"], lo, hi, rv, *g,
+                  f"Reported is {abs(g[1]):.0%} {word} list price at the measured package mix and dealer "
+                  "sizes (a dealer's ads in the weekly sample x 52 sets its volume tier). Reported also "
+                  "covers non-car ads, extras and minimum fees."], fm)
+            continue
         if rv > hi:
             g = gap_cells(rv, hi)
             text = (f"Reported is {where}: at least {g[1]:.0%} comes from outside the package price list "
@@ -423,7 +569,18 @@ def sheet_estimated(wb, kpis, homes_q, homes_runs, cells, prices, cars, history,
         jobs = pm.list_at(history, "finn_jobb", pm.quarter_end(q))
         full = sorted(p for (_, sub, _, _), p in jobs.items() if sub.lower().startswith("heltid"))
         part = sorted(p for (_, sub, _, _), p in jobs.items() if sub.lower().startswith("deltid"))
-        if full:
+        ja = job_estimate(job_data, history, pm.quarter_end(q)) if job_data else None
+        if ja:
+            est = ja["arpa"]
+            g = gap_cells(rep_j[q], est if est else ja["low"])
+            line(["Jobs, finn.no", q, "NOK", est, ja["low"], ja["high"], rep_j[q], *g,
+                  f"Full-time share {ja['full_share']:.0%} (ads on {ja['day']}). Low and high: every ad in "
+                  "the cheapest / dearest category at that share. "
+                  + (f"The estimate rests on the {ja['coverage']:.0%} of counted ads whose occupation finn "
+                     "names as typical for a category. " if est else "")
+                  + ("Reported is below even the low bound: discounts outweigh upsell."
+                     if rep_j[q] < ja["low"] else "")], fm)
+        elif full:
             g = gap_cells(rep_j[q], full[0])
             line(["Jobs, finn.no", q, "NOK", None, full[0], full[-1], rep_j[q], *g,
                   f"No mix is tracked for jobs. Reported is {abs(g[1]):.0%} below the CHEAPEST full-time "
@@ -459,10 +616,11 @@ def sheet_estimated(wb, kpis, homes_q, homes_runs, cells, prices, cars, history,
     ws.cell(row=r, column=1, value="Homes: finn.no used homes, per quarter").font = BLOCK
     ws.cell(row=r + 1, column=1, value="Stock mix priced at the list. From the first geo run the estimate uses every "
             "zone x price band x package cell; before it, the national mix at that run's average list price per "
-            "package. New-listings mix: the same prices on the mix of the listings new each week.").font = SUB
+            "package. New listings: every zone x price band x package cell of the listings new in the quarter's "
+            "runs where that grid exists (basis says so); otherwise the stock's prices on the new-listings mix.").font = SUB
     r += 2
     header(ws, r, ["Quarter", "Large %", "Medium %", "Small %", "Avg list Large", "Avg list Medium",
-                   "Avg list Small", "List-price ARPA (stock mix)", "List-price ARPA (new-listings mix)",
+                   "Avg list Small", "List-price ARPA (stock mix)", "List-price ARPA (new listings)",
                    "Reported ARPA", "Reported - list", "Reported / list - 1", "Gap, share of reported", "Basis"])
     r += 1
     for q in homes_q:
@@ -505,14 +663,32 @@ def sheet_estimated(wb, kpis, homes_q, homes_runs, cells, prices, cars, history,
         ws.cell(row=r + 1, column=1, value=note).font = SUB
         r += 2
         header(ws, r, ["Quarter", *[f"{k} %" for k in pk], "Weeks", "Sample", "Reported ARPA", "Reported sits",
+                       "List-price ARPA at dealer sizes", "Reported / list - 1", "Dealers in sample",
                        *[f"tier {t}" for t in tiers]])
         r += 1
         for q in rows:
             rv = rep.get(q["quarter"])
             by = dict(q["tiers"])
+            dl = q["dealer"] or {}
             vals = [q["quarter"], *[q["share"][k] for k in pk], q["weeks"], " + ".join(q["methods"]), rv,
-                    pm.bracket(rv, q["tiers"]) if rv else "", *[by.get(t) for t in tiers]]
-            line(vals, [None, SHARE, SHARE, SHARE, None, None, MONEY, None] + [MONEY] * len(tiers))
+                    pm.bracket(rv, q["tiers"]) if rv else "", dl.get("arpa"),
+                    rv / dl["arpa"] - 1 if rv and dl else None, dl.get("dealers"), *[by.get(t) for t in tiers]]
+            line(vals, [None, SHARE, SHARE, SHARE, None, None, MONEY, None, MONEY, SHARE, MONEY]
+                 + [MONEY] * len(tiers))
+        with_sizes = [q for q in rows if q["dealer"]]
+        if with_sizes:
+            q = with_sizes[-1]
+            r += 1
+            ws.cell(row=r, column=1, value=f"{q['quarter']}: share of sampled ads by the dealer's volume tier "
+                    f"(ads in the week x 52), mean of {q['dealer']['runs']} run(s)").font = SUB
+            r += 1
+            header(ws, r, [f"tier {t}" for t in q["dealer"]["tier_share"]])
+            r += 1
+            line(list(q["dealer"]["tier_share"].values()), [SHARE] * len(q["dealer"]["tier_share"]))
+        else:
+            ws.cell(row=r, column=1, value="Dealer sizes: no run yet. finn-mobility-packages stores them from "
+                    "the first weekly run after 2026-12-19.").font = SUB
+            r += 1
     widths(ws, 26, 14, 22)
     ws.column_dimensions["K"].width = 60
     ws.column_dimensions["N"].width = 44
@@ -593,7 +769,16 @@ NOTES = [
     "Estimated ARPA       - list price x measured mix (price_model.py) against reported ARPA. The gap is",
     "                       upsell net of discounts. Homes use every zone x price band x package cell;",
     "                       cars show the list price per dealer volume tier, since dealer sizes are not public.",
+    "                       From the first run after 2026-12-19 cars get one number: each sampled dealer's",
+    "                       ads in the week x 52 sets its volume tier (finn-mobility-packages dealer_sizes.csv).",
+    "                       A small dealer shows 0 or 1 ad in a week, and a group buying under one contract",
+    "                       appears as separate outlets, so the tier is biased low and the price high.",
     "Homes mix by geo     - finn-bolig-packages data/geo_zone_history.csv, one grid per weekly run.",
+    "Jobs mix             - vend-scraper-v2 data/finn_job_facets.csv: the filter counts on finn's job search,",
+    "                       stored nightly. Occupation to price category is manual/job_categories.csv: only",
+    "                       the roles finn names as typical for a category are mapped; add rows there.",
+    "Private seller prices- vend-price-monitor. finn publishes one 'from' price for private car ads; the",
+    "                       real price shows only while creating an ad, so it is not tracked.",
     "Reported ARPA        - manual/reported_kpis.csv, hand-maintained from the quarterly reports.",
     "Announced prices     - next year's list against the current one, where the rows are comparable.",
     "Price changes        - vend-price-monitor, one row per price field that moved.",
@@ -635,12 +820,31 @@ def main():
     homes_stock = [x for x in read_csv(homes_dir / "packages_history.csv")
                    if not exclude_note(events, "finn.no", "real_estate_homes", d(x["run_date"]))]
     cars = {w: car_quarters(w, car_mix, events, history) for w in CARS}
-    sheet_estimated(wb, kpis, pm.homes_quarters(runs, homes_stock, new_mix), runs, cells, hp, cars, history,
-                    growth_2027(cells, runs, hp, cars, latest, read_csv(ROOT / "manual" / "announced.csv")))
+    sizes_path = src / "finn-mobility-packages" / "data" / "dealer_sizes.csv"
+    add_dealer_sizes(cars, read_csv(sizes_path) if sizes_path.exists() else [])
+    homes_q = pm.homes_quarters(runs, homes_stock, new_mix)
+    new_geo = homes_dir / "geo_zone_new_history.csv"
+    new_q = pm.homes_new_quarters(
+        pm.homes_runs(pm.homes_cells(read_csv(new_geo) if new_geo.exists() else [], hp)),
+        {d(x["run_date"]) for x in new_mix if x.get("usable", "yes") != "yes"})
+    for q in homes_q:
+        if q["quarter"] in new_q:
+            q["new_arpa"] = new_q[q["quarter"]]["arpa"]
+            q["basis"] += f"; new listings: own grid, {new_q[q['quarter']]['listings']:,} ads"
+    facets_path = src / "vend-scraper-v2" / "data" / "finn_job_facets.csv"
+    cat_rows = read_csv(ROOT / "manual" / "job_categories.csv")
+    jobs = {"mix": pm.job_mix(read_csv(facets_path) if facets_path.exists() else []),
+            "categories": {x["occupation"]: x["category"] for x in cat_rows},
+            "basis": {x["occupation"]: x["basis"] for x in cat_rows}}
+    changes = read_csv(ROOT / "facts" / "price_changes.csv")
+    sheet_estimated(wb, kpis, homes_q, runs, cells, hp, cars, history,
+                    growth_2027(cells, runs, hp, cars, latest, read_csv(ROOT / "manual" / "announced.csv")), jobs)
     sheet_homes_geo(wb, cells, runs)
+    sheet_jobs(wb, jobs, history)
+    sheet_private(wb, latest, changes, kpis)
     sheet_arpa(wb, kpis)
     sheet_announced(wb, latest)
-    sheet_changes(wb, read_csv(ROOT / "facts" / "price_changes.csv"))
+    sheet_changes(wb, changes)
     sheet_price_list(wb, latest)
     sheet_home_prices(wb, home_price_rows)
     sheet_package_cars(wb, car_mix, events)

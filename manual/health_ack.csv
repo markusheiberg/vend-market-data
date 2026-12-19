@@ -5,3 +5,8 @@ biltorvet.dk,mobility_cars,private,*,ended 2026-10-19: replaced by segment total
 hemnet.se,real_estate_homes,,*,ended 2026-10-25: hemnet redesign; continued as real_estate_homes_incl_upcoming
 hemnet.se,real_estate_homes_upcoming,,*,ended 2026-10-05: hemnet redesign
 leboncoin.fr,mobility_cars,*,*,never in the daily run: DataDome blocks it
+blocket.se,mobility_cars,private,median_*,retired 2026-12-19: Tradera vs Blocket private car census, Tradera robots.txt disallows sellerType URLs (E28)
+blocket.se,mobility_cars,private,p??_price,retired 2026-12-19: Tradera vs Blocket private car census, Tradera robots.txt disallows sellerType URLs (E28)
+tradera.com,mobility_cars,private,median_*,retired 2026-12-19: Tradera vs Blocket private car census, Tradera robots.txt disallows sellerType URLs (E28)
+tradera.com,mobility_cars,private,p??_price,retired 2026-12-19: Tradera vs Blocket private car census, Tradera robots.txt disallows sellerType URLs (E28)
+tradera.com+blocket.se,mobility_cars,private,*,retired 2026-12-19: Tradera vs Blocket private car census, Tradera robots.txt disallows sellerType URLs (E28)

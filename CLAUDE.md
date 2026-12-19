@@ -34,6 +34,13 @@ commits `facts/`, `reference/` and `digest/`. Read `CATALOG.md` for the schema.
   `price_model.py` holds the list-price ARPA arithmetic (pure functions, tested). The
   estimate is list price x mix and nothing else: do not fold assumed discounts or
   upsell into it, since the gap to reported ARPA is the thing being read.
+- Inputs read straight from the source checkouts by the workbook builders, each a
+  clean skip when missing: finn-bolig `geo_zone_new_history.csv` (new listings by
+  zone and band), finn-mobility `dealer_sizes.csv` (the dealer volume tier, one car
+  ARPA number), vend-scraper-v2 `finn_job_facets.csv` (jobs mix) and google-traffic
+  `google_trends_monthly.csv` (Search interest). `manual/job_categories.csv` maps a
+  finn occupation to a job price category: only roles finn names as typical; a row
+  added there is an assumption and says so in `basis`.
 - Tests: `python -m unittest discover -s tests` (stdlib, offline). To build
   locally, symlink the four checkouts into `sources/` and run `python build.py`.
 - Commits to `main` happen only from the workflow on `main`; a branch run prints

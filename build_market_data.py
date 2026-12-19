@@ -296,6 +296,53 @@ def sheet_trends(wb, rows: list[dict]):
     ws.freeze_panes = "C5"
 
 
+# Vend's own brand in each country's group, for the "share of group" column.
+OWN_BRAND = {"NO": ["FINN"], "SE": ["Blocket"], "DK": ["DBA", "Bilbasen"], "FI": ["Tori", "Oikotie"]}
+
+
+def sheet_search_interest(wb, rows: list[dict]):
+    ws = wb.create_sheet("Search interest")
+    title(ws, "Google Trends — monthly search interest for the brands in each country",
+          "From the google-traffic repo, refreshed on the 2nd of each month. Each country is ONE Trends "
+          "request: its topics are relative to each other (the group's peak month = 100) and never compare "
+          "across countries. Every refresh rescales the whole history. Own share = Vend's brand(s) / the "
+          "group excluding ChatGPT.")
+    if not rows:
+        ws["A4"] = ("No data yet: google-traffic writes data/google_trends_monthly.csv after its export "
+                    "workflow has run on main, and the build has to be able to clone that repo.")
+        return
+    by = defaultdict(lambda: defaultdict(dict))
+    for x in rows:
+        by[x["country"]][x["topic"]][d(x["month"])] = float(x["index_value"])
+    months = sorted({m for c in by.values() for t in c.values() for m in t})
+    labels, cols = ["month"], []
+    for c in sorted(by, key=lambda c: ["NO", "SE", "DK", "FI"].index(c) if c in ("NO", "SE", "DK", "FI") else 9):
+        topics = sorted(by[c], key=lambda t: (t not in OWN_BRAND.get(c, []), t == "ChatGPT", t))
+        cols.append((c, topics))
+        labels += [f"{c} {t}" for t in topics] + [f"{c} own share %", f"{c} own share y/y pp"]
+    header(ws, 4, labels)
+    share = defaultdict(dict)
+    for c, topics in cols:
+        for m in months:
+            own = [by[c][t].get(m) for t in topics if t in OWN_BRAND.get(c, [])]
+            grp = [by[c][t].get(m) for t in topics if t != "ChatGPT"]
+            if own and all(v is not None for v in grp) and sum(grp) > 0:
+                share[c][m] = 100 * sum(own) / sum(grp)
+    for i, m in enumerate(months):
+        put(ws, 5 + i, 1, month_end(m))
+        col = 2
+        for c, topics in cols:
+            for j, t in enumerate(topics):
+                put(ws, 5 + i, col + j, by[c][t].get(m), "0.0")
+            sh = share[c].get(m)
+            prev = share[c].get(date(m.year - 1, m.month, 1))
+            put(ws, 5 + i, col + len(topics), sh, "0.0")
+            put(ws, 5 + i, col + len(topics) + 1, sh - prev if sh is not None and prev is not None else None, "0.0")
+            col += len(topics) + 2
+    widths(ws, 12, 13, len(labels))
+    ws.freeze_panes = "B5"
+
+
 # ------------------------------------------------------------------ external statistics
 
 def series_map(ext: list[dict]) -> dict[tuple, dict[date, float]]:
@@ -685,7 +732,7 @@ def sheet_external_data(wb, ext: list[dict]):
 
 ORDER = ["Monthly", "QTD monthly avg", "QTD", "QoQ", "Charts Mobility", "Charts Real estate",
          "Charts Jobs", "Bilinfo weekly", "Bilinfo seasonal", "Bilinfo chart data",
-         "Google Trends",
+         "Google Trends", "Search interest",
          "Cars market", "Homes market", "Jobs market", "Relative position", "Volume calibration",
          "Stock history", "Splice check",
          "Coverage", "Notes", "Bilinfo notes", "Config", "data", "bilinfo_data", "raw",
@@ -700,6 +747,7 @@ EXTRA_NOTES = [
     "Bilinfo ...      - the bilinfo.dk weekly market report workbook, as its own builder makes it.",
     "Package mix and prices are in Price_data.xlsx (build_price_data.py), with reported ARPA.",
     "Google Trends    - weekly search interest per pair and the challenger's share of the pair.",
+    "Search interest  - google-traffic repo: monthly brand index per country and Vend's share of the group.",
     "Cars market      - used car sales and new registrations, NO / SE / DK: level, R3M, R12M and y/y of each.",
     "Homes market     - Eiendom Norge homes listed, sold and average days to sell: the same, plus year x month blocks with the 5-year average.",
     "Jobs market      - NAV new vacancies and FINN job positions y/y.",
@@ -737,6 +785,8 @@ def main():
             copy_sheet(bwb[old], wb, new)
 
     sheet_trends(wb, read_csv(scraper / "data" / "google_trends.csv"))
+    monthly_trends = src / "google-traffic" / "data" / "google_trends_monthly.csv"
+    sheet_search_interest(wb, read_csv(monthly_trends) if monthly_trends.exists() else [])
     sm = series_map(ext)
     sheet_cars_market(wb, sm)
     sheet_homes_market(wb, sm)

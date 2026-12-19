@@ -260,3 +260,132 @@ def ladder_average(tiers: list[tuple]) -> list[tuple]:
         out.append((rng, {k: spent[k] / top for k in prices}))
         prev_top = top
     return out
+
+
+# ------------------------------------------------------------------ homes, new listings by zone and band
+
+def homes_new_quarters(new_runs: list[dict], unusable: set) -> dict:
+    """List-price ARPA of the listings NEW in each quarter, from the zone x
+    band x package grid of new listings. Runs are pooled, not averaged: a run
+    after a missed week covers more days and should weigh more. Runs in
+    `unusable` (after a partial crawl) are left out."""
+    by = defaultdict(list)
+    for r in new_runs:
+        if r["run_date"] not in unusable:
+            by[quarter(r["run_date"])].append(r)
+    out = {}
+    for q, rs in by.items():
+        tot = sum(r["total"] for r in rs)
+        n = {k: sum(r["n"][k] for r in rs) for k in PACKAGES}
+        out[q] = {"arpa": sum(r["arpa"] * r["total"] for r in rs) / tot, "runs": len(rs),
+                  "listings": tot, "share": {k: n[k] / tot for k in PACKAGES}}
+    return out
+
+
+# ------------------------------------------------------------------ cars, dealer sizes
+
+WEEKS = 52   # the package sample is about one week of new ads
+
+
+def price_at_volume(tiers: list[tuple], volume: float, marginal: bool) -> dict:
+    """Average list price per ad for a dealer with `volume` ads a year.
+
+    marginal=True: each tier's price applies to the ads inside it (finn), so
+    the ladder is walked up to `volume`. marginal=False: the table already
+    gives the average up to the top of each tier (blocket), so the tier the
+    volume falls in is read off."""
+    if not tiers:
+        return {}
+    if not marginal:
+        hit = tiers[0]
+        for t in tiers:
+            if tier_floor(t[0]) <= volume:
+                hit = t
+        return dict(hit[1])
+    spent, prev_top = defaultdict(float), 0
+    for rng, prices in tiers:
+        top = tier_top(rng)
+        inside = (volume if top is None else min(volume, top)) - prev_top
+        if inside <= 0:
+            break
+        for k, p in prices.items():
+            spent[k] += inside * p
+        if top is None:
+            break
+        prev_top = top
+    return {k: v / volume for k, v in spent.items()} if volume else {}
+
+
+def tier_of(tiers: list[tuple], volume: float) -> str:
+    hit = tiers[0][0]
+    for rng, _ in tiers:
+        if tier_floor(rng) <= volume:
+            hit = rng
+    return hit
+
+
+def dealer_arpa(hist: list[dict], tiers: list[tuple], names: dict, marginal: bool):
+    """One list-price ARPA from one run's dealer size histogram.
+
+    `hist`: rows of package, sample_listings, dealers. A dealer with n ads in
+    the weekly sample is taken to place n x 52 a year, pays the list price of
+    its package at that volume, and weighs n ads. `names` maps the scraper's
+    package to the price list's. Returns None when nothing can be priced."""
+    rev = ads = dealers = 0
+    by_tier, by_pkg = defaultdict(float), defaultdict(float)
+    for h in hist:
+        pk = names.get(h["package"])
+        n, d = int(float(h["sample_listings"])), int(float(h["dealers"]))
+        price = price_at_volume(tiers, n * WEEKS, marginal).get(pk)
+        if price is None or not n or not d:
+            continue
+        rev += n * d * price
+        ads += n * d
+        dealers += d
+        by_tier[tier_of(tiers, n * WEEKS)] += n * d
+        by_pkg[pk] += n * d
+    if not ads:
+        return None
+    return {"arpa": rev / ads, "ads": ads, "dealers": dealers,
+            "tier_share": {t: v / ads for t, v in by_tier.items()},
+            "share": {k: v / ads for k, v in by_pkg.items()}}
+
+
+# ------------------------------------------------------------------ jobs
+
+def job_mix(facets: list[dict]) -> list[dict]:
+    """Per day: the full-time share of job ads and the ads per occupation.
+    An ad can be both full-time and part-time, so the share is of the two
+    counts added, not of the ad total."""
+    by = defaultdict(lambda: {"extent": {}, "occupation": {}})
+    for f in facets:
+        if f["facet"] in ("extent", "occupation"):
+            by[f["run_date"]][f["facet"]][f["label"]] = int(float(f["listings"]))
+    out = []
+    for day in sorted(by):
+        e = by[day]["extent"]
+        full, part = e.get("Heltid"), e.get("Deltid")
+        if not full or part is None:
+            continue
+        out.append({"run_date": date.fromisoformat(day), "full": full, "part": part,
+                    "full_share": full / (full + part), "occupation": by[day]["occupation"]})
+    return out
+
+
+def job_arpa(full_share: float, occupation: dict, categories: dict, prices: dict):
+    """List-price ARPA for jobs. `prices`: {(tab, category): price} with tab
+    'full' / 'part'. `categories`: occupation label -> category name. Returns
+    the low and high bound (every ad in the cheapest / dearest category) and,
+    over the occupations that have a category, the estimate with the share of
+    counted ads it rests on. The occupation split is applied to full-time and
+    part-time alike: finn shows no cross of the two."""
+    cats = sorted({c for _, c in prices})
+    if not cats or any((t, c) not in prices for t in ("full", "part") for c in cats):
+        return None
+    blend = {c: full_share * prices[("full", c)] + (1 - full_share) * prices[("part", c)] for c in cats}
+    mapped = {o: n for o, n in occupation.items() if categories.get(o) in blend}
+    tot, all_occ = sum(mapped.values()), sum(occupation.values())
+    return {"low": min(blend.values()), "high": max(blend.values()), "blend": blend,
+            "arpa": sum(n * blend[categories[o]] for o, n in mapped.items()) / tot if tot else None,
+            "coverage": tot / all_occ if all_occ else None,
+            "cat_share": {c: sum(n for o, n in mapped.items() if categories[o] == c) / tot for c in cats} if tot else {}}

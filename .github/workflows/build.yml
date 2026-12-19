@@ -9,7 +9,8 @@ name: Build consolidated data
 # Needs one secret, SOURCES_TOKEN: a fine-grained personal access token with
 # read-only "Contents" on vend-scraper-v2, finn-mobility-packages,
 # finn-bolig-packages and vend-price-monitor. GITHUB_TOKEN cannot read other
-# private repos.
+# private repos. google-traffic is cloned too (the Search interest sheet):
+# add it to the token, or that clone only warns and the sheet stays empty.
 
 on:
   schedule:
@@ -50,7 +51,8 @@ jobs:
           # vend-price-monitor's GitHub default branch is NOT main (a plain clone
           # silently got an old branch with no data/).
           for spec in vend-scraper-v2:main finn-mobility-packages:main \
-                      finn-bolig-packages:master vend-price-monitor:main; do
+                      finn-bolig-packages:master vend-price-monitor:main \
+                      google-traffic:main; do
             repo=${spec%%:*}; branch=${spec##*:}
             git clone --depth 1 --quiet --branch "$branch" \
               "https://x-access-token:${TOKEN}@github.com/markusheiberg/${repo}.git" "sources/${repo}" \
