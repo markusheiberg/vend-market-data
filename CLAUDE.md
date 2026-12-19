@@ -18,7 +18,8 @@ commits `facts/`, `reference/` and `digest/`. Read `CATALOG.md` for the schema.
   FINN jobs on NTB Kommunikasjon) into `facts/external.csv`. A press-release
   parser must fail when its sentence is missing, never guess. Do not read
   eiendomnorge.no itself: its terms and robots.txt say no. `external/manual.csv`
-  is the fallback for a month a parser missed. `external/seed/` is the old Excel
+  is the fallback for a month a parser missed; it also holds the time-to-sell history
+  (2024-12 to 2026-09) read from the archived releases. `external/seed/` is the old Excel
   tracker's history; do not edit it.
 - `build_market_data.py` builds `Market_data.xlsx`, the analyst workbook, by
   running vend-scraper-v2's workbook builders and adding sheets. A layout change

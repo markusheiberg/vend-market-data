@@ -398,7 +398,8 @@ def sheet_homes_market(wb, sm):
     ws = wb.create_sheet("Homes market")
     title(ws, "Homes market Norway — used homes listed and sold (Eiendom Norge, monthly)",
           "Source: Eiendom Norge, FINN and Eiendomsverdi AS. New months are read from Eiendom Norge's "
-          "monthly press release. "
+          "monthly press release. Days to sell is the national average from the same release, "
+          "history from December 2024. "
           "Seasonal blocks on the right are the 'homes added for sale' chart in the reports.")
     listed, sold = sm[("homes_listed", "NO")], sm[("homes_sold", "NO")]
     net = {m: listed[m] - sold[m] for m in listed if m in sold}
@@ -409,9 +410,19 @@ def sheet_homes_market(wb, sm):
         put(ws, 6 + i, 2, net.get(m), NUM)
     ws.cell(row=4, column=2, value="Level").font = BLOCK
     header(ws, 5, ["Listed - sold"], 2)
+    days = sm[("homes_days_to_sell", "NO")]
     nxt = monthly_block(ws, [("Listed", listed), ("Sold", sold)], months, 4, 4)
+    # An average, so no rolling sums: the level and the change on a year, in days.
+    ws.cell(row=4, column=nxt, value="Days to sell").font = BLOCK
+    header(ws, 5, ["Average", "Chg y/y, days"], nxt)
+    for i, m in enumerate(months):
+        d0, d1 = days.get(m), days.get(prev_year(m))
+        put(ws, 6 + i, nxt, d0, NUM)
+        put(ws, 6 + i, nxt + 1, d0 - d1 if d0 is not None and d1 is not None else None, NUM)
+    nxt += 3
     top = seasonal_block(ws, "Homes listed for sale, by month", listed, 4, nxt + 1)
-    seasonal_block(ws, "Homes sold, by month", sold, top, nxt + 1)
+    top = seasonal_block(ws, "Homes sold, by month", sold, top, nxt + 1)
+    seasonal_block(ws, "Average days to sell, by month", days, top, nxt + 1)
     widths(ws, 12, 11, nxt + 14)
     ws.freeze_panes = "B6"
 
@@ -508,7 +519,7 @@ EXTRA_NOTES = [
     "Package mix and prices are in Price_data.xlsx (build_price_data.py), with reported ARPA.",
     "Google Trends    - weekly search interest per pair and the challenger's share of the pair.",
     "Cars market      - used car sales and new registrations, NO / SE / DK: level, R3M, R12M and y/y of each.",
-    "Homes market     - Eiendom Norge homes listed and sold: the same, plus year x month blocks with the 5-year average.",
+    "Homes market     - Eiendom Norge homes listed, sold and average days to sell: the same, plus year x month blocks with the 5-year average.",
     "Jobs market      - NAV new vacancies and FINN job positions y/y.",
     "Stock history    - finn.no and blocket.se live stock back to 2014, from the old tracker (history only).",
     "external_data    - every external value with its source, and whether it was fetched (api) or typed in (seed, manual).",

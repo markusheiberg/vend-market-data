@@ -352,6 +352,10 @@ NTB_SITEMAP = "https://kommunikasjon.ntb.no/sitemap-months/{i}.xml"
 NTB_EIENDOM_NORGE, NTB_FINN = "17847466", "4138954"
 EN_SOLD_RE = re.compile(r"I ([a-zæøå]+) ble det solgt " + NUM + r" boliger i Norge", re.I)
 EN_LISTED_RE = re.compile(r"I ([a-zæøå]+) ble det lagt ut " + NUM + r" boliger for salg i Norge", re.I)
+# "Det tok i gjennomsnitt 55 dager å selge en bolig i november, opp fra 50 dager
+# i oktober." National only: a city release says "... en bolig i Bergen i ...".
+EN_DAYS_RE = re.compile(r"Det tok i gjennomsnitt (\d+) dager å selge en bolig i ([a-zæøå]+)"
+                        r"(?:,? (?:opp|ned) fra (\d+) dager i ([a-zæøå]+))?", re.I)
 FINN_RE = re.compile(r"publisert\s+(\d+(?:,\d+)?)\s+prosent\s+(færre|flere)\s+stillinger i\s+([a-zæøå]+)", re.I)
 
 
@@ -374,6 +378,26 @@ def parse_eiendom_norge(text: str, url: str, today: date) -> list[dict]:
         mi = NO_MONTHS.index(m.group(1).lower()) + 1
         out.append(row(month_end(recent_year(mi, today), mi), "NO", series, num(m.group(2)),
                        "homes", "Eiendom Norge (press release)", url))
+    return out
+
+
+def parse_en_days(text: str, url: str, today: date) -> list[dict]:
+    """Average days to sell a home, nationally: the release's month and, where
+    the sentence names it, the month before."""
+    m = EN_DAYS_RE.search(text)
+    if not m or m.group(2).lower() not in NO_MONTHS:
+        raise ValueError(f"no time-to-sell sentence in the Eiendom Norge release {url}")
+    pairs = [(m.group(2), m.group(1))]
+    if m.group(3) and m.group(4).lower() in NO_MONTHS:
+        pairs.append((m.group(4), m.group(3)))
+    mi0 = NO_MONTHS.index(m.group(2).lower()) + 1
+    y0 = recent_year(mi0, today)
+    out = []
+    for name, days in pairs:
+        mi = NO_MONTHS.index(name.lower()) + 1
+        y = y0 if mi <= mi0 else y0 - 1      # "opp fra ... i desember" in a January release
+        out.append(row(month_end(y, mi), "NO", "homes_days_to_sell", int(days), "days",
+                       "Eiendom Norge (press release)", url))
     return out
 
 
@@ -401,6 +425,12 @@ def fetch_eiendom_norge(today):
     return fetch_ntb(NTB_EIENDOM_NORGE, "boligpris", parse_eiendom_norge, today)
 
 
+def fetch_en_days(today):
+    # Its own fetcher, so a reworded sentence costs this series and not the
+    # listed / sold figures read from the same release.
+    return fetch_ntb(NTB_EIENDOM_NORGE, "boligpris", parse_en_days, today)
+
+
 def fetch_finn_jobs(today):
     return fetch_ntb(NTB_FINN, "stilling", parse_finn_jobs, today)
 
@@ -408,7 +438,8 @@ def fetch_finn_jobs(today):
 FETCHERS = [("OFV", fetch_ofv), ("Statistics Denmark", fetch_dst),
             ("Statistics Sweden", fetch_scb), ("NAV", fetch_nav),
             ("OFV used cars", fetch_ofv_used), ("Vroom", fetch_vroom),
-            ("Eiendom Norge", fetch_eiendom_norge), ("FINN jobs", fetch_finn_jobs)]
+            ("Eiendom Norge", fetch_eiendom_norge),
+            ("Eiendom Norge time to sell", fetch_en_days), ("FINN jobs", fetch_finn_jobs)]
 
 
 # ---------------------------------------------------------------- merge

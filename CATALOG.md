@@ -105,6 +105,7 @@ Columns: `date` (month end), `country`, `series`, `value`, `unit`, `source`,
 | `used_car_sales` | NO | OFV statistics page and monthly used-car article (Eierskifter) | api, press release |
 | `used_car_sales` | SE | Vroom "Bilmarknaden" release on Mynewsdesk (dealer sales, cars under 10 years) | api, press release |
 | `homes_listed`, `homes_sold` | NO | Eiendom Norge's monthly release on NTB Kommunikasjon | api, press release |
+| `homes_days_to_sell` | NO | the same release: national average days to sell a home. From 2024-12; the months before the fetcher existed are in `external/manual.csv`, read from the archived releases | api, press release, manual |
 | `finn_job_positions_yoy` | NO | FINN jobs monthly release on NTB Kommunikasjon (fraction, not %) | api, press release |
 
 `method` says where a value came from: `seed` (the old Excel tracker, in
