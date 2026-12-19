@@ -284,9 +284,6 @@ def homes_new_quarters(new_runs: list[dict], unusable: set) -> dict:
 
 # ------------------------------------------------------------------ cars, dealer sizes
 
-WEEKS = 52   # the package sample is about one week of new ads
-
-
 def price_at_volume(tiers: list[tuple], volume: float, marginal: bool) -> dict:
     """Average list price per ad for a dealer with `volume` ads a year.
 
@@ -327,26 +324,28 @@ def tier_of(tiers: list[tuple], volume: float) -> str:
 def dealer_arpa(hist: list[dict], tiers: list[tuple], names: dict, marginal: bool):
     """One list-price ARPA from one run's dealer size histogram.
 
-    `hist`: rows of package, sample_listings, dealers. A dealer with n ads in
-    the weekly sample is taken to place n x 52 a year, pays the list price of
-    its package at that volume, and weighs n ads. `names` maps the scraper's
-    package to the price list's. Returns None when nothing can be priced."""
+    `hist`: rows of package, annual_listings, dealers, where annual_listings is
+    a dealer's yearly volume from its last-twelve-months average (the basis the
+    sites price on). The dealer pays the list price of its package at that
+    volume and weighs that volume. `names` maps the scraper's package to the
+    price list's. Returns None when nothing can be priced."""
     rev = ads = dealers = 0
     by_tier, by_pkg = defaultdict(float), defaultdict(float)
     for h in hist:
         pk = names.get(h["package"])
-        n, d = int(float(h["sample_listings"])), int(float(h["dealers"]))
-        price = price_at_volume(tiers, n * WEEKS, marginal).get(pk)
+        n, d = int(float(h["annual_listings"])), int(float(h["dealers"]))
+        price = price_at_volume(tiers, n, marginal).get(pk)
         if price is None or not n or not d:
             continue
         rev += n * d * price
         ads += n * d
         dealers += d
-        by_tier[tier_of(tiers, n * WEEKS)] += n * d
+        by_tier[tier_of(tiers, n)] += n * d
         by_pkg[pk] += n * d
     if not ads:
         return None
     return {"arpa": rev / ads, "ads": ads, "dealers": dealers,
+            "weeks": max((int(float(h.get("runs_in_window") or 0)) for h in hist), default=0),
             "tier_share": {t: v / ads for t, v in by_tier.items()},
             "share": {k: v / ads for k, v in by_pkg.items()}}
 

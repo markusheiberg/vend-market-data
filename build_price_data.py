@@ -306,24 +306,22 @@ DEALER_NAMES = {"cars_no": {"basis": "Basis", "pluss": "Pluss", "premium": "Prem
 
 
 def add_dealer_sizes(cars: dict, sizes: list[dict]) -> None:
-    """One list-price ARPA per quarter from the dealer size histograms: the
-    mean over that quarter's runs. finn's ladder is marginal, blocket's table
-    an average, as in car_quarters."""
+    """One list-price ARPA per quarter from the dealer size histogram of the
+    quarter's last run. Each dealer's volume there is already its last-twelve-
+    months average x 52, the basis the sites price on. finn's ladder is
+    marginal, blocket's table an average, as in car_quarters."""
     for which, rows in cars.items():
         runs = defaultdict(list)
         for x in sizes:
             if x["site"] == CARS[which][0]:
                 runs[x["run_timestamp"]].append(x)
         for q in rows:
-            got = [pm.dealer_arpa(h, q["raw"], DEALER_NAMES[which], which == "cars_no")
-                   for ts, h in sorted(runs.items()) if pm.quarter(d(ts[:10])) == q["quarter"]]
-            got = [g for g in got if g]
-            if got:
-                tiers = sorted({t for g in got for t in g["tier_share"]}, key=pm.tier_floor)
-                q["dealer"] = {"arpa": sum(g["arpa"] for g in got) / len(got), "runs": len(got),
-                               "dealers": sum(g["dealers"] for g in got) / len(got),
-                               "tier_share": {t: sum(g["tier_share"].get(t, 0) for g in got) / len(got)
-                                              for t in tiers}}
+            mine = [ts for ts in sorted(runs) if pm.quarter(d(ts[:10])) == q["quarter"]]
+            g = pm.dealer_arpa(runs[mine[-1]], q["raw"], DEALER_NAMES[which], which == "cars_no") if mine else None
+            if g:
+                g["tier_share"] = dict(sorted(g["tier_share"].items(), key=lambda kv: pm.tier_floor(kv[0])))
+                g["as_of"] = mine[-1][:10]
+                q["dealer"] = g
 
 
 def latest_state(latest: list[dict], source: str) -> dict:
@@ -551,7 +549,7 @@ def sheet_estimated(wb, kpis, homes_q, homes_runs, cells, prices, cars, history,
             word = "above" if g[0] >= 0 else "below"
             line([label, cq["quarter"], CARS[which][4], cq["dealer"]["arpa"], lo, hi, rv, *g,
                   f"Reported is {abs(g[1]):.0%} {word} list price at the measured package mix and dealer "
-                  "sizes (a dealer's ads in the weekly sample x 52 sets its volume tier). Reported also "
+                  "sizes (a dealer's last-twelve-months average sets its volume tier). Reported also "
                   "covers non-car ads, extras and minimum fees."], fm)
             continue
         if rv > hi:
@@ -679,8 +677,9 @@ def sheet_estimated(wb, kpis, homes_q, homes_runs, cells, prices, cars, history,
         if with_sizes:
             q = with_sizes[-1]
             r += 1
-            ws.cell(row=r, column=1, value=f"{q['quarter']}: share of sampled ads by the dealer's volume tier "
-                    f"(ads in the week x 52), mean of {q['dealer']['runs']} run(s)").font = SUB
+            ws.cell(row=r, column=1, value=f"{q['quarter']}: share of ads by the dealer's volume tier, yearly volume from the "
+                    f"average of the last {q['dealer']['weeks']} weekly sample(s) as of {q['dealer']['as_of']} "
+                    "(52 = a full LTM; fewer is noisy)").font = SUB
             r += 1
             header(ws, r, [f"tier {t}" for t in q["dealer"]["tier_share"]])
             r += 1
@@ -769,10 +768,11 @@ NOTES = [
     "Estimated ARPA       - list price x measured mix (price_model.py) against reported ARPA. The gap is",
     "                       upsell net of discounts. Homes use every zone x price band x package cell;",
     "                       cars show the list price per dealer volume tier, since dealer sizes are not public.",
-    "                       From the first run after 2026-12-19 cars get one number: each sampled dealer's",
-    "                       ads in the week x 52 sets its volume tier (finn-mobility-packages dealer_sizes.csv).",
-    "                       A small dealer shows 0 or 1 ad in a week, and a group buying under one contract",
-    "                       appears as separate outlets, so the tier is biased low and the price high.",
+    "                       From the first run after 2026-12-19 cars get one number: each dealer's volume tier",
+    "                       is set by its average weekly ads over the last twelve months x 52, the basis the",
+    "                       sites price on (finn-mobility-packages dealer_sizes.csv). Until a year of runs exists",
+    "                       the average is over the weeks there are. A group buying under one contract appears",
+    "                       as separate outlets, so the tier is biased low and the price high.",
     "Homes mix by geo     - finn-bolig-packages data/geo_zone_history.csv, one grid per weekly run.",
     "Jobs mix             - vend-scraper-v2 data/finn_job_facets.csv: the filter counts on finn's job search,",
     "                       stored nightly. Occupation to price category is manual/job_categories.csv: only",

@@ -43,7 +43,7 @@ commits `facts/`, `reference/` and `digest/`. Read `CATALOG.md` for the schema.
   upsell into it, since the gap to reported ARPA is the thing being read.
 - Inputs read straight from the source checkouts by the workbook builders, each a
   clean skip when missing: finn-bolig `geo_zone_new_history.csv` (new listings by
-  zone and band), finn-mobility `dealer_sizes.csv` (the dealer volume tier, one car
+  zone and band), finn-mobility `dealer_sizes.csv` (each dealer's volume tier from its last-twelve-months average, one car
   ARPA number), vend-scraper-v2 `finn_job_facets.csv` (jobs mix) and google-traffic
   `google_trends_monthly.csv` (Search interest). `manual/job_categories.csv` maps a
   finn occupation to a job price category: only roles finn names as typical; a row

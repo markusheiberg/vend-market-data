@@ -131,15 +131,16 @@ class NewInputsTest(unittest.TestCase):
         self.assertEqual(pm.price_at_volume([], 52, True), {})
 
     def test_dealer_arpa(self):
-        hist = [{"package": "basis", "sample_listings": "1", "dealers": "10"},
-                {"package": "premium", "sample_listings": "4", "dealers": "1"},
-                {"package": "unknown", "sample_listings": "9", "dealers": "9"}]      # not on the price list
+        hist = [{"package": "basis", "annual_listings": "52", "runs_in_window": "40", "dealers": "10"},
+                {"package": "premium", "annual_listings": "208", "dealers": "1"},
+                {"package": "unknown", "annual_listings": "468", "dealers": "9"}]      # not on the price list
         got = pm.dealer_arpa(hist, self.TIERS, {"basis": "B", "premium": "P"}, True)
-        small = (30 * 100 + 22 * 80) / 52                       # 1 ad a week -> 52 a year
-        big = (30 * 200 + 70 * 160 + 108 * 100) / 208           # 4 a week -> 208 a year
-        self.assertAlmostEqual(got["arpa"], (10 * small + 4 * big) / 14)
-        self.assertEqual((got["ads"], got["dealers"]), (14, 11))
-        self.assertAlmostEqual(got["tier_share"]["101+"], 4 / 14)
+        small = (30 * 100 + 22 * 80) / 52                       # 52 ads a year
+        big = (30 * 200 + 70 * 160 + 108 * 100) / 208           # 208 a year
+        self.assertAlmostEqual(got["arpa"], (520 * small + 208 * big) / 728)
+        self.assertEqual((got["ads"], got["dealers"]), (728, 11))
+        self.assertEqual(got["weeks"], 40)
+        self.assertAlmostEqual(got["tier_share"]["101+"], 208 / 728)
         self.assertIsNone(pm.dealer_arpa([], self.TIERS, {"basis": "B"}, True))
 
     def test_homes_new_quarters_pools_and_skips_unusable(self):
