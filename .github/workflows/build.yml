@@ -22,6 +22,7 @@ on:
       - "build.py"
       - "fetch_external.py"
       - "fetch_pre_silent.py"
+      - "gap_estimates.py"
       - "build_market_data.py"
       - "build_price_data.py"
       - "price_model.py"
@@ -89,6 +90,11 @@ jobs:
         run: |
           python build.py --sources sources --out .
           cat digest/latest.md >> "$GITHUB_STEP_SUMMARY"
+
+      # Best guesses for the gaps in manual/gap_estimates.csv, in their own file.
+      - name: Estimate gaps
+        continue-on-error: true
+        run: python gap_estimates.py
 
       # Commit only from main; a branch run just shows what would change.
       - name: Commit

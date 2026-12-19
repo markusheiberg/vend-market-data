@@ -32,6 +32,12 @@ commits `facts/`, `reference/` and `digest/`. Read `CATALOG.md` for the schema.
   months of a quarter as Vend reported them, kept for reference. The parser raises
   when the overview heading or a section is missing. Definitions change between
   letters; the `note` column carries each figure's footnote.
+- **Estimates never go into `facts/listings.csv`.** `gap_estimates.py` writes best
+  guesses for the gaps in `manual/gap_estimates.csv` to `facts/listings_estimates.csv`,
+  flagged `estimate:<event id>`. The workbooks do not read it: their quarterly sums
+  fill a gap themselves (`volume_model.anchored_flow`). In BigQuery the same rows
+  are `market_scraper.market_counts_estimates`, loaded by vend-scraper-v2's
+  `ops.yml` → `load-estimates`; never `market_counts`.
 - `build_market_data.py` builds `Market_data.xlsx`, the analyst workbook, by
   running vend-scraper-v2's workbook builders and adding sheets. A layout change
   to the scraper sheets belongs in vend-scraper-v2, not here. It holds volumes only.
