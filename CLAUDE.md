@@ -30,6 +30,9 @@ commits `facts/`, `reference/` and `digest/`. Read `CATALOG.md` for the schema.
   `price_model.py` holds the list-price ARPA arithmetic (pure functions, tested). The
   estimate is list price x mix and nothing else: do not fold assumed discounts or
   upsell into it, since the gap to reported ARPA is the thing being read.
+  `announced_manual.csv` (hand-maintained) holds announced increases that are on no
+  price page, e.g. finn jobs 2027 from a customer newsletter; remove a row once the
+  price monitor reads the new list itself.
   `reference/reported_kpis.csv` is the one hand-maintained file under `reference/`:
   add each quarter's ARPA rows from the report, with source.
 - Tests: `python -m unittest discover -s tests` (stdlib, offline). To build

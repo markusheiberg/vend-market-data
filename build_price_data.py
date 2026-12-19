@@ -297,13 +297,83 @@ def car_quarters(which: str, mix: list[dict], events: list[dict], history: list[
     return out
 
 
+def latest_state(latest: list[dict], source: str) -> dict:
+    """A price list as last scraped, in the shape price_model.tier_table reads."""
+    return {(x["year"], x["subcategory"], x["package"], x["unit_range"]): price_of(x)
+            for x in latest if x["source"] == source and price_of(x) is not None}
+
+
+def growth_2027(cells, runs, prices, cars, latest, manual) -> list[list]:
+    """Blended list price growth into next year, per vertical, weighted by the
+    latest measured mix. Rows: [vertical, currency, from, weighting, list now,
+    list next, growth, low, high, basis]."""
+    out = []
+    years = sorted({k[0] for k in prices})
+    if runs and len(years) >= 2:
+        last = runs[-1]
+        mine = [c for c in cells if c["run_date"] == last["run_date"]]
+        y0, y1 = years[-2], years[-1]
+        a, b = pm.reprice(mine, prices, y0), pm.reprice(mine, prices, y1)
+        per_cell = [prices[(y1, c["geo_zone"], c["band"], k)] / prices[(y0, c["geo_zone"], c["band"], k)] - 1
+                    for c in mine for k in pm.PACKAGES]
+        if a and b:
+            out.append(["Homes, finn.no used homes", "NOK", str(y1), f"stock of {last['run_date']}, every zone x band x package cell",
+                        a, b, b / a - 1, min(per_cell), max(per_cell),
+                        f"finn price list {y1} against {y0}. Low and high are single cells."])
+            for k in pm.PACKAGES:
+                n = sum(c["n"][k] for c in mine)
+                pa = sum(c["n"][k] * prices[(y0, c["geo_zone"], c["band"], k)] for c in mine) / n if n else None
+                pb = sum(c["n"][k] * prices[(y1, c["geo_zone"], c["band"], k)] for c in mine) / n if n else None
+                if pa and pb:
+                    out.append([f"   of which {k.capitalize()} ({n / last['total']:.0%} of listings)", "NOK", str(y1), "",
+                                pa, pb, pb / pa - 1, None, None, ""])
+    for which, label, new_src, new_is_marginal in (("cars_no", "Cars, finn.no dealers", "finn_cars_2027", True),
+                                                   ("cars_se", "Cars, blocket.se dealers", "blocket_cars_2027", True)):
+        _, _, old_src, cols, cur = CARS[which]
+        if not cars[which]:
+            continue
+        q = cars[which][-1]
+        pk = tuple(cols)
+        old = pm.tier_table(latest_state(latest, old_src), pk)
+        if which == "cars_no":
+            old = pm.ladder_average(old)
+        new = pm.tier_table(latest_state(latest, new_src), pk)
+        new = pm.ladder_average(new) if new_is_marginal else new
+        new_by = {pm.tier_top(t): p for t, p in new}
+        pairs = [(t, pm.weighted(q["share"], p), pm.weighted(q["share"], new_by[pm.tier_top(t)]))
+                 for t, p in old if pm.tier_top(t) in new_by]
+        if not pairs:
+            continue
+        g = sorted(b / a - 1 for _, a, b in pairs)
+        out.append([label, cur, "1 Feb 2027", f"package mix of {q['quarter']}; one figure per dealer volume tier",
+                    None, None, g[len(g) // 2], g[0], g[-1],
+                    f"{new_src} against {old_src}, both as the average price per ad up to the top of a tier. "
+                    f"Growth is the median of {len(g)} tiers; dealer sizes are not public."])
+    old = {k[2]: p for k, p in latest_state(latest, "bilinfo_prices").items() if k[1] == "bilannonser"}
+    new = {k[2]: p for k, p in latest_state(latest, "bilbasen_2027").items() if k[1] == "bilannonser"}
+    both = sorted(set(old) & set(new))
+    if both:
+        g = sorted(new[k] / old[k] - 1 for k in both)
+        a, b = sum(old[k] for k in both) / len(both), sum(new[k] for k in both) / len(both)
+        out.append(["Cars, bilbasen.dk dealers", "DKK", "1 Feb 2027", "no mix tracked: the packages weighted equally",
+                    a, b, b / a - 1, g[0], g[-1],
+                    "bilbasen_2027 against bilinfo_prices, packages " + ", ".join(both)
+                    + ". Discount rates are unchanged; the spend thresholds rise about 8%."])
+    for m in manual:
+        pct = num(m["change_pct"])
+        if pct is not None:
+            out.append([f"{m['vertical']}, {m['site']}", m["currency"], m["effective_from"], "as announced, one figure",
+                        None, None, pct / 100, None, None, m["source"]])
+    return out
+
+
 def last_common(rows: list[dict], rep: dict, field: str):
     """The latest quarter that has both an estimate and a reported figure."""
     both = [r for r in rows if r.get(field) and rep.get(r["quarter"]) is not None]
     return both[-1] if both else None
 
 
-def sheet_estimated(wb, kpis, homes_q, homes_runs, cells, prices, cars, history):
+def sheet_estimated(wb, kpis, homes_q, homes_runs, cells, prices, cars, history, growth):
     ws = wb.create_sheet("Estimated ARPA")
     title(ws, "List-price ARPA at the measured mix, against reported ARPA",
           "List-price ARPA = the published price of the average ad at the package mix we measure, before "
@@ -369,6 +439,20 @@ def sheet_estimated(wb, kpis, homes_q, homes_runs, cells, prices, cars, history)
             line(["Cars, bilbasen.dk dealers", q, "DKK", None, pk[0], pk[-1], rep_d[q], None, None, None,
                   "No mix is tracked for Denmark. List prices are per package before a spend discount of up "
                   "to 65%, so reported near the middle package means large extras or little discounting."], fm)
+
+    # ---- announced growth
+    r += 2
+    ws.cell(row=r, column=1, value="Blended list price growth from the announced price lists").font = BLOCK
+    ws.cell(row=r + 1, column=1, value="Next year's published list against the list in force, weighted by the latest "
+            "measured mix. This is the list price effect alone: reported ARPA also moves with mix, discounts and "
+            "extras, and a list that changes on 1 February covers eleven months of the year.").font = SUB
+    r += 2
+    header(ws, r, ["Vertical", "Currency", "From", "List price now", "List price next", "Growth", "Low", "High",
+                   "Weighting", None, "Basis"])
+    r += 1
+    for g in growth:
+        line([g[0], g[1], g[2], g[4], g[5], g[6], g[7], g[8], g[3], None, g[9]],
+             [None, None, None, MONEY, MONEY, SHARE, SHARE, SHARE, None, None, None])
 
     # ---- homes detail
     r += 2
@@ -550,8 +634,9 @@ def main():
     runs = pm.homes_runs(cells)
     homes_stock = [x for x in read_csv(homes_dir / "packages_history.csv")
                    if not exclude_note(events, "finn.no", "real_estate_homes", d(x["run_date"]))]
-    sheet_estimated(wb, kpis, pm.homes_quarters(runs, homes_stock, new_mix), runs, cells, hp,
-                    {w: car_quarters(w, car_mix, events, history) for w in CARS}, history)
+    cars = {w: car_quarters(w, car_mix, events, history) for w in CARS}
+    sheet_estimated(wb, kpis, pm.homes_quarters(runs, homes_stock, new_mix), runs, cells, hp, cars, history,
+                    growth_2027(cells, runs, hp, cars, latest, read_csv(ROOT / "announced_manual.csv")))
     sheet_homes_geo(wb, cells, runs)
     sheet_arpa(wb, kpis)
     sheet_announced(wb, latest)

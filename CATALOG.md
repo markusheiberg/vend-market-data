@@ -150,7 +150,7 @@ mix and ARPA, kept apart from the volumes:
 
 | sheet | from |
 |---|---|
-| `Estimated ARPA` | `price_model.py`: published list price at the measured package mix, against reported ARPA. The gap is upsell net of discounts. Homes are priced cell by cell (zone x price band x package); cars are shown per dealer volume tier; jobs and Denmark have no mix, only the list range |
+| `Estimated ARPA` | `price_model.py`: published list price at the measured package mix, against reported ARPA. The gap is upsell net of discounts. Homes are priced cell by cell (zone x price band x package); cars are shown per dealer volume tier; jobs and Denmark have no mix, only the list range. Second block: blended list price growth into next year from the announced lists, weighted by the latest mix; an increase announced only outside the price pages is typed into `announced_manual.csv` |
 | `Homes mix by geo` | finn-bolig-packages `geo_zone_history.csv`: the zone x price band x package grid per weekly run, with list prices |
 | `Reported ARPA` | `reference/reported_kpis.csv`: ARPA / ARPL per quarter, value and y/y |
 | `Announced prices` | next year's price list against the current one, row by row with % |
