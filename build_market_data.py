@@ -1,0 +1,569 @@
+"""One workbook with all the market data: Market_data.xlsx.
+
+Replaces the hand-merged "Market data" Excel. It is the vend-scraper-v2 daily
+workbook (Monthly, QTD, QoQ, Charts, Coverage ...) with everything else added
+as extra sheets, in the order the hand-merged file used:
+
+  from vend-scraper-v2 build_workbook.py       Monthly ... Charts Jobs, Coverage,
+                                               Notes, Config, data, raw  (as built)
+  from vend-scraper-v2 build_bilinfo_workbook  Bilinfo weekly / seasonal / chart
+                                               data / notes, bilinfo_data
+  built here                                   Package mix cars, Package mix homes,
+                                               Google Trends,
+                                               Cars market, Homes market, Jobs
+                                               market, Stock history, external_data
+
+The two upstream builders are RUN, not copied, so their sheets cannot drift from
+the workbooks they publish themselves. The daily workbook is opened as the base
+(its formulas, tables, names and conditional formats survive untouched); the
+bilinfo sheets are copied in cell by cell with `data!` references pointed at
+`bilinfo_data`. Sheets built here hold plain values.
+
+    python build_market_data.py --out Market_data.xlsx
+    python build_market_data.py --sources ..      # sibling checkouts, local run
+
+Needs openpyxl and the source repos (the workflow clones them into sources/).
+"""
+import argparse
+import csv
+import re
+import statistics
+import subprocess
+import sys
+import tempfile
+from collections import defaultdict
+from copy import copy
+from datetime import date, datetime, timezone
+from pathlib import Path
+
+from openpyxl import load_workbook
+from openpyxl.styles import Alignment, Font, PatternFill
+from openpyxl.utils import get_column_letter
+from openpyxl.worksheet.table import Table
+
+ROOT = Path(__file__).resolve().parent
+
+TITLE = Font(bold=True, size=13)
+HEAD = Font(bold=True, color="FFFFFF")
+HEAD_FILL = PatternFill("solid", fgColor="1F4E78")
+SUB = Font(italic=True, color="555555")
+BLOCK = Font(bold=True)
+PCT = "0.0%"
+NUM = "#,##0"
+
+MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+
+
+# ------------------------------------------------------------------ helpers
+
+def read_csv(path: Path) -> list[dict]:
+    if not path.exists():
+        print(f"::warning::missing input {path}")
+        return []
+    with open(path, newline="", encoding="utf-8-sig") as f:
+        return list(csv.DictReader(f))
+
+
+def d(s: str) -> date:
+    return date.fromisoformat(s[:10])
+
+
+def month_end(x: date) -> date:
+    nxt = date(x.year + (x.month == 12), x.month % 12 + 1, 1)
+    return date.fromordinal(nxt.toordinal() - 1)
+
+
+def header(ws, row: int, labels: list, col: int = 1):
+    for i, lab in enumerate(labels):
+        c = ws.cell(row=row, column=col + i, value=lab)
+        c.font, c.fill = HEAD, HEAD_FILL
+        c.alignment = Alignment(horizontal="center", vertical="center", wrap_text=True)
+
+
+def title(ws, text: str, sub: str):
+    ws["A1"] = text
+    ws["A1"].font = TITLE
+    ws["A2"] = sub
+    ws["A2"].font = SUB
+
+
+def widths(ws, first: float, rest: float, n: int):
+    ws.column_dimensions["A"].width = first
+    for i in range(2, n + 1):
+        ws.column_dimensions[get_column_letter(i)].width = rest
+
+
+def put(ws, row, col, value, fmt=None):
+    if value is None:
+        return
+    c = ws.cell(row=row, column=col, value=value)
+    if fmt:
+        c.number_format = fmt
+    elif isinstance(value, date):
+        c.number_format = "yyyy-mm-dd"
+
+
+def exclude_note(events: list[dict], site: str, vertical: str, day: date) -> str:
+    """The exclude event covering a package observation, if any (events.csv)."""
+    for e in events:
+        if e["flag"] != "exclude" or not e["metric"].startswith("package"):
+            continue
+        if e["site"] not in ("*", site) or e["vertical"] not in ("*", vertical):
+            continue
+        if d(e["date_from"]) <= day <= d(e["date_to"] or "9999-12-31"):
+            return f"{e['id']}: {e['summary']}"
+    return ""
+
+
+# ------------------------------------------------------------------ upstream workbooks
+
+def run_builder(script: Path, csv_path: Path, out: Path):
+    r = subprocess.run([sys.executable, script.name, "--csv", str(csv_path), "--out", str(out)],
+                       cwd=script.parent, capture_output=True, text=True)
+    if r.returncode != 0:
+        raise RuntimeError(f"{script.name} failed:\n{r.stdout[-2000:]}\n{r.stderr[-2000:]}")
+
+
+DATA_REF = re.compile(r"(?<![A-Za-z0-9_'!])data!")
+
+
+def copy_sheet(src, wb, name: str, table_rename: dict | None = None):
+    """Copy values, formulas and formats. openpyxl has no cross-workbook copy."""
+    ws = wb.create_sheet(name)
+    for row in src.iter_rows():
+        for c in row:
+            if c.value is None and not c.has_style:
+                continue
+            v = c.value
+            if isinstance(v, str) and v.startswith("="):
+                v = DATA_REF.sub("bilinfo_data!", v)
+            n = ws.cell(row=c.row, column=c.column, value=v)
+            if c.has_style:
+                n.font, n.fill, n.border = copy(c.font), copy(c.fill), copy(c.border)
+                n.alignment, n.number_format = copy(c.alignment), c.number_format
+    for k, dim in src.column_dimensions.items():
+        ws.column_dimensions[k].width = dim.width
+    ws.freeze_panes = src.freeze_panes
+    if src.auto_filter.ref:
+        ws.auto_filter.ref = src.auto_filter.ref
+    for t in src.tables.values():
+        nt = Table(displayName=t.displayName, ref=t.ref)
+        nt.tableStyleInfo = copy(t.tableStyleInfo)
+        ws.add_table(nt)
+    return ws
+
+
+# ------------------------------------------------------------------ package mix
+
+def sheet_package_cars(wb, rows: list[dict], events: list[dict]):
+    ws = wb.create_sheet("Package mix cars")
+    title(ws, "Package mix, dealer cars — finn.no and blocket.se (weekly sample)",
+          "Counts are a SAMPLE (5% until 2026-07-20, 10% since): use the % columns for trends. "
+          "use_in_trend = no marks a week the classification failed (events.csv); it is left out "
+          "of the monthly averages on the right.")
+    header(ws, 4, ["month_end", "week", "site", "premium", "pluss", "basis", "total",
+                   "Premium %", "Pluss %", "Basis %", "sample_fraction", "use_in_trend", "note"])
+    monthly = defaultdict(lambda: defaultdict(list))
+    r = 5
+    for x in sorted(rows, key=lambda x: (x["week"], x["site"] != "finn")):
+        week = d(x["week"])
+        tot = float(x["total"] or 0)
+        site = x["site"] + (".no" if x["site"] == "finn" else ".se")
+        note = exclude_note(events, site, "mobility_cars", week)
+        if not note and tot == 0:
+            note = "no listings classified"
+        ok = not note
+        pcts = [100 * float(x[k] or 0) / tot if tot else None for k in ("premium", "pluss", "basis")]
+        vals = [month_end(week), week, x["site"], *(int(float(x[k] or 0)) for k in ("premium", "pluss", "basis")),
+                int(tot), *pcts, float(x["sample_fraction"]), "yes" if ok else "no", note]
+        for i, v in enumerate(vals):
+            put(ws, r, 1 + i, v, "0.0" if i in (7, 8, 9) else None)
+        if ok:
+            monthly[x["site"]][month_end(week)].append(pcts)
+        r += 1
+    col = 15
+    for site in ("finn", "blocket"):
+        ws.cell(row=3, column=col, value=f"{site} dealer cars — monthly average share (%)").font = BLOCK
+        header(ws, 4, ["month", "Premium", "Pluss", "Basis"], col)
+        for i, (m, ps) in enumerate(sorted(monthly[site].items())):
+            put(ws, 5 + i, col, m)
+            for j in range(3):
+                put(ws, 5 + i, col + 1 + j, statistics.mean(p[j] for p in ps), "0.0")
+        col += 5
+    widths(ws, 12, 11, 24)
+    ws.column_dimensions["M"].width = 40
+    ws.freeze_panes = "A5"
+
+
+def sheet_package_homes(wb, rows: list[dict], events: list[dict]):
+    ws = wb.create_sheet("Package mix homes")
+    title(ws, "Package mix, finn.no used homes for sale (weekly full crawl)",
+          "Full crawl of used homes, so counts are market totals. Large / Medium / Small = finn's "
+          "Stor / Medium / Liten. use_in_trend = no marks partial or duplicate runs.")
+    header(ws, 4, ["month_end", "run_date", "large", "medium", "small", "total",
+                   "Large %", "Medium %", "Small %", "use_in_trend", "note"])
+    totals = [float(x["total_count"] or 0) for x in rows]
+    typical = statistics.median(totals) if totals else 0
+    last_of_day = {x["run_date"]: x["run_time_utc"] for x in sorted(rows, key=lambda x: (x["run_date"], x["run_time_utc"]))}
+    monthly = defaultdict(list)
+    r = 5
+    for x in sorted(rows, key=lambda x: (x["run_date"], x["run_time_utc"])):
+        day, tot = d(x["run_date"]), float(x["total_count"] or 0)
+        note = exclude_note(events, "finn.no", "real_estate_homes", day)
+        if not note and tot < 0.5 * typical:
+            note = "partial run: under half a typical week"
+        if not note and last_of_day[x["run_date"]] != x["run_time_utc"]:
+            note = "earlier of two runs that day"
+        ok = not note
+        counts = [int(float(x[k] or 0)) for k in ("large_count", "medium_count", "small_count")]
+        pcts = [100 * c / tot if tot else None for c in counts]
+        for i, v in enumerate([month_end(day), day, *counts, int(tot), *pcts, "yes" if ok else "no", note]):
+            put(ws, r, 1 + i, v, "0.0" if i in (6, 7, 8) else None)
+        if ok:
+            monthly[month_end(day)].append(pcts)
+        r += 1
+    ws.cell(row=3, column=13, value="Monthly average share (%)").font = BLOCK
+    header(ws, 4, ["month", "Large", "Medium", "Small"], 13)
+    for i, (m, ps) in enumerate(sorted(monthly.items())):
+        put(ws, 5 + i, 13, m)
+        for j in range(3):
+            put(ws, 5 + i, 14 + j, statistics.mean(p[j] for p in ps), "0.0")
+    widths(ws, 12, 11, 16)
+    ws.column_dimensions["K"].width = 40
+    ws.freeze_panes = "A5"
+
+
+# ------------------------------------------------------------------ Google Trends
+
+# The second-placed site in each pair: its share of the pair is the number tracked.
+CHALLENGERS = {"booli", "hjem.no", "tradera", "tradera bil"}
+
+
+def sheet_trends(wb, rows: list[dict]):
+    ws = wb.create_sheet("Google Trends")
+    title(ws, "Google Trends — share of search interest within each pair (weekly, 5 years)",
+          "Each pair is ONE Trends compare request: its two terms are relative to each other, and "
+          "values never compare across pairs. Share % = challenger / (both terms). Latest fetch only.")
+    pairs: dict[str, dict[str, dict[date, float]]] = defaultdict(lambda: defaultdict(dict))
+    partial = set()
+    for x in rows:
+        wk = date.fromordinal(d(x["week_start"]).toordinal() + 1)   # Sunday -> Monday
+        pairs[x["comparison"]][x["term"]][wk] = float(x["value"])
+        if x["is_partial"].lower() == "true":
+            partial.add(wk)
+    cols, labels = [], ["month_end", "week"]
+    for comp, terms in pairs.items():
+        names = sorted(terms, key=lambda t: t in CHALLENGERS)
+        ch = next((t for t in names if t in CHALLENGERS), names[-1])
+        cols.append((comp, names, ch))
+        labels += [*names, f"{ch} share %"]
+    header(ws, 4, labels + ["flag"])
+    weeks = sorted({w for c in pairs.values() for t in c.values() for w in t})
+    monthly = defaultdict(lambda: defaultdict(list))
+    for i, wk in enumerate(weeks):
+        r = 5 + i
+        put(ws, r, 1, month_end(wk))
+        put(ws, r, 2, wk)
+        col = 3
+        for comp, names, ch in cols:
+            vals = [pairs[comp][t].get(wk) for t in names]
+            for j, v in enumerate(vals):
+                put(ws, r, col + j, v)
+            if all(v is not None for v in vals) and sum(vals) > 0:
+                share = 100 * pairs[comp][ch][wk] / sum(vals)
+                put(ws, r, col + len(names), share, "0.0")
+                if wk not in partial:
+                    monthly[month_end(wk)][comp].append(share)
+            col += len(names) + 1
+        if wk in partial:
+            put(ws, r, col, "partial_week")
+    mc = len(labels) + 3
+    ws.cell(row=3, column=mc, value="Monthly average share of pair (%), full weeks only").font = BLOCK
+    header(ws, 4, ["month"] + [f"{ch} share %" for _, _, ch in cols], mc)
+    for i, (m, by) in enumerate(sorted(monthly.items())):
+        put(ws, 5 + i, mc, m)
+        for j, (comp, _, _) in enumerate(cols):
+            if by.get(comp):
+                put(ws, 5 + i, mc + 1 + j, statistics.mean(by[comp]), "0.0")
+    widths(ws, 12, 12, mc + len(cols))
+    ws.freeze_panes = "C5"
+
+
+# ------------------------------------------------------------------ external statistics
+
+def series_map(ext: list[dict]) -> dict[tuple, dict[date, float]]:
+    out = defaultdict(dict)
+    for r in ext:
+        out[(r["series"], r["country"])][d(r["date"])] = float(r["value"])
+    return out
+
+
+def rolling(s: dict[date, float], m: date, n: int):
+    """Sum of the n months ending at m; None unless all n are present."""
+    vals, y, mo = [], m.year, m.month
+    for _ in range(n):
+        v = s.get(month_end(date(y, mo, 1)))
+        if v is None:
+            return None
+        vals.append(v)
+        y, mo = (y - 1, 12) if mo == 1 else (y, mo - 1)
+    return sum(vals)
+
+
+def yoy(now, then):
+    return None if now is None or not then else now / then - 1
+
+
+def prev_year(m: date) -> date:
+    return month_end(date(m.year - 1, m.month, 1))
+
+
+def monthly_block(ws, s_by_label: list[tuple[str, dict]], months: list[date], start_col: int, top: int):
+    """Tracker layout: level, then R3M, R12M, y/y, R3M y/y, R12M y/y per series."""
+    groups = [("Monthly", lambda s, m: s.get(m), NUM),
+              ("R3M", lambda s, m: rolling(s, m, 3), NUM),
+              ("R12M", lambda s, m: rolling(s, m, 12), NUM),
+              ("y/y", lambda s, m: yoy(s.get(m), s.get(prev_year(m))), PCT),
+              ("R3M y/y", lambda s, m: yoy(rolling(s, m, 3), rolling(s, prev_year(m), 3)), PCT),
+              ("R12M y/y", lambda s, m: yoy(rolling(s, m, 12), rolling(s, prev_year(m), 12)), PCT)]
+    col = start_col
+    for gname, fn, fmt in groups:
+        ws.cell(row=top, column=col, value=gname).font = BLOCK
+        header(ws, top + 1, [lab for lab, _ in s_by_label], col)
+        for i, m in enumerate(months):
+            for j, (_, s) in enumerate(s_by_label):
+                put(ws, top + 2 + i, col + j, fn(s, m), fmt)
+        col += len(s_by_label) + 1
+    return col
+
+
+def seasonal_block(ws, label: str, s: dict[date, float], top: int, col: int, years_back: int = 4):
+    """Jan-Dec across, one row per year, plus the 5-year average the reports chart."""
+    if not s:
+        return top
+    last_y = max(s).year
+    ws.cell(row=top, column=col, value=label).font = BLOCK
+    header(ws, top + 1, ["Year"] + MONTHS, col)
+    r = top + 2
+    for y in range(last_y - years_back, last_y + 1):
+        put(ws, r, col, y)
+        for mi in range(1, 13):
+            put(ws, r, col + mi, s.get(month_end(date(y, mi, 1))), NUM)
+        r += 1
+    put(ws, r, col, f"{last_y - 5}-{last_y - 1} avg")
+    for mi in range(1, 13):
+        vals = [s.get(month_end(date(y, mi, 1))) for y in range(last_y - 5, last_y)]
+        if all(v is not None for v in vals):
+            put(ws, r, col + mi, statistics.mean(vals), NUM)
+    r += 1
+    put(ws, r, col, f"{last_y} y/y")
+    for mi in range(1, 13):
+        put(ws, r, col + mi, yoy(s.get(month_end(date(last_y, mi, 1))),
+                                 s.get(month_end(date(last_y - 1, mi, 1)))), PCT)
+    return r + 2
+
+
+def months_between(series: list[dict], since: date) -> list[date]:
+    ds = sorted({m for s in series for m in s if m >= since})
+    return ds
+
+
+def sheet_cars_market(wb, sm):
+    ws = wb.create_sheet("Cars market")
+    title(ws, "Car market — used car sales and new passenger car registrations (monthly)",
+          "Used: Norway OFV (ownership changes), Sweden Vroom, Denmark Statistics Denmark BIL56 Ejerskift. "
+          "New: OFV, Statistics Sweden, Statistics Denmark BIL51. R12M y/y is the LTM line in the reports. "
+          "Source and fetch method per value: sheet external_data.")
+    cs = [("NO", "Norway"), ("SE", "Sweden"), ("DK", "Denmark")]
+    used = [(f"Used {n}", sm[("used_car_sales", c)]) for c, n in cs]
+    new = [(f"New {n}", sm[("new_car_registrations", c)]) for c, n in cs]
+    months = months_between([s for _, s in used + new], date(2011, 12, 1))
+    ws.cell(row=4, column=1, value="Date").font = BLOCK
+    for i, m in enumerate(months):
+        put(ws, 6 + i, 1, m)
+    ws.cell(row=3, column=2, value="USED CAR SALES").font = BLOCK
+    nxt = monthly_block(ws, used, months, 2, 4)
+    ws.cell(row=3, column=nxt + 1, value="NEW CAR REGISTRATIONS").font = BLOCK
+    monthly_block(ws, new, months, nxt + 1, 4)
+    widths(ws, 12, 11, 60)
+    ws.freeze_panes = "B6"
+
+
+def sheet_homes_market(wb, sm):
+    ws = wb.create_sheet("Homes market")
+    title(ws, "Homes market Norway — used homes listed and sold (Eiendom Norge, monthly)",
+          "Source: Eiendom Norge, FINN and Eiendomsverdi AS. Entered by hand each month in "
+          "external/manual.csv: Eiendom Norge's terms do not allow automated collection. "
+          "Seasonal blocks on the right are the 'homes added for sale' chart in the reports.")
+    listed, sold = sm[("homes_listed", "NO")], sm[("homes_sold", "NO")]
+    net = {m: listed[m] - sold[m] for m in listed if m in sold}
+    months = months_between([listed, sold], date(2003, 1, 1))
+    ws.cell(row=4, column=1, value="Date").font = BLOCK
+    for i, m in enumerate(months):
+        put(ws, 6 + i, 1, m)
+        put(ws, 6 + i, 2, net.get(m), NUM)
+    ws.cell(row=4, column=2, value="Level").font = BLOCK
+    header(ws, 5, ["Listed - sold"], 2)
+    nxt = monthly_block(ws, [("Listed", listed), ("Sold", sold)], months, 4, 4)
+    top = seasonal_block(ws, "Homes listed for sale, by month", listed, 4, nxt + 1)
+    seasonal_block(ws, "Homes sold, by month", sold, top, nxt + 1)
+    widths(ws, 12, 11, nxt + 14)
+    ws.freeze_panes = "B6"
+
+
+def sheet_jobs_market(wb, sm):
+    ws = wb.create_sheet("Jobs market")
+    title(ws, "Jobs market Norway — new vacancies (NAV, monthly) and FINN job positions y/y",
+          "NAV: 'Tilgang ledige stillinger, i alt' (STIL020), fetched from nav.no. FINN y/y: the change in "
+          "published job positions FINN reports each month, entered by hand; positions, not the paid "
+          "listings that drive Vend's revenue.")
+    nav, finn = sm[("job_vacancies_new", "NO")], sm[("finn_job_positions_yoy", "NO")]
+    months = months_between([nav], date(2018, 1, 1))
+    ws.cell(row=4, column=1, value="Date").font = BLOCK
+    for i, m in enumerate(months):
+        put(ws, 6 + i, 1, m)
+        put(ws, 6 + i, 2, finn.get(m), PCT)
+    ws.cell(row=4, column=2, value="FINN").font = BLOCK
+    header(ws, 5, ["FINN positions y/y"], 2)
+    nxt = monthly_block(ws, [("NAV new vacancies", nav)], months, 4, 4)
+    seasonal_block(ws, "NAV new vacancies, by month", nav, 4, nxt + 1)
+    widths(ws, 12, 13, nxt + 14)
+    ws.freeze_panes = "B6"
+
+
+STOCK_LABELS = {
+    ("finn.no", "real_estate_homes_all"): "finn.no homes for sale, ALL (used + new builds)",
+    ("finn.no", "mobility_cars_all"): "finn.no cars for sale, all sellers",
+    ("finn.no", "jobs_positions"): "finn.no job positions",
+    ("blocket.se", "mobility_cars_all"): "blocket.se cars, all sellers",
+    ("blocket.se", "mobility_cars_dealer"): "blocket.se cars, dealers (to 2022-10)",
+    ("blocket.se", "mobility_cars_private"): "blocket.se cars, private (to 2022-10)",
+    ("hjem.no", "real_estate_homes"): "hjem.no homes for sale",
+    ("drive.no", "mobility_cars_all"): "drive.no cars",
+}
+
+
+def sheet_stock_history(wb, stock: list[dict]):
+    ws = wb.create_sheet("Stock history")
+    title(ws, "Live stock since 2014 — monthly average of the counts typed into the old tracker",
+          "Year x month, thousands. History only (ends 2026-08): the scraper sheets carry the series on, "
+          "but on different definitions (finn homes there are USED only; cars are split dealer / private), "
+          "so read each block's own y/y and do not splice it onto Monthly without checking the overlap.")
+    by = defaultdict(lambda: defaultdict(list))
+    for x in stock:
+        day = d(x["date"])
+        by[(x["site"], x["series"])][(day.year, day.month)].append(float(x["value"]))
+    r = 4
+    for key, label in STOCK_LABELS.items():
+        cells = {k: statistics.mean(v) / 1000 for k, v in by.get(key, {}).items()}
+        if not cells:
+            continue
+        ws.cell(row=r, column=1, value=label).font = BLOCK
+        header(ws, r + 1, ["Year"] + MONTHS + [""] + [f"{m} y/y" for m in MONTHS])
+        r += 2
+        for y in range(min(k[0] for k in cells), max(k[0] for k in cells) + 1):
+            put(ws, r, 1, y)
+            for mi in range(1, 13):
+                put(ws, r, 1 + mi, cells.get((y, mi)), "0.0")
+                put(ws, r, 14 + mi, yoy(cells.get((y, mi)), cells.get((y - 1, mi))), PCT)
+            r += 1
+        r += 1
+    widths(ws, 14, 8.5, 26)
+    ws.freeze_panes = "B4"
+
+
+def sheet_external_data(wb, ext: list[dict]):
+    ws = wb.create_sheet("external_data")
+    cols = ["date", "country", "series", "value", "unit", "source", "source_url", "method", "fetched"]
+    header(ws, 1, cols)
+    for i, x in enumerate(ext):
+        for j, c in enumerate(cols):
+            v = x.get(c, "")
+            put(ws, 2 + i, 1 + j, d(v) if c in ("date", "fetched") and v else float(v) if c == "value" else v)
+    widths(ws, 12, 16, len(cols))
+    ws.freeze_panes = "A2"
+
+
+# ------------------------------------------------------------------ main
+
+ORDER = ["Monthly", "QTD monthly avg", "QTD", "QoQ", "Charts Mobility", "Charts Real estate",
+         "Charts Jobs", "Bilinfo weekly", "Bilinfo seasonal", "Bilinfo chart data",
+         "Package mix cars", "Package mix homes", "Google Trends",
+         "Cars market", "Homes market", "Jobs market", "Stock history",
+         "Coverage", "Notes", "Bilinfo notes", "Config", "data", "bilinfo_data", "raw",
+         "external_data"]
+
+BILINFO = {"Weekly": "Bilinfo weekly", "Seasonal": "Bilinfo seasonal",
+           "Chart data": "Bilinfo chart data", "Notes": "Bilinfo notes", "data": "bilinfo_data"}
+
+EXTRA_NOTES = [
+    "",
+    "Sheets added by vend-market-data build_market_data.py",
+    "Bilinfo ...      - the bilinfo.dk weekly market report workbook, as its own builder makes it.",
+    "Package mix cars - weekly dealer package sample, finn.no and blocket.se; monthly average shares on the right.",
+    "Package mix homes- weekly full crawl of finn.no used homes by package; monthly average shares on the right.",
+    "Google Trends    - weekly search interest per pair and the challenger's share of the pair.",
+    "Cars market      - used car sales and new registrations, NO / SE / DK: level, R3M, R12M and y/y of each.",
+    "Homes market     - Eiendom Norge homes listed and sold: the same, plus year x month blocks with the 5-year average.",
+    "Jobs market      - NAV new vacancies and FINN job positions y/y.",
+    "Stock history    - finn.no and blocket.se live stock back to 2014, from the old tracker (history only).",
+    "external_data    - every external value with its source, and whether it was fetched (api) or typed in (seed, manual).",
+    "External series are fetched by fetch_external.py; a series with no open source is added by hand in external/manual.csv.",
+]
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--sources", default=None, help="dir holding the source repo checkouts")
+    ap.add_argument("--out", default="Market_data.xlsx")
+    args = ap.parse_args()
+    src = Path(args.sources) if args.sources else ROOT / "sources"
+    if not (src / "vend-scraper-v2").exists():
+        src = ROOT.parent
+    scraper = src / "vend-scraper-v2"
+    if not (scraper / "build_workbook.py").exists():
+        sys.exit(f"vend-scraper-v2 checkout not found under {src}")
+
+    events = read_csv(ROOT / "events.csv")
+    ext = read_csv(ROOT / "facts" / "external.csv")
+    stock = read_csv(ROOT / "external" / "seed" / "stock_history.csv")
+
+    with tempfile.TemporaryDirectory() as tmp:
+        base, bil = Path(tmp) / "daily.xlsx", Path(tmp) / "bilinfo.xlsx"
+        run_builder(scraper / "build_workbook.py", scraper / "data" / "daily_filtered.csv", base)
+        run_builder(scraper / "build_bilinfo_workbook.py", scraper / "data" / "bilinfo_weekly.csv", bil)
+        wb = load_workbook(base)
+        bwb = load_workbook(bil)
+        for old, new in BILINFO.items():
+            copy_sheet(bwb[old], wb, new)
+
+    sheet_package_cars(wb, read_csv(src / "finn-mobility-packages" / "data" / "weekly_package_mix.csv"), events)
+    sheet_package_homes(wb, read_csv(src / "finn-bolig-packages" / "data" / "packages_history.csv"), events)
+    sheet_trends(wb, read_csv(scraper / "data" / "google_trends.csv"))
+    sm = series_map(ext)
+    sheet_cars_market(wb, sm)
+    sheet_homes_market(wb, sm)
+    sheet_jobs_market(wb, sm)
+    sheet_stock_history(wb, stock)
+    sheet_external_data(wb, ext)
+
+    notes = wb["Notes"]
+    r = notes.max_row + 1
+    for i, line in enumerate(EXTRA_NOTES):
+        c = notes.cell(row=r + i, column=1, value=line)
+        if i == 1:
+            c.font = BLOCK
+    wb["Config"].cell(row=wb["Config"].max_row + 2, column=1, value="Combined workbook built (UTC)")
+    wb["Config"].cell(row=wb["Config"].max_row, column=2,
+                      value=datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M"))
+
+    wb._sheets.sort(key=lambda s: ORDER.index(s.title) if s.title in ORDER else len(ORDER))
+    wb.active = 0
+    wb.save(args.out)
+    print(f"wrote {args.out}: {len(wb.sheetnames)} sheets")
+    for n in wb.sheetnames:
+        print(f"  {n:20} {wb[n].max_row} x {wb[n].max_column}")
+
+
+if __name__ == "__main__":
+    main()

@@ -14,6 +14,7 @@ own. **Read `digest/latest.md` first, then `events.csv` before trusting any jump
 | `facts/price_changes.csv` | one row per changed price field | old, new, % change |
 | `facts/private_cars_se.csv` | one row per weekly census × site × metric × band | Tradera vs Blocket private cars: price and days-since-published distributions, full history |
 | `facts/news.csv` | one row per article | B2B blog posts from finn and blocket |
+| `facts/external.csv` | one row per series × country × month | official market statistics: new car registrations and used car sales (NO, SE, DK), homes listed and sold (NO), NAV new vacancies. Written by `fetch_external.py`, not `build.py`; see below |
 | `reference/price_list_latest.csv` | one row per price | every tracked price list today |
 | `reference/finn_homes_package_prices.csv` | year × zone × package × band | what finn charges for a home listing (typed in, validated) |
 | `reference/finn_homes_geo_zone_latest.csv` | zone × price band | latest finn used-home listings by geo zone and price band |
@@ -88,6 +89,46 @@ Metrics:
   `price_*_nok` column names, and ex. VAT for finn.
 - **Price history starts 2026-07-12** (E08). A new year's price list shows as
   `removed` + `new` rows, not changes, because `year` is part of the identity.
+
+## `facts/external.csv`
+
+Columns: `date` (month end), `country`, `series`, `value`, `unit`, `source`,
+`source_url`, `method`, `fetched`. Only complete months are stored.
+
+| series | country | source | method |
+|---|---|---|---|
+| `new_car_registrations` | NO | OFV open export (CC-BY) | api |
+| `new_car_registrations` | SE | Statistics Sweden, `PersBilarDrivMedel`, fuels summed | api |
+| `new_car_registrations` | DK | Statistics Denmark `BIL51` | api |
+| `used_car_sales` | DK | Statistics Denmark `BIL56`, Ejerskift | api |
+| `job_vacancies_new` | NO | NAV `STIL020`, row "I alt" | api (current year) |
+| `used_car_sales` | NO, SE | OFV, Vroom | manual |
+| `homes_listed`, `homes_sold` | NO | Eiendom Norge | manual |
+| `finn_job_positions_yoy` | NO | FINN monthly release (fraction, not %) | manual |
+
+`method` says where a value came from: `seed` (the old Excel tracker, in
+`external/seed/monthly_history.csv`), `manual` (`external/manual.csv`) or `api`.
+Later wins: seed, then the file as it stands, then manual, then api. So an API
+value replaces the tracker's, and official revisions flow in.
+
+**Manual series.** Add one line per month to `external/manual.csv`. Eiendom
+Norge is manual on purpose: its terms require written consent to compile its
+statistics and its robots.txt disallows automated agents. OFV and Vroom publish
+used car sales only in press releases.
+
+The fetch prints `STALE` for a series whose latest month is more than 75 days
+old. That is the reminder to type in a manual month.
+
+`external/seed/stock_history.csv` is finn.no and blocket.se live stock since
+2014 from the old tracker. History only; it feeds the `Stock history` sheet.
+
+## `Market_data.xlsx`
+
+`build_market_data.py` builds the analyst workbook and `build.yml` publishes it
+to the `workbook-latest` release each morning. It runs vend-scraper-v2's two
+workbook builders, uses the daily workbook as the base and adds the bilinfo
+sheets, `Package mix cars`, `Package mix homes`, `Google Trends`, `Cars market`,
+`Homes market`, `Jobs market`, `Stock history` and `external_data`.
 
 ## `events.csv`
 

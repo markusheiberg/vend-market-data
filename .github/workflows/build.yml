@@ -19,6 +19,9 @@ on:
     branches: [main]
     paths:
       - "build.py"
+      - "fetch_external.py"
+      - "build_market_data.py"
+      - "external/**"
       - "events.csv"
       - ".github/workflows/build.yml"
 
@@ -57,7 +60,17 @@ jobs:
           python-version: "3.12"
 
       - name: Test
-        run: python -m unittest discover -s tests -q
+        run: |
+          pip install --quiet openpyxl
+          python -m unittest discover -s tests -q
+
+      # Official statistics (car registrations, used car sales, NAV vacancies)
+      # into facts/external.csv. A source that is down warns and keeps its
+      # previous rows; the step fails only if every source fails, and even then
+      # the rest of the build goes on.
+      - name: Fetch external statistics
+        continue-on-error: true
+        run: python fetch_external.py
 
       - name: Build
         run: |
@@ -109,3 +122,25 @@ jobs:
           cp "$OUT" vend_market_data_latest.xlsx
           gh release upload workbook-latest "$OUT" vend_market_data_latest.xlsx --clobber
           echo "Published $OUT and vend_market_data_latest.xlsx to release workbook-latest"
+
+      # Market_data.xlsx (build_market_data.py): the analyst workbook. The
+      # vend-scraper-v2 daily workbook plus bilinfo, package mix, Google Trends
+      # and the external statistics, in one file.
+      - name: Build Market data workbook
+        run: python build_market_data.py --sources sources --out Market_data.xlsx
+
+      - name: Publish Market data workbook
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cp Market_data.xlsx "Market_data_$(date -u '+%Y-%m-%d').xlsx"
+          gh release upload workbook-latest Market_data.xlsx "Market_data_$(date -u '+%Y-%m-%d').xlsx" --clobber
+
+      # On a branch run nothing is published, so keep the file as a run artifact.
+      - uses: actions/upload-artifact@v4
+        if: github.ref != 'refs/heads/main'
+        with:
+          name: Market_data
+          path: Market_data.xlsx
