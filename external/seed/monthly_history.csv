@@ -1,0 +1,1677 @@
+date,country,series,value,unit,source,source_url
+2025-01-31,NO,finn_job_positions_yoy,-0.0800,fraction,FINN,https://www.finn.no/bedriftskunde/
+2025-02-28,NO,finn_job_positions_yoy,-0.1660,fraction,FINN,https://www.finn.no/bedriftskunde/
+2025-03-31,NO,finn_job_positions_yoy,-0.0620,fraction,FINN,https://www.finn.no/bedriftskunde/
+2025-04-30,NO,finn_job_positions_yoy,-0.1950,fraction,FINN,https://www.finn.no/bedriftskunde/
+2025-05-31,NO,finn_job_positions_yoy,-0.1110,fraction,FINN,https://www.finn.no/bedriftskunde/
+2025-06-30,NO,finn_job_positions_yoy,-0.1570,fraction,FINN,https://www.finn.no/bedriftskunde/
+2025-07-31,NO,finn_job_positions_yoy,-0.1350,fraction,FINN,https://www.finn.no/bedriftskunde/
+2025-08-31,NO,finn_job_positions_yoy,-0.1290,fraction,FINN,https://www.finn.no/bedriftskunde/
+2025-09-30,NO,finn_job_positions_yoy,-0.1070,fraction,FINN,https://www.finn.no/bedriftskunde/
+2025-10-31,NO,finn_job_positions_yoy,-0.0750,fraction,FINN,https://www.finn.no/bedriftskunde/
+2025-11-30,NO,finn_job_positions_yoy,-0.1100,fraction,FINN,https://www.finn.no/bedriftskunde/
+2025-12-31,NO,finn_job_positions_yoy,-0.0900,fraction,FINN,https://www.finn.no/bedriftskunde/
+2026-01-31,NO,finn_job_positions_yoy,-0.1000,fraction,FINN,https://www.finn.no/bedriftskunde/
+2026-02-28,NO,finn_job_positions_yoy,-0.0760,fraction,FINN,https://www.finn.no/bedriftskunde/
+2026-03-31,NO,finn_job_positions_yoy,0.0140,fraction,FINN,https://www.finn.no/bedriftskunde/
+2026-04-30,NO,finn_job_positions_yoy,-0.1180,fraction,FINN,https://www.finn.no/bedriftskunde/
+2026-05-31,NO,finn_job_positions_yoy,-0.1550,fraction,FINN,https://www.finn.no/bedriftskunde/
+2026-06-30,NO,finn_job_positions_yoy,0.0360,fraction,FINN,https://www.finn.no/bedriftskunde/
+2026-07-31,NO,finn_job_positions_yoy,-0.0590,fraction,FINN,https://www.finn.no/bedriftskunde/
+2026-08-31,NO,finn_job_positions_yoy,-0.0750,fraction,FINN,https://www.finn.no/bedriftskunde/
+2026-09-30,NO,finn_job_positions_yoy,-0.0500,fraction,FINN,https://www.finn.no/bedriftskunde/
+2026-10-31,NO,finn_job_positions_yoy,-0.1140,fraction,FINN,https://www.finn.no/bedriftskunde/
+2026-11-30,NO,finn_job_positions_yoy,-0.0060,fraction,FINN,https://www.finn.no/bedriftskunde/
+2003-01-31,NO,homes_listed,5243,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2003-02-28,NO,homes_listed,5728,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2003-03-31,NO,homes_listed,7755,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2003-04-30,NO,homes_listed,7304,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2003-05-31,NO,homes_listed,8404,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2003-06-30,NO,homes_listed,7072,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2003-07-31,NO,homes_listed,3778,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2003-08-31,NO,homes_listed,6740,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2003-09-30,NO,homes_listed,7288,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2003-10-31,NO,homes_listed,7624,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2003-11-30,NO,homes_listed,5434,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2003-12-31,NO,homes_listed,2770,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2004-01-31,NO,homes_listed,5114,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2004-02-29,NO,homes_listed,6739,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2004-03-31,NO,homes_listed,8688,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2004-04-30,NO,homes_listed,7718,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2004-05-31,NO,homes_listed,7896,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2004-06-30,NO,homes_listed,7993,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2004-07-31,NO,homes_listed,3302,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2004-08-31,NO,homes_listed,7752,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2004-09-30,NO,homes_listed,8468,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2004-10-31,NO,homes_listed,8006,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2004-11-30,NO,homes_listed,6315,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2004-12-31,NO,homes_listed,2637,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2005-01-31,NO,homes_listed,5693,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2005-02-28,NO,homes_listed,7003,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2005-03-31,NO,homes_listed,7332,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2005-04-30,NO,homes_listed,9796,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2005-05-31,NO,homes_listed,8776,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2005-06-30,NO,homes_listed,8512,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2005-07-31,NO,homes_listed,3349,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2005-08-31,NO,homes_listed,8913,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2005-09-30,NO,homes_listed,9080,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2005-10-31,NO,homes_listed,8077,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2005-11-30,NO,homes_listed,6991,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2005-12-31,NO,homes_listed,3003,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2006-01-31,NO,homes_listed,6578,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2006-02-28,NO,homes_listed,6918,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2006-03-31,NO,homes_listed,9051,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2006-04-30,NO,homes_listed,6664,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2006-05-31,NO,homes_listed,10381,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2006-06-30,NO,homes_listed,11664,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2006-07-31,NO,homes_listed,4161,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2006-08-31,NO,homes_listed,11483,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2006-09-30,NO,homes_listed,11056,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2006-10-31,NO,homes_listed,10539,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2006-11-30,NO,homes_listed,9011,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2006-12-31,NO,homes_listed,3263,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2007-01-31,NO,homes_listed,7751,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2007-02-28,NO,homes_listed,7182,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2007-03-31,NO,homes_listed,8510,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2007-04-30,NO,homes_listed,9134,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2007-05-31,NO,homes_listed,11803,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2007-06-30,NO,homes_listed,10579,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2007-07-31,NO,homes_listed,3931,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2007-08-31,NO,homes_listed,12545,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2007-09-30,NO,homes_listed,10784,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2007-10-31,NO,homes_listed,10060,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2007-11-30,NO,homes_listed,7899,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2007-12-31,NO,homes_listed,2704,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2008-01-31,NO,homes_listed,7233,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2008-02-29,NO,homes_listed,8175,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2008-03-31,NO,homes_listed,6286,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2008-04-30,NO,homes_listed,10320,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2008-05-31,NO,homes_listed,11020,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2008-06-30,NO,homes_listed,8572,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2008-07-31,NO,homes_listed,3808,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2008-08-31,NO,homes_listed,8692,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2008-09-30,NO,homes_listed,8651,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2008-10-31,NO,homes_listed,8047,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2008-11-30,NO,homes_listed,5092,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2008-12-31,NO,homes_listed,1978,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2009-01-31,NO,homes_listed,4873,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2009-02-28,NO,homes_listed,5514,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2009-03-31,NO,homes_listed,6965,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2009-04-30,NO,homes_listed,7046,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2009-05-31,NO,homes_listed,9278,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2009-06-30,NO,homes_listed,8591,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2009-07-31,NO,homes_listed,3267,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2009-08-31,NO,homes_listed,8432,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2009-09-30,NO,homes_listed,8757,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2009-10-31,NO,homes_listed,8991,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2009-11-30,NO,homes_listed,6211,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2009-12-31,NO,homes_listed,2644,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2010-01-31,NO,homes_listed,5636,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2010-02-28,NO,homes_listed,6076,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2010-03-31,NO,homes_listed,7279,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2010-04-30,NO,homes_listed,8478,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2010-05-31,NO,homes_listed,9577,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2010-06-30,NO,homes_listed,9901,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2010-07-31,NO,homes_listed,3111,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2010-08-31,NO,homes_listed,9206,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2010-09-30,NO,homes_listed,9035,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2010-10-31,NO,homes_listed,8446,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2010-11-30,NO,homes_listed,6220,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2010-12-31,NO,homes_listed,2381,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2011-01-31,NO,homes_listed,5789,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2011-02-28,NO,homes_listed,6347,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2011-03-31,NO,homes_listed,8889,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2011-04-30,NO,homes_listed,7976,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2011-05-31,NO,homes_listed,11636,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2011-06-30,NO,homes_listed,9660,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2011-07-31,NO,homes_listed,2928,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2011-08-31,NO,homes_listed,10538,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2011-09-30,NO,homes_listed,9988,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2011-10-31,NO,homes_listed,8721,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2011-11-30,NO,homes_listed,7075,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2011-12-31,NO,homes_listed,2618,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2012-01-31,NO,homes_listed,6684,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2012-02-29,NO,homes_listed,6761,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2012-03-31,NO,homes_listed,8242,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2012-04-30,NO,homes_listed,8824,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2012-05-31,NO,homes_listed,10963,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2012-06-30,NO,homes_listed,9518,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2012-07-31,NO,homes_listed,2788,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2012-08-31,NO,homes_listed,11060,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2012-09-30,NO,homes_listed,8762,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2012-10-31,NO,homes_listed,8837,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2012-11-30,NO,homes_listed,6284,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2012-12-31,NO,homes_listed,2196,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2013-01-31,NO,homes_listed,6508,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2013-02-28,NO,homes_listed,6822,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2013-03-31,NO,homes_listed,7371,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2013-04-30,NO,homes_listed,9444,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2013-05-31,NO,homes_listed,11139,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2013-06-30,NO,homes_listed,9193,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2013-07-31,NO,homes_listed,3166,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2013-08-31,NO,homes_listed,11794,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2013-09-30,NO,homes_listed,9502,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2013-10-31,NO,homes_listed,9275,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2013-11-30,NO,homes_listed,6518,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2013-12-31,NO,homes_listed,2602,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2014-01-31,NO,homes_listed,6750,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2014-02-28,NO,homes_listed,6199,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2014-03-31,NO,homes_listed,8239,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2014-04-30,NO,homes_listed,7781,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2014-05-31,NO,homes_listed,11588,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2014-06-30,NO,homes_listed,8632,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2014-07-31,NO,homes_listed,2900,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2014-08-31,NO,homes_listed,10729,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2014-09-30,NO,homes_listed,9348,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2014-10-31,NO,homes_listed,9535,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2014-11-30,NO,homes_listed,6181,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2014-12-31,NO,homes_listed,2854,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2015-01-31,NO,homes_listed,6997,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2015-02-28,NO,homes_listed,7184,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2015-03-31,NO,homes_listed,8554,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2015-04-30,NO,homes_listed,10039,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2015-05-31,NO,homes_listed,11256,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2015-06-30,NO,homes_listed,9214,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2015-07-31,NO,homes_listed,3426,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2015-08-31,NO,homes_listed,10812,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2015-09-30,NO,homes_listed,9426,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2015-10-31,NO,homes_listed,9258,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2015-11-30,NO,homes_listed,6094,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2015-12-31,NO,homes_listed,2823,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2016-01-31,NO,homes_listed,6193,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2016-02-29,NO,homes_listed,6989,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2016-03-31,NO,homes_listed,7109,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2016-04-30,NO,homes_listed,10136,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2016-05-31,NO,homes_listed,10575,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2016-06-30,NO,homes_listed,9076,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2016-07-31,NO,homes_listed,2856,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2016-08-31,NO,homes_listed,10242,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2016-09-30,NO,homes_listed,9587,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2016-10-31,NO,homes_listed,8631,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2016-11-30,NO,homes_listed,6076,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2016-12-31,NO,homes_listed,2979,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2017-01-31,NO,homes_listed,6417,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2017-02-28,NO,homes_listed,6893,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2017-03-31,NO,homes_listed,9691,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2017-04-30,NO,homes_listed,8227,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2017-05-31,NO,homes_listed,11861,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2017-06-30,NO,homes_listed,10787,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2017-07-31,NO,homes_listed,3394,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2017-08-31,NO,homes_listed,11729,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2017-09-30,NO,homes_listed,10286,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2017-10-31,NO,homes_listed,9012,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2017-11-30,NO,homes_listed,6735,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2017-12-31,NO,homes_listed,3304,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2018-01-31,NO,homes_listed,6497,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2018-02-28,NO,homes_listed,6611,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2018-03-31,NO,homes_listed,7750,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2018-04-30,NO,homes_listed,9559,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2018-05-31,NO,homes_listed,12306,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2018-06-30,NO,homes_listed,11070,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2018-07-31,NO,homes_listed,3109,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2018-08-31,NO,homes_listed,12698,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2018-09-30,NO,homes_listed,10552,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2018-10-31,NO,homes_listed,10061,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2018-11-30,NO,homes_listed,6930,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2018-12-31,NO,homes_listed,3134,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2019-01-31,NO,homes_listed,6960,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2019-02-28,NO,homes_listed,6987,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2019-03-31,NO,homes_listed,10143,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2019-04-30,NO,homes_listed,8733,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2019-05-31,NO,homes_listed,13854,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2019-06-30,NO,homes_listed,9983,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2019-07-31,NO,homes_listed,3253,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2019-08-31,NO,homes_listed,12720,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2019-09-30,NO,homes_listed,10391,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2019-10-31,NO,homes_listed,9903,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2019-11-30,NO,homes_listed,6747,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2019-12-31,NO,homes_listed,3287,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2020-01-31,NO,homes_listed,7214,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2020-02-29,NO,homes_listed,7592,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2020-03-31,NO,homes_listed,8632,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2020-04-30,NO,homes_listed,8534,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2020-05-31,NO,homes_listed,11217,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2020-06-30,NO,homes_listed,10960,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2020-07-31,NO,homes_listed,4703,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2020-08-31,NO,homes_listed,11672,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2020-09-30,NO,homes_listed,10744,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2020-10-31,NO,homes_listed,10029,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2020-11-30,NO,homes_listed,7005,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2020-12-31,NO,homes_listed,3477,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2021-01-31,NO,homes_listed,6560,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2021-02-28,NO,homes_listed,7422,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2021-03-31,NO,homes_listed,10186,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2021-04-30,NO,homes_listed,10983,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2021-05-31,NO,homes_listed,11781,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2021-06-30,NO,homes_listed,11907,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2021-07-31,NO,homes_listed,3808,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2021-08-31,NO,homes_listed,11830,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2021-09-30,NO,homes_listed,10044,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2021-10-31,NO,homes_listed,9701,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2021-11-30,NO,homes_listed,7554,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2021-12-31,NO,homes_listed,2947,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2022-01-31,NO,homes_listed,5737,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2022-02-28,NO,homes_listed,6696,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2022-03-31,NO,homes_listed,10272,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2022-04-30,NO,homes_listed,8456,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2022-05-31,NO,homes_listed,11797,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2022-06-30,NO,homes_listed,11327,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2022-07-31,NO,homes_listed,3278,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2022-08-31,NO,homes_listed,12836,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2022-09-30,NO,homes_listed,11793,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2022-10-31,NO,homes_listed,10482,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2022-11-30,NO,homes_listed,7427,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2022-12-31,NO,homes_listed,3320,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2023-01-31,NO,homes_listed,6240,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2023-02-28,NO,homes_listed,6679,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2023-03-31,NO,homes_listed,8542,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2023-04-30,NO,homes_listed,9719,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2023-05-31,NO,homes_listed,12937,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2023-06-30,NO,homes_listed,12887,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2023-07-31,NO,homes_listed,3702,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2023-08-31,NO,homes_listed,13392,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2023-09-30,NO,homes_listed,11195,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2023-10-31,NO,homes_listed,9368,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2023-11-30,NO,homes_listed,6197,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2023-12-31,NO,homes_listed,3236,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2024-01-31,NO,homes_listed,5908,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2024-02-29,NO,homes_listed,6884,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2024-03-31,NO,homes_listed,8671,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2024-04-30,NO,homes_listed,10879,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2024-05-31,NO,homes_listed,14294,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2024-06-30,NO,homes_listed,11756,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2024-07-31,NO,homes_listed,3713,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2024-08-31,NO,homes_listed,14230,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2024-09-30,NO,homes_listed,11207,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2024-10-31,NO,homes_listed,9943,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2024-11-30,NO,homes_listed,6535,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2024-12-31,NO,homes_listed,3245,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2025-01-31,NO,homes_listed,7497,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2025-02-28,NO,homes_listed,8087,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2025-03-31,NO,homes_listed,11863,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2025-04-30,NO,homes_listed,10932,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2025-05-31,NO,homes_listed,15979,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2025-06-30,NO,homes_listed,11559,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2025-07-31,NO,homes_listed,3596,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2025-08-31,NO,homes_listed,13824,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2025-09-30,NO,homes_listed,11276,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2025-10-31,NO,homes_listed,10475,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2025-11-30,NO,homes_listed,6462,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2025-12-31,NO,homes_listed,3436,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2026-01-31,NO,homes_listed,8489,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2026-02-28,NO,homes_listed,8164,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2026-03-31,NO,homes_listed,9720,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2026-04-30,NO,homes_listed,11884,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2026-05-31,NO,homes_listed,14435,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2026-06-30,NO,homes_listed,12028,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2026-07-31,NO,homes_listed,3677,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2026-08-31,NO,homes_listed,13077,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2026-09-30,NO,homes_listed,10904,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2026-10-31,NO,homes_listed,9932,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2026-11-30,NO,homes_listed,6340,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2003-01-31,NO,homes_sold,3503,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2003-02-28,NO,homes_sold,4203,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2003-03-31,NO,homes_sold,4674,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2003-04-30,NO,homes_sold,4272,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2003-05-31,NO,homes_sold,5627,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2003-06-30,NO,homes_sold,5682,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2003-07-31,NO,homes_sold,4041,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2003-08-31,NO,homes_sold,5508,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2003-09-30,NO,homes_sold,6532,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2003-10-31,NO,homes_sold,5802,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2003-11-30,NO,homes_sold,4538,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2003-12-31,NO,homes_sold,2688,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2004-01-31,NO,homes_sold,3616,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2004-02-29,NO,homes_sold,4747,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2004-03-31,NO,homes_sold,6054,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2004-04-30,NO,homes_sold,5006,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2004-05-31,NO,homes_sold,5794,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2004-06-30,NO,homes_sold,6774,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2004-07-31,NO,homes_sold,3371,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2004-08-31,NO,homes_sold,5361,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2004-09-30,NO,homes_sold,6637,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2004-10-31,NO,homes_sold,6127,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2004-11-30,NO,homes_sold,5880,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2004-12-31,NO,homes_sold,2472,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2005-01-31,NO,homes_sold,4059,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2005-02-28,NO,homes_sold,4865,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2005-03-31,NO,homes_sold,4867,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2005-04-30,NO,homes_sold,6930,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2005-05-31,NO,homes_sold,6908,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2005-06-30,NO,homes_sold,7623,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2005-07-31,NO,homes_sold,3818,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2005-08-31,NO,homes_sold,6494,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2005-09-30,NO,homes_sold,7658,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2005-10-31,NO,homes_sold,7146,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2005-11-30,NO,homes_sold,6327,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2005-12-31,NO,homes_sold,2933,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2006-01-31,NO,homes_sold,5249,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2006-02-28,NO,homes_sold,5539,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2006-03-31,NO,homes_sold,6841,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2006-04-30,NO,homes_sold,5165,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2006-05-31,NO,homes_sold,8278,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2006-06-30,NO,homes_sold,8605,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2006-07-31,NO,homes_sold,4630,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2006-08-31,NO,homes_sold,8406,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2006-09-30,NO,homes_sold,8852,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2006-10-31,NO,homes_sold,8997,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2006-11-30,NO,homes_sold,7785,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2006-12-31,NO,homes_sold,3604,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2007-01-31,NO,homes_sold,5955,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2007-02-28,NO,homes_sold,5663,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2007-03-31,NO,homes_sold,7022,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2007-04-30,NO,homes_sold,5789,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2007-05-31,NO,homes_sold,8195,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2007-06-30,NO,homes_sold,8597,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2007-07-31,NO,homes_sold,4707,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2007-08-31,NO,homes_sold,7394,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2007-09-30,NO,homes_sold,7878,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2007-10-31,NO,homes_sold,7519,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2007-11-30,NO,homes_sold,6223,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2007-12-31,NO,homes_sold,3191,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2008-01-31,NO,homes_sold,5165,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2008-02-29,NO,homes_sold,5928,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2008-03-31,NO,homes_sold,5918,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2008-04-30,NO,homes_sold,8156,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2008-05-31,NO,homes_sold,7143,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2008-06-30,NO,homes_sold,7211,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2008-07-31,NO,homes_sold,3904,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2008-08-31,NO,homes_sold,5371,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2008-09-30,NO,homes_sold,6219,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2008-10-31,NO,homes_sold,4541,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2008-11-30,NO,homes_sold,3674,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2008-12-31,NO,homes_sold,2493,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2009-01-31,NO,homes_sold,4371,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2009-02-28,NO,homes_sold,5140,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2009-03-31,NO,homes_sold,6106,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2009-04-30,NO,homes_sold,5398,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2009-05-31,NO,homes_sold,6646,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2009-06-30,NO,homes_sold,7738,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2009-07-31,NO,homes_sold,4680,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2009-08-31,NO,homes_sold,6313,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2009-09-30,NO,homes_sold,7999,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2009-10-31,NO,homes_sold,7207,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2009-11-30,NO,homes_sold,6445,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2009-12-31,NO,homes_sold,3092,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2010-01-31,NO,homes_sold,4672,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2010-02-28,NO,homes_sold,5586,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2010-03-31,NO,homes_sold,6328,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2010-04-30,NO,homes_sold,6064,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2010-05-31,NO,homes_sold,7409,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2010-06-30,NO,homes_sold,9160,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2010-07-31,NO,homes_sold,4567,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2010-08-31,NO,homes_sold,7314,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2010-09-30,NO,homes_sold,8470,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2010-10-31,NO,homes_sold,7344,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2010-11-30,NO,homes_sold,7241,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2010-12-31,NO,homes_sold,2922,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2011-01-31,NO,homes_sold,5118,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2011-02-28,NO,homes_sold,6024,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2011-03-31,NO,homes_sold,7536,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2011-04-30,NO,homes_sold,5968,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2011-05-31,NO,homes_sold,9819,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2011-06-30,NO,homes_sold,9307,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2011-07-31,NO,homes_sold,4248,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2011-08-31,NO,homes_sold,8045,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2011-09-30,NO,homes_sold,9240,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2011-10-31,NO,homes_sold,8111,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2011-11-30,NO,homes_sold,7471,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2011-12-31,NO,homes_sold,3081,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2012-01-31,NO,homes_sold,5746,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2012-02-29,NO,homes_sold,6208,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2012-03-31,NO,homes_sold,7651,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2012-04-30,NO,homes_sold,6680,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2012-05-31,NO,homes_sold,8961,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2012-06-30,NO,homes_sold,9615,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2012-07-31,NO,homes_sold,4094,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2012-08-31,NO,homes_sold,8156,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2012-09-30,NO,homes_sold,8611,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2012-10-31,NO,homes_sold,8733,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2012-11-30,NO,homes_sold,6769,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2012-12-31,NO,homes_sold,2417,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2013-01-31,NO,homes_sold,5967,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2013-02-28,NO,homes_sold,6070,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2013-03-31,NO,homes_sold,6290,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2013-04-30,NO,homes_sold,8243,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2013-05-31,NO,homes_sold,8191,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2013-06-30,NO,homes_sold,8982,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2013-07-31,NO,homes_sold,4302,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2013-08-31,NO,homes_sold,7870,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2013-09-30,NO,homes_sold,8595,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2013-10-31,NO,homes_sold,8182,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2013-11-30,NO,homes_sold,6278,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2013-12-31,NO,homes_sold,2824,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2014-01-31,NO,homes_sold,6124,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2014-02-28,NO,homes_sold,5876,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2014-03-31,NO,homes_sold,7267,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2014-04-30,NO,homes_sold,7109,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2014-05-31,NO,homes_sold,9231,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2014-06-30,NO,homes_sold,9044,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2014-07-31,NO,homes_sold,4305,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2014-08-31,NO,homes_sold,8069,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2014-09-30,NO,homes_sold,9684,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2014-10-31,NO,homes_sold,8715,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2014-11-30,NO,homes_sold,6743,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2014-12-31,NO,homes_sold,3134,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2015-01-31,NO,homes_sold,6418,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2015-02-28,NO,homes_sold,6643,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2015-03-31,NO,homes_sold,8635,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2015-04-30,NO,homes_sold,8108,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2015-05-31,NO,homes_sold,8757,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2015-06-30,NO,homes_sold,10326,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2015-07-31,NO,homes_sold,4066,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2015-08-31,NO,homes_sold,7899,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2015-09-30,NO,homes_sold,9302,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2015-10-31,NO,homes_sold,8024,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2015-11-30,NO,homes_sold,6801,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2015-12-31,NO,homes_sold,2947,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2016-01-31,NO,homes_sold,5594,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2016-02-29,NO,homes_sold,6434,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2016-03-31,NO,homes_sold,6488,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2016-04-30,NO,homes_sold,8870,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2016-05-31,NO,homes_sold,9267,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2016-06-30,NO,homes_sold,9673,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2016-07-31,NO,homes_sold,3656,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2016-08-31,NO,homes_sold,8639,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2016-09-30,NO,homes_sold,9307,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2016-10-31,NO,homes_sold,7757,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2016-11-30,NO,homes_sold,6954,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2016-12-31,NO,homes_sold,2664,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2017-01-31,NO,homes_sold,6212,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2017-02-28,NO,homes_sold,6149,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2017-03-31,NO,homes_sold,8038,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2017-04-30,NO,homes_sold,6410,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2017-05-31,NO,homes_sold,9830,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2017-06-30,NO,homes_sold,9585,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2017-07-31,NO,homes_sold,3922,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2017-08-31,NO,homes_sold,8653,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2017-09-30,NO,homes_sold,8694,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2017-10-31,NO,homes_sold,8447,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2017-11-30,NO,homes_sold,7147,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2017-12-31,NO,homes_sold,2918,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2018-01-31,NO,homes_sold,6815,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2018-02-28,NO,homes_sold,6281,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2018-03-31,NO,homes_sold,6617,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2018-04-30,NO,homes_sold,8100,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2018-05-31,NO,homes_sold,9653,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2018-06-30,NO,homes_sold,10506,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2018-07-31,NO,homes_sold,4330,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2018-08-31,NO,homes_sold,9393,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2018-09-30,NO,homes_sold,9107,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2018-10-31,NO,homes_sold,9192,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2018-11-30,NO,homes_sold,7318,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2018-12-31,NO,homes_sold,2990,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2019-01-31,NO,homes_sold,7306,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2019-02-28,NO,homes_sold,6598,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2019-03-31,NO,homes_sold,7838,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2019-04-30,NO,homes_sold,7928,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2019-05-31,NO,homes_sold,10403,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2019-06-30,NO,homes_sold,9884,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2019-07-31,NO,homes_sold,4763,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2019-08-31,NO,homes_sold,9067,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2019-09-30,NO,homes_sold,9593,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2019-10-31,NO,homes_sold,9195,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2019-11-30,NO,homes_sold,7132,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2019-12-31,NO,homes_sold,3148,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2020-01-31,NO,homes_sold,7375,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2020-02-29,NO,homes_sold,7138,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2020-03-31,NO,homes_sold,6663,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2020-04-30,NO,homes_sold,7065,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2020-05-31,NO,homes_sold,9616,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2020-06-30,NO,homes_sold,11355,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2020-07-31,NO,homes_sold,6843,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2020-08-31,NO,homes_sold,9972,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2020-09-30,NO,homes_sold,11167,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2020-10-31,NO,homes_sold,10057,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2020-11-30,NO,homes_sold,8108,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2020-12-31,NO,homes_sold,3819,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2021-01-31,NO,homes_sold,6911,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2021-02-28,NO,homes_sold,7424,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2021-03-31,NO,homes_sold,9720,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2021-04-30,NO,homes_sold,9479,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2021-05-31,NO,homes_sold,10411,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2021-06-30,NO,homes_sold,12018,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2021-07-31,NO,homes_sold,5100,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2021-08-31,NO,homes_sold,9556,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2021-09-30,NO,homes_sold,10445,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2021-10-31,NO,homes_sold,8688,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2021-11-30,NO,homes_sold,8511,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2021-12-31,NO,homes_sold,4080,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2022-01-31,NO,homes_sold,5459,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2022-02-28,NO,homes_sold,6328,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2022-03-31,NO,homes_sold,9048,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2022-04-30,NO,homes_sold,7770,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2022-05-31,NO,homes_sold,10496,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2022-06-30,NO,homes_sold,10903,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2022-07-31,NO,homes_sold,4145,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2022-08-31,NO,homes_sold,9570,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2022-09-30,NO,homes_sold,9864,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2022-10-31,NO,homes_sold,8036,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2022-11-30,NO,homes_sold,7354,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2022-12-31,NO,homes_sold,3063,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2023-01-31,NO,homes_sold,6922,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2023-02-28,NO,homes_sold,6774,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2023-03-31,NO,homes_sold,8808,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2023-04-30,NO,homes_sold,6958,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2023-05-31,NO,homes_sold,10371,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2023-06-30,NO,homes_sold,11241,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2023-07-31,NO,homes_sold,4199,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2023-08-31,NO,homes_sold,9303,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2023-09-30,NO,homes_sold,9127,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2023-10-31,NO,homes_sold,7810,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2023-11-30,NO,homes_sold,6718,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2023-12-31,NO,homes_sold,3045,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2024-01-31,NO,homes_sold,6792,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2024-02-29,NO,homes_sold,6926,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2024-03-31,NO,homes_sold,7070,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2024-04-30,NO,homes_sold,9942,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2024-05-31,NO,homes_sold,10900,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2024-06-30,NO,homes_sold,11329,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2024-07-31,NO,homes_sold,5135,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2024-08-31,NO,homes_sold,10103,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2024-09-30,NO,homes_sold,10195,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2024-10-31,NO,homes_sold,9892,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2024-11-30,NO,homes_sold,7256,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2024-12-31,NO,homes_sold,3755,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2025-01-31,NO,homes_sold,8528,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2025-02-28,NO,homes_sold,8263,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2025-03-31,NO,homes_sold,9733,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2025-04-30,NO,homes_sold,9908,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2025-05-31,NO,homes_sold,11701,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2025-06-30,NO,homes_sold,12003,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2025-07-31,NO,homes_sold,5653,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2025-08-31,NO,homes_sold,10102,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2025-09-30,NO,homes_sold,11142,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2025-10-31,NO,homes_sold,10354,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2025-11-30,NO,homes_sold,7461,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2025-12-31,NO,homes_sold,3809,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2026-01-31,NO,homes_sold,8156,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2026-02-28,NO,homes_sold,7862,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2026-03-31,NO,homes_sold,9522,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2026-04-30,NO,homes_sold,9681,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2026-05-31,NO,homes_sold,10702,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2026-06-30,NO,homes_sold,11757,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2026-07-31,NO,homes_sold,5016,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2026-08-31,NO,homes_sold,9594,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2026-09-30,NO,homes_sold,10491,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2026-10-31,NO,homes_sold,8970,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2026-11-30,NO,homes_sold,7015,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/
+2018-01-31,NO,job_vacancies_new,44817,positions,NAV,https://www.nav.no/no/nav-og-samfunn/statistikk/arbeidssokere-og-stillinger-statistikk/ledige-stillinger
+2018-02-28,NO,job_vacancies_new,39771,positions,NAV,https://www.nav.no/no/nav-og-samfunn/statistikk/arbeidssokere-og-stillinger-statistikk/ledige-stillinger
+2018-03-31,NO,job_vacancies_new,28808,positions,NAV,https://www.nav.no/no/nav-og-samfunn/statistikk/arbeidssokere-og-stillinger-statistikk/ledige-stillinger
+2018-04-30,NO,job_vacancies_new,42620,positions,NAV,https://www.nav.no/no/nav-og-samfunn/statistikk/arbeidssokere-og-stillinger-statistikk/ledige-stillinger
+2018-05-31,NO,job_vacancies_new,43804,positions,NAV,https://www.nav.no/no/nav-og-samfunn/statistikk/arbeidssokere-og-stillinger-statistikk/ledige-stillinger
+2018-06-30,NO,job_vacancies_new,34627,positions,NAV,https://www.nav.no/no/nav-og-samfunn/statistikk/arbeidssokere-og-stillinger-statistikk/ledige-stillinger
+2018-07-31,NO,job_vacancies_new,27748,positions,NAV,https://www.nav.no/no/nav-og-samfunn/statistikk/arbeidssokere-og-stillinger-statistikk/ledige-stillinger
+2018-08-31,NO,job_vacancies_new,28829,positions,NAV,https://www.nav.no/no/nav-og-samfunn/statistikk/arbeidssokere-og-stillinger-statistikk/ledige-stillinger
+2018-09-30,NO,job_vacancies_new,30962,positions,NAV,https://www.nav.no/no/nav-og-samfunn/statistikk/arbeidssokere-og-stillinger-statistikk/ledige-stillinger
+2018-10-31,NO,job_vacancies_new,38988,positions,NAV,https://www.nav.no/no/nav-og-samfunn/statistikk/arbeidssokere-og-stillinger-statistikk/ledige-stillinger
+2018-11-30,NO,job_vacancies_new,29250,positions,NAV,https://www.nav.no/no/nav-og-samfunn/statistikk/arbeidssokere-og-stillinger-statistikk/ledige-stillinger
+2018-12-31,NO,job_vacancies_new,22823,positions,NAV,https://www.nav.no/no/nav-og-samfunn/statistikk/arbeidssokere-og-stillinger-statistikk/ledige-stillinger
+2019-01-31,NO,job_vacancies_new,48527,positions,NAV,https://www.nav.no/no/nav-og-samfunn/statistikk/arbeidssokere-og-stillinger-statistikk/ledige-stillinger
+2019-02-28,NO,job_vacancies_new,42367,positions,NAV,https://www.nav.no/no/nav-og-samfunn/statistikk/arbeidssokere-og-stillinger-statistikk/ledige-stillinger
+2019-03-31,NO,job_vacancies_new,42354,positions,NAV,https://www.nav.no/no/nav-og-samfunn/statistikk/arbeidssokere-og-stillinger-statistikk/ledige-stillinger
+2019-04-30,NO,job_vacancies_new,45325,positions,NAV,https://www.nav.no/no/nav-og-samfunn/statistikk/arbeidssokere-og-stillinger-statistikk/ledige-stillinger
+2019-05-31,NO,job_vacancies_new,38495,positions,NAV,https://www.nav.no/no/nav-og-samfunn/statistikk/arbeidssokere-og-stillinger-statistikk/ledige-stillinger
+2019-06-30,NO,job_vacancies_new,32291,positions,NAV,https://www.nav.no/no/nav-og-samfunn/statistikk/arbeidssokere-og-stillinger-statistikk/ledige-stillinger
+2019-07-31,NO,job_vacancies_new,25902,positions,NAV,https://www.nav.no/no/nav-og-samfunn/statistikk/arbeidssokere-og-stillinger-statistikk/ledige-stillinger
+2019-08-31,NO,job_vacancies_new,27714,positions,NAV,https://www.nav.no/no/nav-og-samfunn/statistikk/arbeidssokere-og-stillinger-statistikk/ledige-stillinger
+2019-09-30,NO,job_vacancies_new,31539,positions,NAV,https://www.nav.no/no/nav-og-samfunn/statistikk/arbeidssokere-og-stillinger-statistikk/ledige-stillinger
+2019-10-31,NO,job_vacancies_new,36586,positions,NAV,https://www.nav.no/no/nav-og-samfunn/statistikk/arbeidssokere-og-stillinger-statistikk/ledige-stillinger
+2019-11-30,NO,job_vacancies_new,28709,positions,NAV,https://www.nav.no/no/nav-og-samfunn/statistikk/arbeidssokere-og-stillinger-statistikk/ledige-stillinger
+2019-12-31,NO,job_vacancies_new,20561,positions,NAV,https://www.nav.no/no/nav-og-samfunn/statistikk/arbeidssokere-og-stillinger-statistikk/ledige-stillinger
+2020-01-31,NO,job_vacancies_new,52000,positions,NAV,https://www.nav.no/no/nav-og-samfunn/statistikk/arbeidssokere-og-stillinger-statistikk/ledige-stillinger
+2020-02-29,NO,job_vacancies_new,47000,positions,NAV,https://www.nav.no/no/nav-og-samfunn/statistikk/arbeidssokere-og-stillinger-statistikk/ledige-stillinger
+2020-03-31,NO,job_vacancies_new,44000,positions,NAV,https://www.nav.no/no/nav-og-samfunn/statistikk/arbeidssokere-og-stillinger-statistikk/ledige-stillinger
+2020-04-30,NO,job_vacancies_new,24000,positions,NAV,https://www.nav.no/no/nav-og-samfunn/statistikk/arbeidssokere-og-stillinger-statistikk/ledige-stillinger
+2020-05-31,NO,job_vacancies_new,32100,positions,NAV,https://www.nav.no/no/nav-og-samfunn/statistikk/arbeidssokere-og-stillinger-statistikk/ledige-stillinger
+2020-06-30,NO,job_vacancies_new,38090,positions,NAV,https://www.nav.no/no/nav-og-samfunn/statistikk/arbeidssokere-og-stillinger-statistikk/ledige-stillinger
+2020-07-31,NO,job_vacancies_new,23450,positions,NAV,https://www.nav.no/no/nav-og-samfunn/statistikk/arbeidssokere-og-stillinger-statistikk/ledige-stillinger
+2020-08-31,NO,job_vacancies_new,24590,positions,NAV,https://www.nav.no/no/nav-og-samfunn/statistikk/arbeidssokere-og-stillinger-statistikk/ledige-stillinger
+2020-09-30,NO,job_vacancies_new,43610,positions,NAV,https://www.nav.no/no/nav-og-samfunn/statistikk/arbeidssokere-og-stillinger-statistikk/ledige-stillinger
+2020-10-31,NO,job_vacancies_new,31840,positions,NAV,https://www.nav.no/no/nav-og-samfunn/statistikk/arbeidssokere-og-stillinger-statistikk/ledige-stillinger
+2020-11-30,NO,job_vacancies_new,32740,positions,NAV,https://www.nav.no/no/nav-og-samfunn/statistikk/arbeidssokere-og-stillinger-statistikk/ledige-stillinger
+2020-12-31,NO,job_vacancies_new,25110,positions,NAV,https://www.nav.no/no/nav-og-samfunn/statistikk/arbeidssokere-og-stillinger-statistikk/ledige-stillinger
+2021-01-31,NO,job_vacancies_new,53326,positions,NAV,https://www.nav.no/no/nav-og-samfunn/statistikk/arbeidssokere-og-stillinger-statistikk/ledige-stillinger
+2021-02-28,NO,job_vacancies_new,47197,positions,NAV,https://www.nav.no/no/nav-og-samfunn/statistikk/arbeidssokere-og-stillinger-statistikk/ledige-stillinger
+2021-03-31,NO,job_vacancies_new,47857,positions,NAV,https://www.nav.no/no/nav-og-samfunn/statistikk/arbeidssokere-og-stillinger-statistikk/ledige-stillinger
+2021-04-30,NO,job_vacancies_new,58637,positions,NAV,https://www.nav.no/no/nav-og-samfunn/statistikk/arbeidssokere-og-stillinger-statistikk/ledige-stillinger
+2021-05-31,NO,job_vacancies_new,47932,positions,NAV,https://www.nav.no/no/nav-og-samfunn/statistikk/arbeidssokere-og-stillinger-statistikk/ledige-stillinger
+2021-06-30,NO,job_vacancies_new,57141,positions,NAV,https://www.nav.no/no/nav-og-samfunn/statistikk/arbeidssokere-og-stillinger-statistikk/ledige-stillinger
+2021-07-31,NO,job_vacancies_new,29941,positions,NAV,https://www.nav.no/no/nav-og-samfunn/statistikk/arbeidssokere-og-stillinger-statistikk/ledige-stillinger
+2021-08-31,NO,job_vacancies_new,45867,positions,NAV,https://www.nav.no/no/nav-og-samfunn/statistikk/arbeidssokere-og-stillinger-statistikk/ledige-stillinger
+2021-09-30,NO,job_vacancies_new,44986,positions,NAV,https://www.nav.no/no/nav-og-samfunn/statistikk/arbeidssokere-og-stillinger-statistikk/ledige-stillinger
+2021-10-31,NO,job_vacancies_new,41735,positions,NAV,https://www.nav.no/no/nav-og-samfunn/statistikk/arbeidssokere-og-stillinger-statistikk/ledige-stillinger
+2021-11-30,NO,job_vacancies_new,51626,positions,NAV,https://www.nav.no/no/nav-og-samfunn/statistikk/arbeidssokere-og-stillinger-statistikk/ledige-stillinger
+2021-12-31,NO,job_vacancies_new,18736,positions,NAV,https://www.nav.no/no/nav-og-samfunn/statistikk/arbeidssokere-og-stillinger-statistikk/ledige-stillinger
+2022-01-31,NO,job_vacancies_new,69652,positions,NAV,https://www.nav.no/no/nav-og-samfunn/statistikk/arbeidssokere-og-stillinger-statistikk/ledige-stillinger
+2022-02-28,NO,job_vacancies_new,61816,positions,NAV,https://www.nav.no/no/nav-og-samfunn/statistikk/arbeidssokere-og-stillinger-statistikk/ledige-stillinger
+2022-03-31,NO,job_vacancies_new,71122,positions,NAV,https://www.nav.no/no/nav-og-samfunn/statistikk/arbeidssokere-og-stillinger-statistikk/ledige-stillinger
+2022-04-30,NO,job_vacancies_new,49295,positions,NAV,https://www.nav.no/no/nav-og-samfunn/statistikk/arbeidssokere-og-stillinger-statistikk/ledige-stillinger
+2022-05-31,NO,job_vacancies_new,64639,positions,NAV,https://www.nav.no/no/nav-og-samfunn/statistikk/arbeidssokere-og-stillinger-statistikk/ledige-stillinger
+2022-06-30,NO,job_vacancies_new,41167,positions,NAV,https://www.nav.no/no/nav-og-samfunn/statistikk/arbeidssokere-og-stillinger-statistikk/ledige-stillinger
+2022-07-31,NO,job_vacancies_new,27906,positions,NAV,https://www.nav.no/no/nav-og-samfunn/statistikk/arbeidssokere-og-stillinger-statistikk/ledige-stillinger
+2022-08-31,NO,job_vacancies_new,43042,positions,NAV,https://www.nav.no/no/nav-og-samfunn/statistikk/arbeidssokere-og-stillinger-statistikk/ledige-stillinger
+2022-09-30,NO,job_vacancies_new,39698,positions,NAV,https://www.nav.no/no/nav-og-samfunn/statistikk/arbeidssokere-og-stillinger-statistikk/ledige-stillinger
+2022-10-31,NO,job_vacancies_new,37288,positions,NAV,https://www.nav.no/no/nav-og-samfunn/statistikk/arbeidssokere-og-stillinger-statistikk/ledige-stillinger
+2022-11-30,NO,job_vacancies_new,43356,positions,NAV,https://www.nav.no/no/nav-og-samfunn/statistikk/arbeidssokere-og-stillinger-statistikk/ledige-stillinger
+2022-12-31,NO,job_vacancies_new,26184,positions,NAV,https://www.nav.no/no/nav-og-samfunn/statistikk/arbeidssokere-og-stillinger-statistikk/ledige-stillinger
+2023-01-31,NO,job_vacancies_new,61802,positions,NAV,https://www.nav.no/no/nav-og-samfunn/statistikk/arbeidssokere-og-stillinger-statistikk/ledige-stillinger
+2023-02-28,NO,job_vacancies_new,49812,positions,NAV,https://www.nav.no/no/nav-og-samfunn/statistikk/arbeidssokere-og-stillinger-statistikk/ledige-stillinger
+2023-03-31,NO,job_vacancies_new,44396,positions,NAV,https://www.nav.no/no/nav-og-samfunn/statistikk/arbeidssokere-og-stillinger-statistikk/ledige-stillinger
+2023-04-30,NO,job_vacancies_new,35254,positions,NAV,https://www.nav.no/no/nav-og-samfunn/statistikk/arbeidssokere-og-stillinger-statistikk/ledige-stillinger
+2023-05-31,NO,job_vacancies_new,46013,positions,NAV,https://www.nav.no/no/nav-og-samfunn/statistikk/arbeidssokere-og-stillinger-statistikk/ledige-stillinger
+2023-06-30,NO,job_vacancies_new,34591,positions,NAV,https://www.nav.no/no/nav-og-samfunn/statistikk/arbeidssokere-og-stillinger-statistikk/ledige-stillinger
+2023-07-31,NO,job_vacancies_new,26917,positions,NAV,https://www.nav.no/no/nav-og-samfunn/statistikk/arbeidssokere-og-stillinger-statistikk/ledige-stillinger
+2023-08-31,NO,job_vacancies_new,35617,positions,NAV,https://www.nav.no/no/nav-og-samfunn/statistikk/arbeidssokere-og-stillinger-statistikk/ledige-stillinger
+2023-09-30,NO,job_vacancies_new,34032,positions,NAV,https://www.nav.no/no/nav-og-samfunn/statistikk/arbeidssokere-og-stillinger-statistikk/ledige-stillinger
+2023-10-31,NO,job_vacancies_new,39649,positions,NAV,https://www.nav.no/no/nav-og-samfunn/statistikk/arbeidssokere-og-stillinger-statistikk/ledige-stillinger
+2023-11-30,NO,job_vacancies_new,34755,positions,NAV,https://www.nav.no/no/nav-og-samfunn/statistikk/arbeidssokere-og-stillinger-statistikk/ledige-stillinger
+2023-12-31,NO,job_vacancies_new,25395,positions,NAV,https://www.nav.no/no/nav-og-samfunn/statistikk/arbeidssokere-og-stillinger-statistikk/ledige-stillinger
+2024-01-31,NO,job_vacancies_new,63118,positions,NAV,https://www.nav.no/no/nav-og-samfunn/statistikk/arbeidssokere-og-stillinger-statistikk/ledige-stillinger
+2024-02-29,NO,job_vacancies_new,54502,positions,NAV,https://www.nav.no/no/nav-og-samfunn/statistikk/arbeidssokere-og-stillinger-statistikk/ledige-stillinger
+2024-03-31,NO,job_vacancies_new,37145,positions,NAV,https://www.nav.no/no/nav-og-samfunn/statistikk/arbeidssokere-og-stillinger-statistikk/ledige-stillinger
+2024-04-30,NO,job_vacancies_new,64131,positions,NAV,https://www.nav.no/no/nav-og-samfunn/statistikk/arbeidssokere-og-stillinger-statistikk/ledige-stillinger
+2024-05-31,NO,job_vacancies_new,37794,positions,NAV,https://www.nav.no/no/nav-og-samfunn/statistikk/arbeidssokere-og-stillinger-statistikk/ledige-stillinger
+2024-06-30,NO,job_vacancies_new,36625,positions,NAV,https://www.nav.no/no/nav-og-samfunn/statistikk/arbeidssokere-og-stillinger-statistikk/ledige-stillinger
+2024-07-31,NO,job_vacancies_new,31415,positions,NAV,https://www.nav.no/no/nav-og-samfunn/statistikk/arbeidssokere-og-stillinger-statistikk/ledige-stillinger
+2024-08-31,NO,job_vacancies_new,30594,positions,NAV,https://www.nav.no/no/nav-og-samfunn/statistikk/arbeidssokere-og-stillinger-statistikk/ledige-stillinger
+2024-09-30,NO,job_vacancies_new,39003,positions,NAV,https://www.nav.no/no/nav-og-samfunn/statistikk/arbeidssokere-og-stillinger-statistikk/ledige-stillinger
+2024-10-31,NO,job_vacancies_new,41851,positions,NAV,https://www.nav.no/no/nav-og-samfunn/statistikk/arbeidssokere-og-stillinger-statistikk/ledige-stillinger
+2024-11-30,NO,job_vacancies_new,31191,positions,NAV,https://www.nav.no/no/nav-og-samfunn/statistikk/arbeidssokere-og-stillinger-statistikk/ledige-stillinger
+2024-12-31,NO,job_vacancies_new,24062,positions,NAV,https://www.nav.no/no/nav-og-samfunn/statistikk/arbeidssokere-og-stillinger-statistikk/ledige-stillinger
+2025-01-31,NO,job_vacancies_new,58600,positions,NAV,https://www.nav.no/no/nav-og-samfunn/statistikk/arbeidssokere-og-stillinger-statistikk/ledige-stillinger
+2025-02-28,NO,job_vacancies_new,51358,positions,NAV,https://www.nav.no/no/nav-og-samfunn/statistikk/arbeidssokere-og-stillinger-statistikk/ledige-stillinger
+2025-03-31,NO,job_vacancies_new,44508,positions,NAV,https://www.nav.no/no/nav-og-samfunn/statistikk/arbeidssokere-og-stillinger-statistikk/ledige-stillinger
+2025-04-30,NO,job_vacancies_new,57885,positions,NAV,https://www.nav.no/no/nav-og-samfunn/statistikk/arbeidssokere-og-stillinger-statistikk/ledige-stillinger
+2025-05-31,NO,job_vacancies_new,41276,positions,NAV,https://www.nav.no/no/nav-og-samfunn/statistikk/arbeidssokere-og-stillinger-statistikk/ledige-stillinger
+2025-06-30,NO,job_vacancies_new,32140,positions,NAV,https://www.nav.no/no/nav-og-samfunn/statistikk/arbeidssokere-og-stillinger-statistikk/ledige-stillinger
+2025-07-31,NO,job_vacancies_new,29500,positions,NAV,https://www.nav.no/no/nav-og-samfunn/statistikk/arbeidssokere-og-stillinger-statistikk/ledige-stillinger
+2025-08-31,NO,job_vacancies_new,31120,positions,NAV,https://www.nav.no/no/nav-og-samfunn/statistikk/arbeidssokere-og-stillinger-statistikk/ledige-stillinger
+2025-09-30,NO,job_vacancies_new,43301,positions,NAV,https://www.nav.no/no/nav-og-samfunn/statistikk/arbeidssokere-og-stillinger-statistikk/ledige-stillinger
+2025-10-31,NO,job_vacancies_new,31235,positions,NAV,https://www.nav.no/no/nav-og-samfunn/statistikk/arbeidssokere-og-stillinger-statistikk/ledige-stillinger
+2025-11-30,NO,job_vacancies_new,33593,positions,NAV,https://www.nav.no/no/nav-og-samfunn/statistikk/arbeidssokere-og-stillinger-statistikk/ledige-stillinger
+2025-12-31,NO,job_vacancies_new,23831,positions,NAV,https://www.nav.no/no/nav-og-samfunn/statistikk/arbeidssokere-og-stillinger-statistikk/ledige-stillinger
+2026-01-31,NO,job_vacancies_new,56893,positions,NAV,https://www.nav.no/no/nav-og-samfunn/statistikk/arbeidssokere-og-stillinger-statistikk/ledige-stillinger
+2026-02-28,NO,job_vacancies_new,49788,positions,NAV,https://www.nav.no/no/nav-og-samfunn/statistikk/arbeidssokere-og-stillinger-statistikk/ledige-stillinger
+2026-03-31,NO,job_vacancies_new,54348,positions,NAV,https://www.nav.no/no/nav-og-samfunn/statistikk/arbeidssokere-og-stillinger-statistikk/ledige-stillinger
+2026-04-30,NO,job_vacancies_new,52190,positions,NAV,https://www.nav.no/no/nav-og-samfunn/statistikk/arbeidssokere-og-stillinger-statistikk/ledige-stillinger
+2026-05-31,NO,job_vacancies_new,49006,positions,NAV,https://www.nav.no/no/nav-og-samfunn/statistikk/arbeidssokere-og-stillinger-statistikk/ledige-stillinger
+2026-06-30,NO,job_vacancies_new,44635,positions,NAV,https://www.nav.no/no/nav-og-samfunn/statistikk/arbeidssokere-og-stillinger-statistikk/ledige-stillinger
+2026-07-31,NO,job_vacancies_new,25370,positions,NAV,https://www.nav.no/no/nav-og-samfunn/statistikk/arbeidssokere-og-stillinger-statistikk/ledige-stillinger
+2026-08-31,NO,job_vacancies_new,30587,positions,NAV,https://www.nav.no/no/nav-og-samfunn/statistikk/arbeidssokere-og-stillinger-statistikk/ledige-stillinger
+2026-09-30,NO,job_vacancies_new,44538,positions,NAV,https://www.nav.no/no/nav-og-samfunn/statistikk/arbeidssokere-og-stillinger-statistikk/ledige-stillinger
+2026-10-31,NO,job_vacancies_new,34224,positions,NAV,https://www.nav.no/no/nav-og-samfunn/statistikk/arbeidssokere-og-stillinger-statistikk/ledige-stillinger
+2026-11-30,NO,job_vacancies_new,31972,positions,NAV,https://www.nav.no/no/nav-og-samfunn/statistikk/arbeidssokere-og-stillinger-statistikk/ledige-stillinger
+2011-12-31,DK,new_car_registrations,15341,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2012-01-31,DK,new_car_registrations,12868,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2012-02-29,DK,new_car_registrations,14173,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2012-03-31,DK,new_car_registrations,13675,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2012-04-30,DK,new_car_registrations,12068,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2012-05-31,DK,new_car_registrations,16621,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2012-06-30,DK,new_car_registrations,14029,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2012-07-31,DK,new_car_registrations,16378,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2012-08-31,DK,new_car_registrations,13465,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2012-09-30,DK,new_car_registrations,13817,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2012-10-31,DK,new_car_registrations,15138,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2012-11-30,DK,new_car_registrations,16083,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2012-12-31,DK,new_car_registrations,10621,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2013-01-31,DK,new_car_registrations,14718,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2013-02-28,DK,new_car_registrations,12169,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2013-03-31,DK,new_car_registrations,14890,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2013-04-30,DK,new_car_registrations,15683,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2013-05-31,DK,new_car_registrations,16465,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2013-06-30,DK,new_car_registrations,17426,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2013-07-31,DK,new_car_registrations,14133,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2013-08-31,DK,new_car_registrations,14074,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2013-09-30,DK,new_car_registrations,14388,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2013-10-31,DK,new_car_registrations,16653,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2013-11-30,DK,new_car_registrations,15809,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2013-12-31,DK,new_car_registrations,14235,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2014-01-31,DK,new_car_registrations,16242,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2014-02-28,DK,new_car_registrations,14727,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2014-03-31,DK,new_car_registrations,16766,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2014-04-30,DK,new_car_registrations,16446,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2014-05-31,DK,new_car_registrations,16833,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2014-06-30,DK,new_car_registrations,17531,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2014-07-31,DK,new_car_registrations,14223,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2014-08-31,DK,new_car_registrations,14564,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2014-09-30,DK,new_car_registrations,14359,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2014-10-31,DK,new_car_registrations,16264,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2014-11-30,DK,new_car_registrations,15091,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2014-12-31,DK,new_car_registrations,15363,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2015-01-31,DK,new_car_registrations,16001,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2015-02-28,DK,new_car_registrations,13514,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2015-03-31,DK,new_car_registrations,19538,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2015-04-30,DK,new_car_registrations,16926,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2015-05-31,DK,new_car_registrations,17002,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2015-06-30,DK,new_car_registrations,21316,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2015-07-31,DK,new_car_registrations,16202,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2015-08-31,DK,new_car_registrations,16113,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2015-09-30,DK,new_car_registrations,17738,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2015-10-31,DK,new_car_registrations,16815,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2015-11-30,DK,new_car_registrations,17067,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2015-12-31,DK,new_car_registrations,18420,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2016-01-31,DK,new_car_registrations,16380,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2016-02-29,DK,new_car_registrations,16590,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2016-03-31,DK,new_car_registrations,19151,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2016-04-30,DK,new_car_registrations,19856,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2016-05-31,DK,new_car_registrations,21125,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2016-06-30,DK,new_car_registrations,23623,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2016-07-31,DK,new_car_registrations,15693,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2016-08-31,DK,new_car_registrations,17361,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2016-09-30,DK,new_car_registrations,18400,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2016-10-31,DK,new_car_registrations,16993,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2016-11-30,DK,new_car_registrations,17976,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2016-12-31,DK,new_car_registrations,19325,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2017-01-31,DK,new_car_registrations,19490,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2017-02-28,DK,new_car_registrations,17444,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2017-03-31,DK,new_car_registrations,22732,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2017-04-30,DK,new_car_registrations,17639,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2017-05-31,DK,new_car_registrations,22312,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2017-06-30,DK,new_car_registrations,23982,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2017-07-31,DK,new_car_registrations,15221,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2017-08-31,DK,new_car_registrations,15305,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2017-09-30,DK,new_car_registrations,14326,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2017-10-31,DK,new_car_registrations,18524,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2017-11-30,DK,new_car_registrations,18014,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2017-12-31,DK,new_car_registrations,16482,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2018-01-31,DK,new_car_registrations,19898,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2018-02-28,DK,new_car_registrations,17273,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2018-03-31,DK,new_car_registrations,19785,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2018-04-30,DK,new_car_registrations,18766,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2018-05-31,DK,new_car_registrations,22593,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2018-06-30,DK,new_car_registrations,22557,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2018-07-31,DK,new_car_registrations,16482,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2018-08-31,DK,new_car_registrations,20665,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2018-09-30,DK,new_car_registrations,11986,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2018-10-31,DK,new_car_registrations,16642,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2018-11-30,DK,new_car_registrations,17929,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2018-12-31,DK,new_car_registrations,13900,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2019-01-31,DK,new_car_registrations,21291,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2019-02-28,DK,new_car_registrations,18597,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2019-03-31,DK,new_car_registrations,26188,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2019-04-30,DK,new_car_registrations,16254,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2019-05-31,DK,new_car_registrations,19145,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2019-06-30,DK,new_car_registrations,20780,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2019-07-31,DK,new_car_registrations,16776,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2019-08-31,DK,new_car_registrations,18711,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2019-09-30,DK,new_car_registrations,15948,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2019-10-31,DK,new_car_registrations,18372,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2019-11-30,DK,new_car_registrations,18086,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2019-12-31,DK,new_car_registrations,15471,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2020-01-31,DK,new_car_registrations,18680,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2020-02-29,DK,new_car_registrations,15057,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2020-03-31,DK,new_car_registrations,15217,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2020-04-30,DK,new_car_registrations,10285,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2020-05-31,DK,new_car_registrations,11546,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2020-06-30,DK,new_car_registrations,18048,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2020-07-31,DK,new_car_registrations,19102,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2020-08-31,DK,new_car_registrations,17676,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2020-09-30,DK,new_car_registrations,17231,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2020-10-31,DK,new_car_registrations,15126,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2020-11-30,DK,new_car_registrations,18238,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2020-12-31,DK,new_car_registrations,22773,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2021-01-31,DK,new_car_registrations,10312,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2021-02-28,DK,new_car_registrations,9976,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2021-03-31,DK,new_car_registrations,23871,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2021-04-30,DK,new_car_registrations,15630,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2021-05-31,DK,new_car_registrations,17019,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2021-06-30,DK,new_car_registrations,20506,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2021-07-31,DK,new_car_registrations,13566,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2021-08-31,DK,new_car_registrations,15913,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2021-09-30,DK,new_car_registrations,14282,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2021-10-31,DK,new_car_registrations,12719,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2021-11-30,DK,new_car_registrations,14975,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2021-12-31,DK,new_car_registrations,17816,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2022-01-31,DK,new_car_registrations,9453,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2022-02-28,DK,new_car_registrations,10266,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2022-03-31,DK,new_car_registrations,14745,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2022-04-30,DK,new_car_registrations,11145,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2022-05-31,DK,new_car_registrations,13637,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2022-06-30,DK,new_car_registrations,14961,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2022-07-31,DK,new_car_registrations,9912,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2022-08-31,DK,new_car_registrations,12822,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2022-09-30,DK,new_car_registrations,13052,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2022-10-31,DK,new_car_registrations,10888,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2022-11-30,DK,new_car_registrations,13155,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2022-12-31,DK,new_car_registrations,15237,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2023-01-31,DK,new_car_registrations,10433,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2023-02-28,DK,new_car_registrations,11628,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2023-03-31,DK,new_car_registrations,17899,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2023-04-30,DK,new_car_registrations,12137,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2023-05-31,DK,new_car_registrations,14099,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2023-06-30,DK,new_car_registrations,18476,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2023-07-31,DK,new_car_registrations,11351,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2023-08-31,DK,new_car_registrations,13582,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2023-09-30,DK,new_car_registrations,14937,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2023-10-31,DK,new_car_registrations,13278,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2023-11-30,DK,new_car_registrations,16356,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2023-12-31,DK,new_car_registrations,19203,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2024-01-31,DK,new_car_registrations,8861,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2024-02-29,DK,new_car_registrations,11275,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2024-03-31,DK,new_car_registrations,16950,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2024-04-30,DK,new_car_registrations,15369,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2024-05-31,DK,new_car_registrations,14650,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2024-06-30,DK,new_car_registrations,19582,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2024-07-31,DK,new_car_registrations,11584,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2024-08-31,DK,new_car_registrations,12880,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2024-09-30,DK,new_car_registrations,15583,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2024-10-31,DK,new_car_registrations,14395,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2024-11-30,DK,new_car_registrations,14963,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2024-12-31,DK,new_car_registrations,17433,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2025-01-31,DK,new_car_registrations,10860,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2025-02-28,DK,new_car_registrations,11683,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2025-03-31,DK,new_car_registrations,15058,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2025-04-30,DK,new_car_registrations,15239,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2025-05-31,DK,new_car_registrations,18071,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2025-06-30,DK,new_car_registrations,19130,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2025-07-31,DK,new_car_registrations,13898,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2025-08-31,DK,new_car_registrations,13088,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2025-09-30,DK,new_car_registrations,17779,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2025-10-31,DK,new_car_registrations,16184,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2025-11-30,DK,new_car_registrations,15945,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2025-12-31,DK,new_car_registrations,18531,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2026-01-31,DK,new_car_registrations,12881,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2026-02-28,DK,new_car_registrations,12064,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2026-03-31,DK,new_car_registrations,19024,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2026-04-30,DK,new_car_registrations,16885,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2026-05-31,DK,new_car_registrations,19173,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2026-06-30,DK,new_car_registrations,21584,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2026-07-31,DK,new_car_registrations,14682,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2026-08-31,DK,new_car_registrations,16219,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2026-09-30,DK,new_car_registrations,20063,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2026-10-31,DK,new_car_registrations,18901,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2026-11-30,DK,new_car_registrations,21756,cars,Statistics Denmark,https://www.statbank.dk/BIL51
+2011-12-31,NO,new_car_registrations,11550,cars,OFV,https://ofv.no/statistikk
+2012-01-31,NO,new_car_registrations,10838,cars,OFV,https://ofv.no/statistikk
+2012-02-29,NO,new_car_registrations,10925,cars,OFV,https://ofv.no/statistikk
+2012-03-31,NO,new_car_registrations,13051,cars,OFV,https://ofv.no/statistikk
+2012-04-30,NO,new_car_registrations,10876,cars,OFV,https://ofv.no/statistikk
+2012-05-31,NO,new_car_registrations,12612,cars,OFV,https://ofv.no/statistikk
+2012-06-30,NO,new_car_registrations,11053,cars,OFV,https://ofv.no/statistikk
+2012-07-31,NO,new_car_registrations,11920,cars,OFV,https://ofv.no/statistikk
+2012-08-31,NO,new_car_registrations,11790,cars,OFV,https://ofv.no/statistikk
+2012-09-30,NO,new_car_registrations,11134,cars,OFV,https://ofv.no/statistikk
+2012-10-31,NO,new_car_registrations,12413,cars,OFV,https://ofv.no/statistikk
+2012-11-30,NO,new_car_registrations,11986,cars,OFV,https://ofv.no/statistikk
+2012-12-31,NO,new_car_registrations,9369,cars,OFV,https://ofv.no/statistikk
+2013-01-31,NO,new_car_registrations,11639,cars,OFV,https://ofv.no/statistikk
+2013-02-28,NO,new_car_registrations,11322,cars,OFV,https://ofv.no/statistikk
+2013-03-31,NO,new_car_registrations,10735,cars,OFV,https://ofv.no/statistikk
+2013-04-30,NO,new_car_registrations,13988,cars,OFV,https://ofv.no/statistikk
+2013-05-31,NO,new_car_registrations,12012,cars,OFV,https://ofv.no/statistikk
+2013-06-30,NO,new_car_registrations,10948,cars,OFV,https://ofv.no/statistikk
+2013-07-31,NO,new_car_registrations,11312,cars,OFV,https://ofv.no/statistikk
+2013-08-31,NO,new_car_registrations,11660,cars,OFV,https://ofv.no/statistikk
+2013-09-30,NO,new_car_registrations,12168,cars,OFV,https://ofv.no/statistikk
+2013-10-31,NO,new_car_registrations,12893,cars,OFV,https://ofv.no/statistikk
+2013-11-30,NO,new_car_registrations,12079,cars,OFV,https://ofv.no/statistikk
+2013-12-31,NO,new_car_registrations,11395,cars,OFV,https://ofv.no/statistikk
+2014-01-31,NO,new_car_registrations,11385,cars,OFV,https://ofv.no/statistikk
+2014-02-28,NO,new_car_registrations,11246,cars,OFV,https://ofv.no/statistikk
+2014-03-31,NO,new_car_registrations,13861,cars,OFV,https://ofv.no/statistikk
+2014-04-30,NO,new_car_registrations,12115,cars,OFV,https://ofv.no/statistikk
+2014-05-31,NO,new_car_registrations,12337,cars,OFV,https://ofv.no/statistikk
+2014-06-30,NO,new_car_registrations,11441,cars,OFV,https://ofv.no/statistikk
+2014-07-31,NO,new_car_registrations,11690,cars,OFV,https://ofv.no/statistikk
+2014-08-31,NO,new_car_registrations,11444,cars,OFV,https://ofv.no/statistikk
+2014-09-30,NO,new_car_registrations,11585,cars,OFV,https://ofv.no/statistikk
+2014-10-31,NO,new_car_registrations,12963,cars,OFV,https://ofv.no/statistikk
+2014-11-30,NO,new_car_registrations,11486,cars,OFV,https://ofv.no/statistikk
+2014-12-31,NO,new_car_registrations,12649,cars,OFV,https://ofv.no/statistikk
+2015-01-31,NO,new_car_registrations,10523,cars,OFV,https://ofv.no/statistikk
+2015-02-28,NO,new_car_registrations,10685,cars,OFV,https://ofv.no/statistikk
+2015-03-31,NO,new_car_registrations,14159,cars,OFV,https://ofv.no/statistikk
+2015-04-30,NO,new_car_registrations,12782,cars,OFV,https://ofv.no/statistikk
+2015-05-31,NO,new_car_registrations,12036,cars,OFV,https://ofv.no/statistikk
+2015-06-30,NO,new_car_registrations,14207,cars,OFV,https://ofv.no/statistikk
+2015-07-31,NO,new_car_registrations,12394,cars,OFV,https://ofv.no/statistikk
+2015-08-31,NO,new_car_registrations,12604,cars,OFV,https://ofv.no/statistikk
+2015-09-30,NO,new_car_registrations,12421,cars,OFV,https://ofv.no/statistikk
+2015-10-31,NO,new_car_registrations,13197,cars,OFV,https://ofv.no/statistikk
+2015-11-30,NO,new_car_registrations,12600,cars,OFV,https://ofv.no/statistikk
+2015-12-31,NO,new_car_registrations,13078,cars,OFV,https://ofv.no/statistikk
+2016-01-31,NO,new_car_registrations,10991,cars,OFV,https://ofv.no/statistikk
+2016-02-29,NO,new_car_registrations,12222,cars,OFV,https://ofv.no/statistikk
+2016-03-31,NO,new_car_registrations,13875,cars,OFV,https://ofv.no/statistikk
+2016-04-30,NO,new_car_registrations,14116,cars,OFV,https://ofv.no/statistikk
+2016-05-31,NO,new_car_registrations,12864,cars,OFV,https://ofv.no/statistikk
+2016-06-30,NO,new_car_registrations,13681,cars,OFV,https://ofv.no/statistikk
+2016-07-31,NO,new_car_registrations,11040,cars,OFV,https://ofv.no/statistikk
+2016-08-31,NO,new_car_registrations,13232,cars,OFV,https://ofv.no/statistikk
+2016-09-30,NO,new_car_registrations,13854,cars,OFV,https://ofv.no/statistikk
+2016-10-31,NO,new_car_registrations,11932,cars,OFV,https://ofv.no/statistikk
+2016-11-30,NO,new_car_registrations,13194,cars,OFV,https://ofv.no/statistikk
+2016-12-31,NO,new_car_registrations,13602,cars,OFV,https://ofv.no/statistikk
+2017-01-31,NO,new_car_registrations,13055,cars,OFV,https://ofv.no/statistikk
+2017-02-28,NO,new_car_registrations,11788,cars,OFV,https://ofv.no/statistikk
+2017-03-31,NO,new_car_registrations,13398,cars,OFV,https://ofv.no/statistikk
+2017-04-30,NO,new_car_registrations,11339,cars,OFV,https://ofv.no/statistikk
+2017-05-31,NO,new_car_registrations,14175,cars,OFV,https://ofv.no/statistikk
+2017-06-30,NO,new_car_registrations,14228,cars,OFV,https://ofv.no/statistikk
+2017-07-31,NO,new_car_registrations,11476,cars,OFV,https://ofv.no/statistikk
+2017-08-31,NO,new_car_registrations,13415,cars,OFV,https://ofv.no/statistikk
+2017-09-30,NO,new_car_registrations,13484,cars,OFV,https://ofv.no/statistikk
+2017-10-31,NO,new_car_registrations,12472,cars,OFV,https://ofv.no/statistikk
+2017-11-30,NO,new_car_registrations,13743,cars,OFV,https://ofv.no/statistikk
+2017-12-31,NO,new_car_registrations,16077,cars,OFV,https://ofv.no/statistikk
+2018-01-31,NO,new_car_registrations,9207,cars,OFV,https://ofv.no/statistikk
+2018-02-28,NO,new_car_registrations,10191,cars,OFV,https://ofv.no/statistikk
+2018-03-31,NO,new_car_registrations,14401,cars,OFV,https://ofv.no/statistikk
+2018-04-30,NO,new_car_registrations,14055,cars,OFV,https://ofv.no/statistikk
+2018-05-31,NO,new_car_registrations,13046,cars,OFV,https://ofv.no/statistikk
+2018-06-30,NO,new_car_registrations,15845,cars,OFV,https://ofv.no/statistikk
+2018-07-31,NO,new_car_registrations,9611,cars,OFV,https://ofv.no/statistikk
+2018-08-31,NO,new_car_registrations,14524,cars,OFV,https://ofv.no/statistikk
+2018-09-30,NO,new_car_registrations,10620,cars,OFV,https://ofv.no/statistikk
+2018-10-31,NO,new_car_registrations,11655,cars,OFV,https://ofv.no/statistikk
+2018-11-30,NO,new_car_registrations,12313,cars,OFV,https://ofv.no/statistikk
+2018-12-31,NO,new_car_registrations,12461,cars,OFV,https://ofv.no/statistikk
+2019-01-31,NO,new_car_registrations,9004,cars,OFV,https://ofv.no/statistikk
+2019-02-28,NO,new_car_registrations,11106,cars,OFV,https://ofv.no/statistikk
+2019-03-31,NO,new_car_registrations,18375,cars,OFV,https://ofv.no/statistikk
+2019-04-30,NO,new_car_registrations,11255,cars,OFV,https://ofv.no/statistikk
+2019-05-31,NO,new_car_registrations,13117,cars,OFV,https://ofv.no/statistikk
+2019-06-30,NO,new_car_registrations,15352,cars,OFV,https://ofv.no/statistikk
+2019-07-31,NO,new_car_registrations,9178,cars,OFV,https://ofv.no/statistikk
+2019-08-31,NO,new_car_registrations,12073,cars,OFV,https://ofv.no/statistikk
+2019-09-30,NO,new_car_registrations,11157,cars,OFV,https://ofv.no/statistikk
+2019-10-31,NO,new_car_registrations,10479,cars,OFV,https://ofv.no/statistikk
+2019-11-30,NO,new_car_registrations,10031,cars,OFV,https://ofv.no/statistikk
+2019-12-31,NO,new_car_registrations,11254,cars,OFV,https://ofv.no/statistikk
+2020-01-31,NO,new_car_registrations,9561,cars,OFV,https://ofv.no/statistikk
+2020-02-29,NO,new_car_registrations,10346,cars,OFV,https://ofv.no/statistikk
+2020-03-31,NO,new_car_registrations,12451,cars,OFV,https://ofv.no/statistikk
+2020-04-30,NO,new_car_registrations,7425,cars,OFV,https://ofv.no/statistikk
+2020-05-31,NO,new_car_registrations,7998,cars,OFV,https://ofv.no/statistikk
+2020-06-30,NO,new_car_registrations,11443,cars,OFV,https://ofv.no/statistikk
+2020-07-31,NO,new_car_registrations,9772,cars,OFV,https://ofv.no/statistikk
+2020-08-31,NO,new_car_registrations,10802,cars,OFV,https://ofv.no/statistikk
+2020-09-30,NO,new_car_registrations,15552,cars,OFV,https://ofv.no/statistikk
+2020-10-31,NO,new_car_registrations,12948,cars,OFV,https://ofv.no/statistikk
+2020-11-30,NO,new_car_registrations,12533,cars,OFV,https://ofv.no/statistikk
+2020-12-31,NO,new_car_registrations,20574,cars,OFV,https://ofv.no/statistikk
+2021-01-31,NO,new_car_registrations,10301,cars,OFV,https://ofv.no/statistikk
+2021-02-28,NO,new_car_registrations,10687,cars,OFV,https://ofv.no/statistikk
+2021-03-31,NO,new_car_registrations,15321,cars,OFV,https://ofv.no/statistikk
+2021-04-30,NO,new_car_registrations,13166,cars,OFV,https://ofv.no/statistikk
+2021-05-31,NO,new_car_registrations,14063,cars,OFV,https://ofv.no/statistikk
+2021-06-30,NO,new_car_registrations,20392,cars,OFV,https://ofv.no/statistikk
+2021-07-31,NO,new_car_registrations,10507,cars,OFV,https://ofv.no/statistikk
+2021-08-31,NO,new_car_registrations,16427,cars,OFV,https://ofv.no/statistikk
+2021-09-30,NO,new_car_registrations,17992,cars,OFV,https://ofv.no/statistikk
+2021-10-31,NO,new_car_registrations,11579,cars,OFV,https://ofv.no/statistikk
+2021-11-30,NO,new_car_registrations,15274,cars,OFV,https://ofv.no/statistikk
+2021-12-31,NO,new_car_registrations,20567,cars,OFV,https://ofv.no/statistikk
+2022-01-31,NO,new_car_registrations,7957,cars,OFV,https://ofv.no/statistikk
+2022-02-28,NO,new_car_registrations,8148,cars,OFV,https://ofv.no/statistikk
+2022-03-31,NO,new_car_registrations,16238,cars,OFV,https://ofv.no/statistikk
+2022-04-30,NO,new_car_registrations,9725,cars,OFV,https://ofv.no/statistikk
+2022-05-31,NO,new_car_registrations,11537,cars,OFV,https://ofv.no/statistikk
+2022-06-30,NO,new_car_registrations,14901,cars,OFV,https://ofv.no/statistikk
+2022-07-31,NO,new_car_registrations,7247,cars,OFV,https://ofv.no/statistikk
+2022-08-31,NO,new_car_registrations,12363,cars,OFV,https://ofv.no/statistikk
+2022-09-30,NO,new_car_registrations,14646,cars,OFV,https://ofv.no/statistikk
+2022-10-31,NO,new_car_registrations,12558,cars,OFV,https://ofv.no/statistikk
+2022-11-30,NO,new_car_registrations,19513,cars,OFV,https://ofv.no/statistikk
+2022-12-31,NO,new_car_registrations,39497,cars,OFV,https://ofv.no/statistikk
+2023-01-31,NO,new_car_registrations,1860,cars,OFV,https://ofv.no/statistikk
+2023-02-28,NO,new_car_registrations,7439,cars,OFV,https://ofv.no/statistikk
+2023-03-31,NO,new_car_registrations,19366,cars,OFV,https://ofv.no/statistikk
+2023-04-30,NO,new_car_registrations,8976,cars,OFV,https://ofv.no/statistikk
+2023-05-31,NO,new_car_registrations,13342,cars,OFV,https://ofv.no/statistikk
+2023-06-30,NO,new_car_registrations,15566,cars,OFV,https://ofv.no/statistikk
+2023-07-31,NO,new_car_registrations,7525,cars,OFV,https://ofv.no/statistikk
+2023-08-31,NO,new_car_registrations,11083,cars,OFV,https://ofv.no/statistikk
+2023-09-30,NO,new_car_registrations,10342,cars,OFV,https://ofv.no/statistikk
+2023-10-31,NO,new_car_registrations,8925,cars,OFV,https://ofv.no/statistikk
+2023-11-30,NO,new_car_registrations,10348,cars,OFV,https://ofv.no/statistikk
+2023-12-31,NO,new_car_registrations,12183,cars,OFV,https://ofv.no/statistikk
+2024-01-31,NO,new_car_registrations,5122,cars,OFV,https://ofv.no/statistikk
+2024-02-29,NO,new_car_registrations,7380,cars,OFV,https://ofv.no/statistikk
+2024-03-31,NO,new_car_registrations,9750,cars,OFV,https://ofv.no/statistikk
+2024-04-30,NO,new_car_registrations,11241,cars,OFV,https://ofv.no/statistikk
+2024-05-31,NO,new_car_registrations,10253,cars,OFV,https://ofv.no/statistikk
+2024-06-30,NO,new_car_registrations,17516,cars,OFV,https://ofv.no/statistikk
+2024-07-31,NO,new_car_registrations,6456,cars,OFV,https://ofv.no/statistikk
+2024-08-31,NO,new_car_registrations,11114,cars,OFV,https://ofv.no/statistikk
+2024-09-30,NO,new_car_registrations,12966,cars,OFV,https://ofv.no/statistikk
+2024-10-31,NO,new_car_registrations,11552,cars,OFV,https://ofv.no/statistikk
+2024-11-30,NO,new_car_registrations,11689,cars,OFV,https://ofv.no/statistikk
+2024-12-31,NO,new_car_registrations,13652,cars,OFV,https://ofv.no/statistikk
+2025-01-31,NO,new_car_registrations,9343,cars,OFV,https://ofv.no/statistikk
+2025-02-28,NO,new_car_registrations,8949,cars,OFV,https://ofv.no/statistikk
+2025-03-31,NO,new_car_registrations,13304,cars,OFV,https://ofv.no/statistikk
+2025-04-30,NO,new_car_registrations,11286,cars,OFV,https://ofv.no/statistikk
+2025-05-31,NO,new_car_registrations,14260,cars,OFV,https://ofv.no/statistikk
+2025-06-30,NO,new_car_registrations,18373,cars,OFV,https://ofv.no/statistikk
+2025-07-31,NO,new_car_registrations,9563,cars,OFV,https://ofv.no/statistikk
+2025-08-31,NO,new_car_registrations,13915,cars,OFV,https://ofv.no/statistikk
+2025-09-30,NO,new_car_registrations,14329,cars,OFV,https://ofv.no/statistikk
+2025-10-31,NO,new_car_registrations,11138,cars,OFV,https://ofv.no/statistikk
+2025-11-30,NO,new_car_registrations,19899,cars,OFV,https://ofv.no/statistikk
+2025-12-31,NO,new_car_registrations,35188,cars,OFV,https://ofv.no/statistikk
+2026-01-31,NO,new_car_registrations,2218,cars,OFV,https://ofv.no/statistikk
+2026-02-28,NO,new_car_registrations,7272,cars,OFV,https://ofv.no/statistikk
+2026-03-31,NO,new_car_registrations,17685,cars,OFV,https://ofv.no/statistikk
+2026-04-30,NO,new_car_registrations,11103,cars,OFV,https://ofv.no/statistikk
+2026-05-31,NO,new_car_registrations,15560,cars,OFV,https://ofv.no/statistikk
+2026-06-30,NO,new_car_registrations,19558,cars,OFV,https://ofv.no/statistikk
+2026-07-31,NO,new_car_registrations,9609,cars,OFV,https://ofv.no/statistikk
+2026-08-31,NO,new_car_registrations,13451,cars,OFV,https://ofv.no/statistikk
+2026-09-30,NO,new_car_registrations,18733,cars,OFV,https://ofv.no/statistikk
+2026-10-31,NO,new_car_registrations,15536,cars,OFV,https://ofv.no/statistikk
+2026-11-30,NO,new_car_registrations,20669,cars,OFV,https://ofv.no/statistikk
+2011-12-31,SE,new_car_registrations,26357,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2012-01-31,SE,new_car_registrations,19909,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2012-02-29,SE,new_car_registrations,22020,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2012-03-31,SE,new_car_registrations,30436,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2012-04-30,SE,new_car_registrations,25391,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2012-05-31,SE,new_car_registrations,28496,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2012-06-30,SE,new_car_registrations,27766,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2012-07-31,SE,new_car_registrations,20283,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2012-08-31,SE,new_car_registrations,22984,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2012-09-30,SE,new_car_registrations,24012,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2012-10-31,SE,new_car_registrations,25803,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2012-11-30,SE,new_car_registrations,26749,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2012-12-31,SE,new_car_registrations,27486,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2013-01-31,SE,new_car_registrations,17482,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2013-02-28,SE,new_car_registrations,19143,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2013-03-31,SE,new_car_registrations,24131,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2013-04-30,SE,new_car_registrations,26642,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2013-05-31,SE,new_car_registrations,28575,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2013-06-30,SE,new_car_registrations,25289,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2013-07-31,SE,new_car_registrations,20600,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2013-08-31,SE,new_car_registrations,23807,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2013-09-30,SE,new_car_registrations,25927,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2013-10-31,SE,new_car_registrations,27101,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2013-11-30,SE,new_car_registrations,26235,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2013-12-31,SE,new_car_registrations,27246,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2014-01-31,SE,new_car_registrations,20334,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2014-02-28,SE,new_car_registrations,22651,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2014-03-31,SE,new_car_registrations,29520,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2014-04-30,SE,new_car_registrations,29917,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2014-05-31,SE,new_car_registrations,29907,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2014-06-30,SE,new_car_registrations,30843,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2014-07-31,SE,new_car_registrations,22791,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2014-08-31,SE,new_car_registrations,25605,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2014-09-30,SE,new_car_registrations,27781,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2014-10-31,SE,new_car_registrations,29594,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2014-11-30,SE,new_car_registrations,27008,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2014-12-31,SE,new_car_registrations,28086,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2015-01-31,SE,new_car_registrations,21299,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2015-02-28,SE,new_car_registrations,24847,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2015-03-31,SE,new_car_registrations,33518,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2015-04-30,SE,new_car_registrations,32047,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2015-05-31,SE,new_car_registrations,31335,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2015-06-30,SE,new_car_registrations,34414,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2015-07-31,SE,new_car_registrations,26242,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2015-08-31,SE,new_car_registrations,27821,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2015-09-30,SE,new_car_registrations,31061,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2015-10-31,SE,new_car_registrations,32675,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2015-11-30,SE,new_car_registrations,32380,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2015-12-31,SE,new_car_registrations,34293,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2016-01-31,SE,new_car_registrations,22383,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2016-02-29,SE,new_car_registrations,28006,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2016-03-31,SE,new_car_registrations,36057,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2016-04-30,SE,new_car_registrations,35245,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2016-05-31,SE,new_car_registrations,36610,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2016-06-30,SE,new_car_registrations,38237,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2016-07-31,SE,new_car_registrations,25650,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2016-08-31,SE,new_car_registrations,28811,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2016-09-30,SE,new_car_registrations,33570,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2016-10-31,SE,new_car_registrations,33198,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2016-11-30,SE,new_car_registrations,32396,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2016-12-31,SE,new_car_registrations,37851,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2017-01-31,SE,new_car_registrations,24039,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2017-02-28,SE,new_car_registrations,28484,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2017-03-31,SE,new_car_registrations,39476,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2017-04-30,SE,new_car_registrations,31841,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2017-05-31,SE,new_car_registrations,37151,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2017-06-30,SE,new_car_registrations,39881,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2017-07-31,SE,new_car_registrations,26164,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2017-08-31,SE,new_car_registrations,31373,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2017-09-30,SE,new_car_registrations,32543,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2017-10-31,SE,new_car_registrations,33226,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2017-11-30,SE,new_car_registrations,33193,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2017-12-31,SE,new_car_registrations,35357,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2018-01-31,SE,new_car_registrations,23815,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2018-02-28,SE,new_car_registrations,27815,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2018-03-31,SE,new_car_registrations,37957,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2018-04-30,SE,new_car_registrations,35601,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2018-05-31,SE,new_car_registrations,39446,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2018-06-30,SE,new_car_registrations,67553,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2018-07-31,SE,new_car_registrations,13798,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2018-08-31,SE,new_car_registrations,25765,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2018-09-30,SE,new_car_registrations,19886,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2018-10-31,SE,new_car_registrations,24128,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2018-11-30,SE,new_car_registrations,26357,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2018-12-31,SE,new_car_registrations,23414,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2019-01-31,SE,new_car_registrations,21117,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2019-02-28,SE,new_car_registrations,23789,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2019-03-31,SE,new_car_registrations,31079,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2019-04-30,SE,new_car_registrations,31451,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2019-05-31,SE,new_car_registrations,33250,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2019-06-30,SE,new_car_registrations,33119,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2019-07-31,SE,new_car_registrations,24951,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2019-08-31,SE,new_car_registrations,30493,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2019-09-30,SE,new_car_registrations,27728,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2019-10-31,SE,new_car_registrations,30493,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2019-11-30,SE,new_car_registrations,31126,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2019-12-31,SE,new_car_registrations,48365,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2020-01-31,SE,new_car_registrations,17790,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2020-02-29,SE,new_car_registrations,22489,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2020-03-31,SE,new_car_registrations,28535,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2020-04-30,SE,new_car_registrations,19831,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2020-05-31,SE,new_car_registrations,16899,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2020-06-30,SE,new_car_registrations,26058,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2020-07-31,SE,new_car_registrations,23804,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2020-08-31,SE,new_car_registrations,26545,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2020-09-30,SE,new_car_registrations,29791,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2020-10-31,SE,new_car_registrations,29037,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2020-11-30,SE,new_car_registrations,27443,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2020-12-31,SE,new_car_registrations,34974,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2021-01-31,SE,new_car_registrations,21476,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2021-02-28,SE,new_car_registrations,23586,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2021-03-31,SE,new_car_registrations,48723,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2021-04-30,SE,new_car_registrations,23133,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2021-05-31,SE,new_car_registrations,25713,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2021-06-30,SE,new_car_registrations,37638,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2021-07-31,SE,new_car_registrations,18110,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2021-08-31,SE,new_car_registrations,20925,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2021-09-30,SE,new_car_registrations,23745,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2021-10-31,SE,new_car_registrations,20916,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2021-11-30,SE,new_car_registrations,22093,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2021-12-31,SE,new_car_registrations,28255,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2022-01-31,SE,new_car_registrations,20527,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2022-02-28,SE,new_car_registrations,21917,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2022-03-31,SE,new_car_registrations,29893,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2022-04-30,SE,new_car_registrations,23050,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2022-05-31,SE,new_car_registrations,27736,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2022-06-30,SE,new_car_registrations,27374,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2022-07-31,SE,new_car_registrations,18789,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2022-08-31,SE,new_car_registrations,21493,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2022-09-30,SE,new_car_registrations,23047,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2022-10-31,SE,new_car_registrations,23220,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2022-11-30,SE,new_car_registrations,26295,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2022-12-31,SE,new_car_registrations,35879,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2023-01-31,SE,new_car_registrations,15282,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2023-02-28,SE,new_car_registrations,19040,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2023-03-31,SE,new_car_registrations,30960,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2023-04-30,SE,new_car_registrations,21413,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2023-05-31,SE,new_car_registrations,29384,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2023-06-30,SE,new_car_registrations,29132,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2023-07-31,SE,new_car_registrations,18073,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2023-08-31,SE,new_car_registrations,24578,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2023-09-30,SE,new_car_registrations,28893,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2023-10-31,SE,new_car_registrations,25730,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2023-11-30,SE,new_car_registrations,25928,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2023-12-31,SE,new_car_registrations,29694,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2024-01-31,SE,new_car_registrations,17809,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2024-02-29,SE,new_car_registrations,19250,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2024-03-31,SE,new_car_registrations,24481,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2024-04-30,SE,new_car_registrations,22726,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2024-05-31,SE,new_car_registrations,25947,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2024-06-30,SE,new_car_registrations,26096,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2024-07-31,SE,new_car_registrations,16956,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2024-08-31,SE,new_car_registrations,19711,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2024-09-30,SE,new_car_registrations,26418,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2024-10-31,SE,new_car_registrations,25682,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2024-11-30,SE,new_car_registrations,25443,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2024-12-31,SE,new_car_registrations,25682,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2025-01-31,SE,new_car_registrations,20308,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2025-02-28,SE,new_car_registrations,20209,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2025-03-31,SE,new_car_registrations,24959,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2025-04-30,SE,new_car_registrations,25232,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2025-05-31,SE,new_car_registrations,26607,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2025-06-30,SE,new_car_registrations,28637,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2025-07-31,SE,new_car_registrations,18617,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2025-08-31,SE,new_car_registrations,20814,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2025-09-30,SE,new_car_registrations,26163,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2025-10-31,SE,new_car_registrations,25194,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2025-11-30,SE,new_car_registrations,21915,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2025-12-31,SE,new_car_registrations,24621,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2026-01-31,SE,new_car_registrations,16667,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2026-02-28,SE,new_car_registrations,20005,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2026-03-31,SE,new_car_registrations,27579,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2026-04-30,SE,new_car_registrations,25169,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2026-05-31,SE,new_car_registrations,27007,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2026-06-30,SE,new_car_registrations,31083,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2026-07-31,SE,new_car_registrations,19687,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2026-08-31,SE,new_car_registrations,23402,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2026-09-30,SE,new_car_registrations,29850,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2026-10-31,SE,new_car_registrations,25828,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2026-11-30,SE,new_car_registrations,25342,cars,Statistics Sweden,https://www.statistikdatabasen.scb.se
+2011-12-31,DK,used_car_sales,17140,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2012-01-31,DK,used_car_sales,22596,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2012-02-29,DK,used_car_sales,20301,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2012-03-31,DK,used_car_sales,23292,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2012-04-30,DK,used_car_sales,26101,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2012-05-31,DK,used_car_sales,24777,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2012-06-30,DK,used_car_sales,23388,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2012-07-31,DK,used_car_sales,23517,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2012-08-31,DK,used_car_sales,23881,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2012-09-30,DK,used_car_sales,23155,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2012-10-31,DK,used_car_sales,25050,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2012-11-30,DK,used_car_sales,22759,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2012-12-31,DK,used_car_sales,16579,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2013-01-31,DK,used_car_sales,23535,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2013-02-28,DK,used_car_sales,21487,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2013-03-31,DK,used_car_sales,22007,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2013-04-30,DK,used_car_sales,26717,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2013-05-31,DK,used_car_sales,25954,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2013-06-30,DK,used_car_sales,24599,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2013-07-31,DK,used_car_sales,24174,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2013-08-31,DK,used_car_sales,23875,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2013-09-30,DK,used_car_sales,24795,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2013-10-31,DK,used_car_sales,25103,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2013-11-30,DK,used_car_sales,22859,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2013-12-31,DK,used_car_sales,20222,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2014-01-31,DK,used_car_sales,24533,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2014-02-28,DK,used_car_sales,22582,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2014-03-31,DK,used_car_sales,25241,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2014-04-30,DK,used_car_sales,24420,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2014-05-31,DK,used_car_sales,25201,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2014-06-30,DK,used_car_sales,26445,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2014-07-31,DK,used_car_sales,24228,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2014-08-31,DK,used_car_sales,24222,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2014-09-30,DK,used_car_sales,25854,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2014-10-31,DK,used_car_sales,25718,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2014-11-30,DK,used_car_sales,25750,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2014-12-31,DK,used_car_sales,20436,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2015-01-31,DK,used_car_sales,23545,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2015-02-28,DK,used_car_sales,23002,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2015-03-31,DK,used_car_sales,27741,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2015-04-30,DK,used_car_sales,26103,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2015-05-31,DK,used_car_sales,25779,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2015-06-30,DK,used_car_sales,26981,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2015-07-31,DK,used_car_sales,25546,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2015-08-31,DK,used_car_sales,25453,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2015-09-30,DK,used_car_sales,27337,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2015-10-31,DK,used_car_sales,26384,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2015-11-30,DK,used_car_sales,24258,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2015-12-31,DK,used_car_sales,23285,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2016-01-31,DK,used_car_sales,25143,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2016-02-29,DK,used_car_sales,24997,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2016-03-31,DK,used_car_sales,25377,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2016-04-30,DK,used_car_sales,27061,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2016-05-31,DK,used_car_sales,26586,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2016-06-30,DK,used_car_sales,27698,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2016-07-31,DK,used_car_sales,24632,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2016-08-31,DK,used_car_sales,26927,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2016-09-30,DK,used_car_sales,27669,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2016-10-31,DK,used_car_sales,26700,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2016-11-30,DK,used_car_sales,25034,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2016-12-31,DK,used_car_sales,21498,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2017-01-31,DK,used_car_sales,25796,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2017-02-28,DK,used_car_sales,23858,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2017-03-31,DK,used_car_sales,28717,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2017-04-30,DK,used_car_sales,25484,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2017-05-31,DK,used_car_sales,27330,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2017-06-30,DK,used_car_sales,27968,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2017-07-31,DK,used_car_sales,25942,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2017-08-31,DK,used_car_sales,27257,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2017-09-30,DK,used_car_sales,25053,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2017-10-31,DK,used_car_sales,26496,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2017-11-30,DK,used_car_sales,25117,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2017-12-31,DK,used_car_sales,21349,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2018-01-31,DK,used_car_sales,25941,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2018-02-28,DK,used_car_sales,24275,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2018-03-31,DK,used_car_sales,25420,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2018-04-30,DK,used_car_sales,26166,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2018-05-31,DK,used_car_sales,27990,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2018-06-30,DK,used_car_sales,27213,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2018-07-31,DK,used_car_sales,25790,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2018-08-31,DK,used_car_sales,27339,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2018-09-30,DK,used_car_sales,26464,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2018-10-31,DK,used_car_sales,26713,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2018-11-30,DK,used_car_sales,24278,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2018-12-31,DK,used_car_sales,19869,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2019-01-31,DK,used_car_sales,25392,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2019-02-28,DK,used_car_sales,23756,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2019-03-31,DK,used_car_sales,27020,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2019-04-30,DK,used_car_sales,24370,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2019-05-31,DK,used_car_sales,25438,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2019-06-30,DK,used_car_sales,23416,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2019-07-31,DK,used_car_sales,24066,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2019-08-31,DK,used_car_sales,24307,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2019-09-30,DK,used_car_sales,24866,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2019-10-31,DK,used_car_sales,27865,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2019-11-30,DK,used_car_sales,23513,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2019-12-31,DK,used_car_sales,19232,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2020-01-31,DK,used_car_sales,25204,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2020-02-29,DK,used_car_sales,23417,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2020-03-31,DK,used_car_sales,22450,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2020-04-30,DK,used_car_sales,21979,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2020-05-31,DK,used_car_sales,26368,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2020-06-30,DK,used_car_sales,28549,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2020-07-31,DK,used_car_sales,28177,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2020-08-31,DK,used_car_sales,27412,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2020-09-30,DK,used_car_sales,27931,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2020-10-31,DK,used_car_sales,29310,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2020-11-30,DK,used_car_sales,25271,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2020-12-31,DK,used_car_sales,22481,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2021-01-31,DK,used_car_sales,23300,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2021-02-28,DK,used_car_sales,22395,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2021-03-31,DK,used_car_sales,27476,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2021-04-30,DK,used_car_sales,25640,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2021-05-31,DK,used_car_sales,26000,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2021-06-30,DK,used_car_sales,25967,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2021-07-31,DK,used_car_sales,23763,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2021-08-31,DK,used_car_sales,25224,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2021-09-30,DK,used_car_sales,24947,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2021-10-31,DK,used_car_sales,24948,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2021-11-30,DK,used_car_sales,23498,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2021-12-31,DK,used_car_sales,21694,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2022-01-31,DK,used_car_sales,25290,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2022-02-28,DK,used_car_sales,22245,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2022-03-31,DK,used_car_sales,24833,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2022-04-30,DK,used_car_sales,22531,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2022-05-31,DK,used_car_sales,23768,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2022-06-30,DK,used_car_sales,23302,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2022-07-31,DK,used_car_sales,21141,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2022-08-31,DK,used_car_sales,24383,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2022-09-30,DK,used_car_sales,24205,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2022-10-31,DK,used_car_sales,22897,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2022-11-30,DK,used_car_sales,21991,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2022-12-31,DK,used_car_sales,20585,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2023-01-31,DK,used_car_sales,24055,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2023-02-28,DK,used_car_sales,22636,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2023-03-31,DK,used_car_sales,29124,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2023-04-30,DK,used_car_sales,22831,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2023-05-31,DK,used_car_sales,24193,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2023-06-30,DK,used_car_sales,24786,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2023-07-31,DK,used_car_sales,22407,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2023-08-31,DK,used_car_sales,24865,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2023-09-30,DK,used_car_sales,24576,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2023-10-31,DK,used_car_sales,24565,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2023-11-30,DK,used_car_sales,23333,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2023-12-31,DK,used_car_sales,21130,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2024-01-31,DK,used_car_sales,23118,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2024-02-29,DK,used_car_sales,24446,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2024-03-31,DK,used_car_sales,24759,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2024-04-30,DK,used_car_sales,25543,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2024-05-31,DK,used_car_sales,25689,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2024-06-30,DK,used_car_sales,25271,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2024-07-31,DK,used_car_sales,23226,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2024-08-31,DK,used_car_sales,25151,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2024-09-30,DK,used_car_sales,26251,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2024-10-31,DK,used_car_sales,26212,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2024-11-30,DK,used_car_sales,27347,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2024-12-31,DK,used_car_sales,22094,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2025-01-31,DK,used_car_sales,25855,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2025-02-28,DK,used_car_sales,24142,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2025-03-31,DK,used_car_sales,35948,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2025-04-30,DK,used_car_sales,23710,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2025-05-31,DK,used_car_sales,30872,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2025-06-30,DK,used_car_sales,24894,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2025-07-31,DK,used_car_sales,23962,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2025-08-31,DK,used_car_sales,26893,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2025-09-30,DK,used_car_sales,25956,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2025-10-31,DK,used_car_sales,26294,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2025-11-30,DK,used_car_sales,23882,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2025-12-31,DK,used_car_sales,20918,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2026-01-31,DK,used_car_sales,23072,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2026-02-28,DK,used_car_sales,25709,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2026-03-31,DK,used_car_sales,26124,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2026-04-30,DK,used_car_sales,25479,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2026-05-31,DK,used_car_sales,26261,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2026-06-30,DK,used_car_sales,26616,cars,Statistics Denmark,https://www.statbank.dk/BIL56
+2011-12-31,NO,used_car_sales,26791,cars,OFV,https://ofv.no/bilsalget
+2012-01-31,NO,used_car_sales,33940,cars,OFV,https://ofv.no/bilsalget
+2012-02-29,NO,used_car_sales,33415,cars,OFV,https://ofv.no/bilsalget
+2012-03-31,NO,used_car_sales,35798,cars,OFV,https://ofv.no/bilsalget
+2012-04-30,NO,used_car_sales,29716,cars,OFV,https://ofv.no/bilsalget
+2012-05-31,NO,used_car_sales,34212,cars,OFV,https://ofv.no/bilsalget
+2012-06-30,NO,used_car_sales,39403,cars,OFV,https://ofv.no/bilsalget
+2012-07-31,NO,used_car_sales,38926,cars,OFV,https://ofv.no/bilsalget
+2012-08-31,NO,used_car_sales,37696,cars,OFV,https://ofv.no/bilsalget
+2012-09-30,NO,used_car_sales,35814,cars,OFV,https://ofv.no/bilsalget
+2012-10-31,NO,used_car_sales,39922,cars,OFV,https://ofv.no/bilsalget
+2012-11-30,NO,used_car_sales,35300,cars,OFV,https://ofv.no/bilsalget
+2012-12-31,NO,used_car_sales,24106,cars,OFV,https://ofv.no/bilsalget
+2013-01-31,NO,used_car_sales,37079,cars,OFV,https://ofv.no/bilsalget
+2013-02-28,NO,used_car_sales,33109,cars,OFV,https://ofv.no/bilsalget
+2013-03-31,NO,used_car_sales,31656,cars,OFV,https://ofv.no/bilsalget
+2013-04-30,NO,used_car_sales,35612,cars,OFV,https://ofv.no/bilsalget
+2013-05-31,NO,used_car_sales,35361,cars,OFV,https://ofv.no/bilsalget
+2013-06-30,NO,used_car_sales,37420,cars,OFV,https://ofv.no/bilsalget
+2013-07-31,NO,used_car_sales,41953,cars,OFV,https://ofv.no/bilsalget
+2013-08-31,NO,used_car_sales,37728,cars,OFV,https://ofv.no/bilsalget
+2013-09-30,NO,used_car_sales,37977,cars,OFV,https://ofv.no/bilsalget
+2013-10-31,NO,used_car_sales,40970,cars,OFV,https://ofv.no/bilsalget
+2013-11-30,NO,used_car_sales,34469,cars,OFV,https://ofv.no/bilsalget
+2013-12-31,NO,used_car_sales,26674,cars,OFV,https://ofv.no/bilsalget
+2014-01-31,NO,used_car_sales,35908,cars,OFV,https://ofv.no/bilsalget
+2014-02-28,NO,used_car_sales,34182,cars,OFV,https://ofv.no/bilsalget
+2014-03-31,NO,used_car_sales,37141,cars,OFV,https://ofv.no/bilsalget
+2014-04-30,NO,used_car_sales,32785,cars,OFV,https://ofv.no/bilsalget
+2014-05-31,NO,used_car_sales,35688,cars,OFV,https://ofv.no/bilsalget
+2014-06-30,NO,used_car_sales,38199,cars,OFV,https://ofv.no/bilsalget
+2014-07-31,NO,used_car_sales,41398,cars,OFV,https://ofv.no/bilsalget
+2014-08-31,NO,used_car_sales,38060,cars,OFV,https://ofv.no/bilsalget
+2014-09-30,NO,used_car_sales,41434,cars,OFV,https://ofv.no/bilsalget
+2014-10-31,NO,used_car_sales,41817,cars,OFV,https://ofv.no/bilsalget
+2014-11-30,NO,used_car_sales,33572,cars,OFV,https://ofv.no/bilsalget
+2014-12-31,NO,used_car_sales,27272,cars,OFV,https://ofv.no/bilsalget
+2015-01-31,NO,used_car_sales,38346,cars,OFV,https://ofv.no/bilsalget
+2015-02-28,NO,used_car_sales,35699,cars,OFV,https://ofv.no/bilsalget
+2015-03-31,NO,used_car_sales,41427,cars,OFV,https://ofv.no/bilsalget
+2015-04-30,NO,used_car_sales,33640,cars,OFV,https://ofv.no/bilsalget
+2015-05-31,NO,used_car_sales,36691,cars,OFV,https://ofv.no/bilsalget
+2015-06-30,NO,used_car_sales,43356,cars,OFV,https://ofv.no/bilsalget
+2015-07-31,NO,used_car_sales,44106,cars,OFV,https://ofv.no/bilsalget
+2015-08-31,NO,used_car_sales,38155,cars,OFV,https://ofv.no/bilsalget
+2015-09-30,NO,used_car_sales,42564,cars,OFV,https://ofv.no/bilsalget
+2015-10-31,NO,used_car_sales,41453,cars,OFV,https://ofv.no/bilsalget
+2015-11-30,NO,used_car_sales,37512,cars,OFV,https://ofv.no/bilsalget
+2015-12-31,NO,used_car_sales,32394,cars,OFV,https://ofv.no/bilsalget
+2016-01-31,NO,used_car_sales,32085,cars,OFV,https://ofv.no/bilsalget
+2016-02-29,NO,used_car_sales,36905,cars,OFV,https://ofv.no/bilsalget
+2016-03-31,NO,used_car_sales,36172,cars,OFV,https://ofv.no/bilsalget
+2016-04-30,NO,used_car_sales,38896,cars,OFV,https://ofv.no/bilsalget
+2016-05-31,NO,used_car_sales,36272,cars,OFV,https://ofv.no/bilsalget
+2016-06-30,NO,used_car_sales,43961,cars,OFV,https://ofv.no/bilsalget
+2016-07-31,NO,used_car_sales,40621,cars,OFV,https://ofv.no/bilsalget
+2016-08-31,NO,used_car_sales,42645,cars,OFV,https://ofv.no/bilsalget
+2016-09-30,NO,used_car_sales,42780,cars,OFV,https://ofv.no/bilsalget
+2016-10-31,NO,used_car_sales,39797,cars,OFV,https://ofv.no/bilsalget
+2016-11-30,NO,used_car_sales,39721,cars,OFV,https://ofv.no/bilsalget
+2016-12-31,NO,used_car_sales,31761,cars,OFV,https://ofv.no/bilsalget
+2017-01-31,NO,used_car_sales,36078,cars,OFV,https://ofv.no/bilsalget
+2017-02-28,NO,used_car_sales,35319,cars,OFV,https://ofv.no/bilsalget
+2017-03-31,NO,used_car_sales,41490,cars,OFV,https://ofv.no/bilsalget
+2017-04-30,NO,used_car_sales,31256,cars,OFV,https://ofv.no/bilsalget
+2017-05-31,NO,used_car_sales,38709,cars,OFV,https://ofv.no/bilsalget
+2017-06-30,NO,used_car_sales,44496,cars,OFV,https://ofv.no/bilsalget
+2017-07-31,NO,used_car_sales,41691,cars,OFV,https://ofv.no/bilsalget
+2017-08-31,NO,used_car_sales,44280,cars,OFV,https://ofv.no/bilsalget
+2017-09-30,NO,used_car_sales,41291,cars,OFV,https://ofv.no/bilsalget
+2017-10-31,NO,used_car_sales,42450,cars,OFV,https://ofv.no/bilsalget
+2017-11-30,NO,used_car_sales,40495,cars,OFV,https://ofv.no/bilsalget
+2017-12-31,NO,used_car_sales,31056,cars,OFV,https://ofv.no/bilsalget
+2018-01-31,NO,used_car_sales,38149,cars,OFV,https://ofv.no/bilsalget
+2018-02-28,NO,used_car_sales,36358,cars,OFV,https://ofv.no/bilsalget
+2018-03-31,NO,used_car_sales,37470,cars,OFV,https://ofv.no/bilsalget
+2018-04-30,NO,used_car_sales,40210,cars,OFV,https://ofv.no/bilsalget
+2018-05-31,NO,used_car_sales,40438,cars,OFV,https://ofv.no/bilsalget
+2018-06-30,NO,used_car_sales,48331,cars,OFV,https://ofv.no/bilsalget
+2018-07-31,NO,used_car_sales,42351,cars,OFV,https://ofv.no/bilsalget
+2018-08-31,NO,used_car_sales,45247,cars,OFV,https://ofv.no/bilsalget
+2018-09-30,NO,used_car_sales,41183,cars,OFV,https://ofv.no/bilsalget
+2018-10-31,NO,used_car_sales,43972,cars,OFV,https://ofv.no/bilsalget
+2018-11-30,NO,used_car_sales,38688,cars,OFV,https://ofv.no/bilsalget
+2018-12-31,NO,used_car_sales,28779,cars,OFV,https://ofv.no/bilsalget
+2019-01-31,NO,used_car_sales,37337,cars,OFV,https://ofv.no/bilsalget
+2019-02-28,NO,used_car_sales,35207,cars,OFV,https://ofv.no/bilsalget
+2019-03-31,NO,used_car_sales,39531,cars,OFV,https://ofv.no/bilsalget
+2019-04-30,NO,used_car_sales,36407,cars,OFV,https://ofv.no/bilsalget
+2019-05-31,NO,used_car_sales,42014,cars,OFV,https://ofv.no/bilsalget
+2019-06-30,NO,used_car_sales,42958,cars,OFV,https://ofv.no/bilsalget
+2019-07-31,NO,used_car_sales,42491,cars,OFV,https://ofv.no/bilsalget
+2019-08-31,NO,used_car_sales,43408,cars,OFV,https://ofv.no/bilsalget
+2019-09-30,NO,used_car_sales,41822,cars,OFV,https://ofv.no/bilsalget
+2019-10-31,NO,used_car_sales,43664,cars,OFV,https://ofv.no/bilsalget
+2019-11-30,NO,used_car_sales,38414,cars,OFV,https://ofv.no/bilsalget
+2019-12-31,NO,used_car_sales,31484,cars,OFV,https://ofv.no/bilsalget
+2020-01-31,NO,used_car_sales,38090,cars,OFV,https://ofv.no/bilsalget
+2020-02-29,NO,used_car_sales,36127,cars,OFV,https://ofv.no/bilsalget
+2020-03-31,NO,used_car_sales,31222,cars,OFV,https://ofv.no/bilsalget
+2020-04-30,NO,used_car_sales,33928,cars,OFV,https://ofv.no/bilsalget
+2020-05-31,NO,used_car_sales,45802,cars,OFV,https://ofv.no/bilsalget
+2020-06-30,NO,used_car_sales,54667,cars,OFV,https://ofv.no/bilsalget
+2020-07-31,NO,used_car_sales,53966,cars,OFV,https://ofv.no/bilsalget
+2020-08-31,NO,used_car_sales,47741,cars,OFV,https://ofv.no/bilsalget
+2020-09-30,NO,used_car_sales,50188,cars,OFV,https://ofv.no/bilsalget
+2020-10-31,NO,used_car_sales,50418,cars,OFV,https://ofv.no/bilsalget
+2020-11-30,NO,used_car_sales,42100,cars,OFV,https://ofv.no/bilsalget
+2020-12-31,NO,used_car_sales,35080,cars,OFV,https://ofv.no/bilsalget
+2021-01-31,NO,used_car_sales,38951,cars,OFV,https://ofv.no/bilsalget
+2021-02-28,NO,used_car_sales,38959,cars,OFV,https://ofv.no/bilsalget
+2021-03-31,NO,used_car_sales,44685,cars,OFV,https://ofv.no/bilsalget
+2021-04-30,NO,used_car_sales,41335,cars,OFV,https://ofv.no/bilsalget
+2021-05-31,NO,used_car_sales,43481,cars,OFV,https://ofv.no/bilsalget
+2021-06-30,NO,used_car_sales,53569,cars,OFV,https://ofv.no/bilsalget
+2021-07-31,NO,used_car_sales,48588,cars,OFV,https://ofv.no/bilsalget
+2021-08-31,NO,used_car_sales,47600,cars,OFV,https://ofv.no/bilsalget
+2021-09-30,NO,used_car_sales,47785,cars,OFV,https://ofv.no/bilsalget
+2021-10-31,NO,used_car_sales,44897,cars,OFV,https://ofv.no/bilsalget
+2021-11-30,NO,used_car_sales,41700,cars,OFV,https://ofv.no/bilsalget
+2021-12-31,NO,used_car_sales,36249,cars,OFV,https://ofv.no/bilsalget
+2022-01-31,NO,used_car_sales,39119,cars,OFV,https://ofv.no/bilsalget
+2022-02-28,NO,used_car_sales,37464,cars,OFV,https://ofv.no/bilsalget
+2022-03-31,NO,used_car_sales,43201,cars,OFV,https://ofv.no/bilsalget
+2022-04-30,NO,used_car_sales,41253,cars,OFV,https://ofv.no/bilsalget
+2022-05-31,NO,used_car_sales,45260,cars,OFV,https://ofv.no/bilsalget
+2022-06-30,NO,used_car_sales,48740,cars,OFV,https://ofv.no/bilsalget
+2022-07-31,NO,used_car_sales,43189,cars,OFV,https://ofv.no/bilsalget
+2022-08-31,NO,used_car_sales,46075,cars,OFV,https://ofv.no/bilsalget
+2022-09-30,NO,used_car_sales,44863,cars,OFV,https://ofv.no/bilsalget
+2022-10-31,NO,used_car_sales,43451,cars,OFV,https://ofv.no/bilsalget
+2022-11-30,NO,used_car_sales,42028,cars,OFV,https://ofv.no/bilsalget
+2022-12-31,NO,used_car_sales,37621,cars,OFV,https://ofv.no/bilsalget
+2023-01-31,NO,used_car_sales,39107,cars,OFV,https://ofv.no/bilsalget
+2023-02-28,NO,used_car_sales,38317,cars,OFV,https://ofv.no/bilsalget
+2023-03-31,NO,used_car_sales,45911,cars,OFV,https://ofv.no/bilsalget
+2023-04-30,NO,used_car_sales,37999,cars,OFV,https://ofv.no/bilsalget
+2023-05-31,NO,used_car_sales,44874,cars,OFV,https://ofv.no/bilsalget
+2023-06-30,NO,used_car_sales,50619,cars,OFV,https://ofv.no/bilsalget
+2023-07-31,NO,used_car_sales,43575,cars,OFV,https://ofv.no/bilsalget
+2023-08-31,NO,used_car_sales,46381,cars,OFV,https://ofv.no/bilsalget
+2023-09-30,NO,used_car_sales,44488,cars,OFV,https://ofv.no/bilsalget
+2023-10-31,NO,used_car_sales,44377,cars,OFV,https://ofv.no/bilsalget
+2023-11-30,NO,used_car_sales,39957,cars,OFV,https://ofv.no/bilsalget
+2023-12-31,NO,used_car_sales,31268,cars,OFV,https://ofv.no/bilsalget
+2024-01-31,NO,used_car_sales,35925,cars,OFV,https://ofv.no/bilsalget
+2024-02-29,NO,used_car_sales,37298,cars,OFV,https://ofv.no/bilsalget
+2024-03-31,NO,used_car_sales,37973,cars,OFV,https://ofv.no/bilsalget
+2024-04-30,NO,used_car_sales,44530,cars,OFV,https://ofv.no/bilsalget
+2024-05-31,NO,used_car_sales,41777,cars,OFV,https://ofv.no/bilsalget
+2024-06-30,NO,used_car_sales,45843,cars,OFV,https://ofv.no/bilsalget
+2024-07-31,NO,used_car_sales,45016,cars,OFV,https://ofv.no/bilsalget
+2024-08-31,NO,used_car_sales,45417,cars,OFV,https://ofv.no/bilsalget
+2024-09-30,NO,used_car_sales,44670,cars,OFV,https://ofv.no/bilsalget
+2024-10-31,NO,used_car_sales,47074,cars,OFV,https://ofv.no/bilsalget
+2024-11-30,NO,used_car_sales,40275,cars,OFV,https://ofv.no/bilsalget
+2024-12-31,NO,used_car_sales,34308,cars,OFV,https://ofv.no/bilsalget
+2025-01-31,NO,used_car_sales,38519,cars,OFV,https://ofv.no/bilsalget
+2025-02-28,NO,used_car_sales,38091,cars,OFV,https://ofv.no/bilsalget
+2025-03-31,NO,used_car_sales,41420,cars,OFV,https://ofv.no/bilsalget
+2025-04-30,NO,used_car_sales,40974,cars,OFV,https://ofv.no/bilsalget
+2025-05-31,NO,used_car_sales,43791,cars,OFV,https://ofv.no/bilsalget
+2025-06-30,NO,used_car_sales,46926,cars,OFV,https://ofv.no/bilsalget
+2025-07-31,NO,used_car_sales,45895,cars,OFV,https://ofv.no/bilsalget
+2025-08-31,NO,used_car_sales,45882,cars,OFV,https://ofv.no/bilsalget
+2025-09-30,NO,used_car_sales,46108,cars,OFV,https://ofv.no/bilsalget
+2025-10-31,NO,used_car_sales,48485,cars,OFV,https://ofv.no/bilsalget
+2025-11-30,NO,used_car_sales,43154,cars,OFV,https://ofv.no/bilsalget
+2025-12-31,NO,used_car_sales,36734,cars,OFV,https://ofv.no/bilsalget
+2026-01-31,NO,used_car_sales,40415,cars,OFV,https://ofv.no/bilsalget
+2026-02-28,NO,used_car_sales,39995.6,cars,OFV,https://ofv.no/bilsalget
+2026-03-31,NO,used_car_sales,45325,cars,OFV,https://ofv.no/bilsalget
+2026-04-30,NO,used_car_sales,40519,cars,OFV,https://ofv.no/bilsalget
+2026-05-31,NO,used_car_sales,41625,cars,OFV,https://ofv.no/bilsalget
+2026-06-30,NO,used_car_sales,47937,cars,OFV,https://ofv.no/bilsalget
+2026-07-31,NO,used_car_sales,44742,cars,OFV,https://ofv.no/bilsalget
+2026-08-31,NO,used_car_sales,45348,cars,OFV,https://ofv.no/bilsalget
+2026-09-30,NO,used_car_sales,45397,cars,OFV,https://ofv.no/bilsalget
+2020-01-31,SE,used_car_sales,30901.1,cars,Vroom (Mynewsdesk),https://www.mynewsdesk.com/se/vroom
+2020-02-29,SE,used_car_sales,31441.5,cars,Vroom (Mynewsdesk),https://www.mynewsdesk.com/se/vroom
+2020-03-31,SE,used_car_sales,29663.7,cars,Vroom (Mynewsdesk),https://www.mynewsdesk.com/se/vroom
+2020-04-30,SE,used_car_sales,28909.2,cars,Vroom (Mynewsdesk),https://www.mynewsdesk.com/se/vroom
+2020-05-31,SE,used_car_sales,33806.1,cars,Vroom (Mynewsdesk),https://www.mynewsdesk.com/se/vroom
+2020-06-30,SE,used_car_sales,36501.9,cars,Vroom (Mynewsdesk),https://www.mynewsdesk.com/se/vroom
+2020-07-31,SE,used_car_sales,43163.4,cars,Vroom (Mynewsdesk),https://www.mynewsdesk.com/se/vroom
+2020-08-31,SE,used_car_sales,33806.2,cars,Vroom (Mynewsdesk),https://www.mynewsdesk.com/se/vroom
+2020-09-30,SE,used_car_sales,36708.8,cars,Vroom (Mynewsdesk),https://www.mynewsdesk.com/se/vroom
+2020-10-31,SE,used_car_sales,36327,cars,Vroom (Mynewsdesk),https://www.mynewsdesk.com/se/vroom
+2020-11-30,SE,used_car_sales,30540,cars,Vroom (Mynewsdesk),https://www.mynewsdesk.com/se/vroom
+2020-12-31,SE,used_car_sales,27374,cars,Vroom (Mynewsdesk),https://www.mynewsdesk.com/se/vroom
+2021-01-31,SE,used_car_sales,29047,cars,Vroom (Mynewsdesk),https://www.mynewsdesk.com/se/vroom
+2021-02-28,SE,used_car_sales,33328,cars,Vroom (Mynewsdesk),https://www.mynewsdesk.com/se/vroom
+2021-03-31,SE,used_car_sales,40046,cars,Vroom (Mynewsdesk),https://www.mynewsdesk.com/se/vroom
+2021-04-30,SE,used_car_sales,37871,cars,Vroom (Mynewsdesk),https://www.mynewsdesk.com/se/vroom
+2021-05-31,SE,used_car_sales,38539,cars,Vroom (Mynewsdesk),https://www.mynewsdesk.com/se/vroom
+2021-06-30,SE,used_car_sales,38692,cars,Vroom (Mynewsdesk),https://www.mynewsdesk.com/se/vroom
+2021-07-31,SE,used_car_sales,40142,cars,Vroom (Mynewsdesk),https://www.mynewsdesk.com/se/vroom
+2021-08-31,SE,used_car_sales,35057,cars,Vroom (Mynewsdesk),https://www.mynewsdesk.com/se/vroom
+2021-09-30,SE,used_car_sales,36048,cars,Vroom (Mynewsdesk),https://www.mynewsdesk.com/se/vroom
+2021-10-31,SE,used_car_sales,33710,cars,Vroom (Mynewsdesk),https://www.mynewsdesk.com/se/vroom
+2021-11-30,SE,used_car_sales,30317,cars,Vroom (Mynewsdesk),https://www.mynewsdesk.com/se/vroom
+2021-12-31,SE,used_car_sales,27038,cars,Vroom (Mynewsdesk),https://www.mynewsdesk.com/se/vroom
+2022-01-31,SE,used_car_sales,26621,cars,Vroom (Mynewsdesk),https://www.mynewsdesk.com/se/vroom
+2022-02-28,SE,used_car_sales,27995,cars,Vroom (Mynewsdesk),https://www.mynewsdesk.com/se/vroom
+2022-03-31,SE,used_car_sales,31925,cars,Vroom (Mynewsdesk),https://www.mynewsdesk.com/se/vroom
+2022-04-30,SE,used_car_sales,30067,cars,Vroom (Mynewsdesk),https://www.mynewsdesk.com/se/vroom
+2022-05-31,SE,used_car_sales,31752,cars,Vroom (Mynewsdesk),https://www.mynewsdesk.com/se/vroom
+2022-06-30,SE,used_car_sales,30618,cars,Vroom (Mynewsdesk),https://www.mynewsdesk.com/se/vroom
+2022-07-31,SE,used_car_sales,30627,cars,Vroom (Mynewsdesk),https://www.mynewsdesk.com/se/vroom
+2022-08-31,SE,used_car_sales,29864,cars,Vroom (Mynewsdesk),https://www.mynewsdesk.com/se/vroom
+2022-09-30,SE,used_car_sales,29530,cars,Vroom (Mynewsdesk),https://www.mynewsdesk.com/se/vroom
+2022-10-31,SE,used_car_sales,27169,cars,Vroom (Mynewsdesk),https://www.mynewsdesk.com/se/vroom
+2022-11-30,SE,used_car_sales,27151,cars,Vroom (Mynewsdesk),https://www.mynewsdesk.com/se/vroom
+2022-12-31,SE,used_car_sales,23963,cars,Vroom (Mynewsdesk),https://www.mynewsdesk.com/se/vroom
+2023-01-31,SE,used_car_sales,25527,cars,Vroom (Mynewsdesk),https://www.mynewsdesk.com/se/vroom
+2023-02-28,SE,used_car_sales,27445,cars,Vroom (Mynewsdesk),https://www.mynewsdesk.com/se/vroom
+2023-03-31,SE,used_car_sales,31875,cars,Vroom (Mynewsdesk),https://www.mynewsdesk.com/se/vroom
+2023-04-30,SE,used_car_sales,29150,cars,Vroom (Mynewsdesk),https://www.mynewsdesk.com/se/vroom
+2023-05-31,SE,used_car_sales,33086,cars,Vroom (Mynewsdesk),https://www.mynewsdesk.com/se/vroom
+2023-06-30,SE,used_car_sales,32495,cars,Vroom (Mynewsdesk),https://www.mynewsdesk.com/se/vroom
+2023-07-31,SE,used_car_sales,31664,cars,Vroom (Mynewsdesk),https://www.mynewsdesk.com/se/vroom
+2023-08-31,SE,used_car_sales,30916,cars,Vroom (Mynewsdesk),https://www.mynewsdesk.com/se/vroom
+2023-09-30,SE,used_car_sales,29958,cars,Vroom (Mynewsdesk),https://www.mynewsdesk.com/se/vroom
+2023-10-31,SE,used_car_sales,30539,cars,Vroom (Mynewsdesk),https://www.mynewsdesk.com/se/vroom
+2023-11-30,SE,used_car_sales,28390,cars,Vroom (Mynewsdesk),https://www.mynewsdesk.com/se/vroom
+2023-12-31,SE,used_car_sales,23963,cars,Vroom (Mynewsdesk),https://www.mynewsdesk.com/se/vroom
+2024-01-31,SE,used_car_sales,27621,cars,Vroom (Mynewsdesk),https://www.mynewsdesk.com/se/vroom
+2024-02-29,SE,used_car_sales,30559,cars,Vroom (Mynewsdesk),https://www.mynewsdesk.com/se/vroom
+2024-03-31,SE,used_car_sales,33138,cars,Vroom (Mynewsdesk),https://www.mynewsdesk.com/se/vroom
+2024-04-30,SE,used_car_sales,34959,cars,Vroom (Mynewsdesk),https://www.mynewsdesk.com/se/vroom
+2024-05-31,SE,used_car_sales,36184,cars,Vroom (Mynewsdesk),https://www.mynewsdesk.com/se/vroom
+2024-06-30,SE,used_car_sales,32130,cars,Vroom (Mynewsdesk),https://www.mynewsdesk.com/se/vroom
+2024-07-31,SE,used_car_sales,36033,cars,Vroom (Mynewsdesk),https://www.mynewsdesk.com/se/vroom
+2024-08-31,SE,used_car_sales,32846,cars,Vroom (Mynewsdesk),https://www.mynewsdesk.com/se/vroom
+2024-09-30,SE,used_car_sales,31436,cars,Vroom (Mynewsdesk),https://www.mynewsdesk.com/se/vroom
+2024-10-31,SE,used_car_sales,34884,cars,Vroom (Mynewsdesk),https://www.mynewsdesk.com/se/vroom
+2024-11-30,SE,used_car_sales,30554,cars,Vroom (Mynewsdesk),https://www.mynewsdesk.com/se/vroom
+2024-12-31,SE,used_car_sales,25168,cars,Vroom (Mynewsdesk),https://www.mynewsdesk.com/se/vroom
+2025-01-31,SE,used_car_sales,29522,cars,Vroom (Mynewsdesk),https://www.mynewsdesk.com/se/vroom
+2025-02-28,SE,used_car_sales,30073,cars,Vroom (Mynewsdesk),https://www.mynewsdesk.com/se/vroom
+2025-03-31,SE,used_car_sales,32046,cars,Vroom (Mynewsdesk),https://www.mynewsdesk.com/se/vroom
+2025-04-30,SE,used_car_sales,31893,cars,Vroom (Mynewsdesk),https://www.mynewsdesk.com/se/vroom
+2025-05-31,SE,used_car_sales,34418,cars,Vroom (Mynewsdesk),https://www.mynewsdesk.com/se/vroom
+2025-06-30,SE,used_car_sales,32542,cars,Vroom (Mynewsdesk),https://www.mynewsdesk.com/se/vroom
+2025-07-31,SE,used_car_sales,36508,cars,Vroom (Mynewsdesk),https://www.mynewsdesk.com/se/vroom
+2025-08-31,SE,used_car_sales,33487,cars,Vroom (Mynewsdesk),https://www.mynewsdesk.com/se/vroom
+2025-09-30,SE,used_car_sales,33944,cars,Vroom (Mynewsdesk),https://www.mynewsdesk.com/se/vroom
+2025-10-31,SE,used_car_sales,36142,cars,Vroom (Mynewsdesk),https://www.mynewsdesk.com/se/vroom
+2025-11-30,SE,used_car_sales,28914,cars,Vroom (Mynewsdesk),https://www.mynewsdesk.com/se/vroom
+2025-12-31,SE,used_car_sales,25829,cars,Vroom (Mynewsdesk),https://www.mynewsdesk.com/se/vroom
+2026-01-31,SE,used_car_sales,27254,cars,Vroom (Mynewsdesk),https://www.mynewsdesk.com/se/vroom
+2026-02-28,SE,used_car_sales,28196,cars,Vroom (Mynewsdesk),https://www.mynewsdesk.com/se/vroom
+2026-03-31,SE,used_car_sales,33974,cars,Vroom (Mynewsdesk),https://www.mynewsdesk.com/se/vroom
+2026-04-30,SE,used_car_sales,34103,cars,Vroom (Mynewsdesk),https://www.mynewsdesk.com/se/vroom
+2026-05-31,SE,used_car_sales,32577,cars,Vroom (Mynewsdesk),https://www.mynewsdesk.com/se/vroom
+2026-06-30,SE,used_car_sales,32430,cars,Vroom (Mynewsdesk),https://www.mynewsdesk.com/se/vroom
+2026-07-31,SE,used_car_sales,34591,cars,Vroom (Mynewsdesk),https://www.mynewsdesk.com/se/vroom
