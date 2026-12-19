@@ -1,6 +1,6 @@
 # Vend market digest
 
-Generated 2026-12-19 12:07 UTC. Data up to **2026-12-18**.
+Generated 2026-12-19 12:41 UTC. Data up to **2026-12-18**.
 Read `CATALOG.md` for what each series means and `events.csv` before trusting a jump.
 
 ## Series with no value today
@@ -74,7 +74,9 @@ workbook does. Days are whole numbers, so one day moves sold by ~2%.
 
 ## Price changes, last 30 days
 
-None (excluding glitches listed in `events.csv`).
+| date | site | what | field | old | new | change |
+|---|---|---|---|---:|---:|---:|
+| 2026-12-08 | blocket.se | bil · bilannonser · Premium · Fler än 100 000 | price_from_nok | 287.37 | 278.37 | -3.13% |
 
 ## Price-related news, last 30 days
 
