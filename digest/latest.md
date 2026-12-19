@@ -1,6 +1,6 @@
 # Vend market digest
 
-Generated 2026-12-19 12:41 UTC. Data up to **2026-12-18**.
+Generated 2026-12-19 12:49 UTC. Data up to **2026-12-18**.
 Read `CATALOG.md` for what each series means and `events.csv` before trusting a jump.
 
 ## Series with no value today
