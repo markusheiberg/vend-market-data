@@ -604,28 +604,39 @@ def sheet_pre_silent(wb, rows: list[dict], series: dict):
     ws.cell(row=r, column=1, value="Scraped new listings over the same two months").font = BLOCK
     ws.cell(row=r + 1, column=1, value="Scraped = mean valid day x days in the period; it counts renewals and bumps, "
             "so the ratio sits above 1. A stable ratio from letter to letter means the scrape tracks the reported "
-            "volume. Blank under 60% day coverage. Compare with the quarterly ratios on Volume calibration.").font = SUB
+            "volume. Blank under 60% day coverage. The change columns compare each letter with the one before "
+            "(a different season, so read reported against scraped, not the change itself); a gap inside the "
+            "rounding band is not a miss. Compare with the quarterly ratios on Volume calibration.").font = SUB
     r += 2
     header(ws, r, ["vertical", "segment", "period", "reported", "reported y/y %", "scraped", "valid days", "days",
-                   "scraped / reported", "ratio vs previous letter"])
+                   "scraped / reported", "reported change vs previous letter", "scraped change vs previous letter",
+                   "scraped - reported (pp)", "rounding in reported change (+/- pp)"])
     r += 1
     for (vertical, segment), skeys in PRE_SILENT:
         s, prev = vm.combine(series, skeys), None
         for p in periods:
             x = by.get((vertical, "New approved ads", segment, p[2]))
             if not x:
+                prev = None
                 continue
             tot, n, days = vm.period_flow(s, d(p[0]), d(p[1]))
             if tot is None:
+                prev = None
                 continue
             rep = float(x["value"]) * 1000
-            ratio = tot / rep if n / days >= 0.6 and rep else None
+            ok = n / days >= 0.6 and rep > 0
+            ratio = tot / rep if ok else None
+            # change against the letter before, only when both periods are covered
+            rc = rep / prev[0] - 1 if ok and prev else None
+            sc = tot / prev[1] - 1 if ok and prev else None
+            # the letter rounds to whole thousands: half a thousand either way at each end
+            band = (500 / rep + 500 / prev[0]) * (1 + rc) * 100 if ok and prev else None
             vals = [vertical, segment, label(p), rep, float(x["yoy_pct"]) if x["yoy_pct"] != "" else None,
-                    tot, n, days, ratio, ratio / prev - 1 if ratio and prev else None]
+                    tot, n, days, ratio, rc, sc, (sc - rc) * 100 if rc is not None else None, band]
             for j, v in enumerate(vals):
-                put(ws, r, 1 + j, v, NUM if j in (3, 5) else "0.0" if j == 4 else "0.00" if j == 8
-                    else PCT if j == 9 else None)
-            prev = ratio or prev
+                put(ws, r, 1 + j, v, NUM if j in (3, 5) else "0.0" if j in (4, 11, 12) else "0.00" if j == 8
+                    else PCT if j in (9, 10) else None)
+            prev = (rep, tot) if ok else None
             r += 1
         r += 1
     r += 1
