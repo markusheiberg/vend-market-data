@@ -392,8 +392,8 @@ def sheet_cars_market(wb, sm):
 def sheet_homes_market(wb, sm):
     ws = wb.create_sheet("Homes market")
     title(ws, "Homes market Norway — used homes listed and sold (Eiendom Norge, monthly)",
-          "Source: Eiendom Norge, FINN and Eiendomsverdi AS. Entered by hand each month in "
-          "external/manual.csv: Eiendom Norge's terms do not allow automated collection. "
+          "Source: Eiendom Norge, FINN and Eiendomsverdi AS. New months are read from Eiendom Norge's "
+          "monthly press release. "
           "Seasonal blocks on the right are the 'homes added for sale' chart in the reports.")
     listed, sold = sm[("homes_listed", "NO")], sm[("homes_sold", "NO")]
     net = {m: listed[m] - sold[m] for m in listed if m in sold}
@@ -415,7 +415,7 @@ def sheet_jobs_market(wb, sm):
     ws = wb.create_sheet("Jobs market")
     title(ws, "Jobs market Norway — new vacancies (NAV, monthly) and FINN job positions y/y",
           "NAV: 'Tilgang ledige stillinger, i alt' (STIL020), fetched from nav.no. FINN y/y: the change in "
-          "published job positions FINN reports each month, entered by hand; positions, not the paid "
+          "published job positions FINN reports in its monthly press release; positions, not the paid "
           "listings that drive Vend's revenue.")
     nav, finn = sm[("job_vacancies_new", "NO")], sm[("finn_job_positions_yoy", "NO")]
     months = months_between([nav], date(2018, 1, 1))
@@ -508,7 +508,7 @@ EXTRA_NOTES = [
     "Jobs market      - NAV new vacancies and FINN job positions y/y.",
     "Stock history    - finn.no and blocket.se live stock back to 2014, from the old tracker (history only).",
     "external_data    - every external value with its source, and whether it was fetched (api) or typed in (seed, manual).",
-    "External series are fetched by fetch_external.py; a series with no open source is added by hand in external/manual.csv.",
+    "External series are fetched by fetch_external.py (statistics APIs and monthly press releases); a month it misses is added by hand in external/manual.csv.",
 ]
 
 

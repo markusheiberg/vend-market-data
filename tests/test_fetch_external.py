@@ -67,6 +67,65 @@ class ParserTest(unittest.TestCase):
         self.assertEqual(got, {"2026-01-31": 40000, "2026-02-28": 38000})
 
 
+class PressReleaseTest(unittest.TestCase):
+    """Sentences copied from the releases of November / December 2026."""
+
+    def test_ofv_statistics_page(self):
+        html = ("<h2>Registreringer og eierskifter — personbiler</h2> Forrige måned <b>november 2026</b> "
+                "Førstegangsregistrerte nye 20 669 +3,9 % Bruktimporterte 541 −28,1 % "
+                "<td>Eierskifter</td><td>41\u00a0661</td><td>−3,5 %</td> 499 965")
+        got = fx.parse_ofv_used_page(fx.page_text(html), TODAY)
+        self.assertEqual(by_date(got), {"2026-11-30": 41661})
+        with self.assertRaises(ValueError):
+            fx.parse_ofv_used_page("ingen tabell her", TODAY)
+
+    def test_ofv_article_and_sitemap_filter(self):
+        text = "Det ble registrert 47 199 eierskifter av personbiler i oktober, 2,7 prosent færre"
+        self.assertEqual(by_date(fx.parse_ofv_used_article(text, "u", TODAY)), {"2026-10-31": 47199})
+        self.assertEqual(fx.parse_ofv_used_article("om fylkesveier", "u", TODAY), [])
+        sm = ("<url><loc>https://ofv.no/aktuelt/elbilen-storst-i-bruktmarkedet</loc><lastmod>2026-11-10T1</lastmod></url>"
+              "<url><loc>https://ofv.no/aktuelt/bruktbil-gammel</loc><lastmod>2026-03-10T1</lastmod></url>"
+              "<url><loc>https://ofv.no/aktuelt/nybilsalget</loc><lastmod>2026-12-01T1</lastmod></url>")
+        self.assertEqual(fx.ofv_used_articles(sm, TODAY), ["https://ofv.no/aktuelt/elbilen-storst-i-bruktmarkedet"])
+
+    def test_vroom_takes_the_month_not_the_year_to_date(self):
+        text = ("Begagnatförsäljning ÅF- bilar <10 år Juli 2026 YTD 2026 Antal bilar 34 591 223 283 "
+                "Utveckling vs 2025 (%) -5% -1%")
+        self.assertEqual(by_date(fx.parse_vroom(text, "u", TODAY)), {"2026-07-31": 34591})
+        with self.assertRaises(ValueError):
+            fx.parse_vroom("Nyregistreringar juli 2026", "u", TODAY)
+
+    def test_vroom_links_ignore_other_releases(self):
+        base = "https://www.mynewsdesk.com/se/vroom/pressreleases/"
+        html = (f'<a href="{base}bilmarknaden-november-2026-3422737">a</a>'
+                f'<a href="{base}bilmarknaden-november-2026-3422737">a</a>'
+                f'<a href="{base}bilmarknaden-augusti-2025-3422741">b</a>'
+                f'<a href="{base}stark-utveckling-foer-husbilsmarknaden-3455456">c</a>')
+        self.assertEqual(len(fx.vroom_links(html)), 2)
+
+    def test_eiendom_norge(self):
+        text = ("I november ble det solgt 7.015 boliger i Norge, noe som er 6 prosent færre. Så langt i år "
+                "er det solgt 98.766 boliger i Norge. I november ble det lagt ut 6.340 boliger for salg i Norge.")
+        got = {r["series"]: (r["date"], float(r["value"])) for r in fx.parse_eiendom_norge(text, "u", TODAY)}
+        self.assertEqual(got, {"homes_sold": ("2026-11-30", 7015), "homes_listed": ("2026-11-30", 6340)})
+        with self.assertRaises(ValueError):
+            fx.parse_eiendom_norge("Boligprisene falt i november.", "u", TODAY)
+
+    def test_finn_jobs_sign_and_december_year(self):
+        down = fx.parse_finn_jobs("det ble publisert 0,6 prosent færre stillinger i november", "u", TODAY)
+        self.assertEqual(by_date(down), {"2026-11-30": -0.006})
+        up = fx.parse_finn_jobs("det ble publisert 3 prosent flere stillinger i desember", "u", date(2027, 1, 5))
+        self.assertEqual(by_date(up), {"2026-12-31": 0.03})
+
+    def test_ntb_links_filter_publisher_and_invitations(self):
+        sm = ("<loc>https://kommunikasjon.ntb.no/pressemelding/1/nedgang-i-boligprisene-i-november?publisherId=17847466&amp;lang=no</loc>"
+              "<loc>https://kommunikasjon.ntb.no/pressemelding/2/presseinvitasjon-boligprisstatistikken?publisherId=17847466&amp;lang=no</loc>"
+              "<loc>https://kommunikasjon.ntb.no/pressemelding/3/venter-hoyere-boligpriser?publisherId=89317&amp;lang=no</loc>")
+        got = fx.ntb_links(sm, fx.NTB_EIENDOM_NORGE, "boligpris")
+        self.assertEqual(len(got), 1)
+        self.assertIn("/pressemelding/1/", got[0])
+
+
 class MergeTest(unittest.TestCase):
     def r(self, value, method, fetched=""):
         return {"date": "2026-11-30", "country": "NO", "series": "x", "value": value,

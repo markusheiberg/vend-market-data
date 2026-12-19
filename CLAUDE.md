@@ -13,10 +13,13 @@ commits `facts/`, `reference/` and `digest/`. Read `CATALOG.md` for the schema.
 - A missing source file is a warning in the digest, not a failure, so one source
   repo breaking does not stop the others refreshing.
 - **`fetch_external.py` is the one thing here that goes to the network**: official
-  statistics APIs only (OFV, Statistics Denmark, Statistics Sweden, NAV) into
-  `facts/external.csv`. Series with no open source are typed into
-  `external/manual.csv`. Do not automate Eiendom Norge: its terms and robots.txt
-  say no. `external/seed/` is the old Excel tracker's history; do not edit it.
+  statistics APIs (OFV, Statistics Denmark, Statistics Sweden, NAV) and four
+  monthly press releases (OFV used cars, Vroom on Mynewsdesk, Eiendom Norge and
+  FINN jobs on NTB Kommunikasjon) into `facts/external.csv`. A press-release
+  parser must fail when its sentence is missing, never guess. Do not read
+  eiendomnorge.no itself: its terms and robots.txt say no. `external/manual.csv`
+  is the fallback for a month a parser missed. `external/seed/` is the old Excel
+  tracker's history; do not edit it.
 - `build_market_data.py` builds `Market_data.xlsx`, the analyst workbook, by
   running vend-scraper-v2's workbook builders and adding sheets. A layout change
   to the scraper sheets belongs in vend-scraper-v2, not here.

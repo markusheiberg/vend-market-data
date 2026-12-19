@@ -79,7 +79,7 @@ def http(url: str, data: bytes | None = None) -> bytes:
 
 def row(d, country, series, value, unit, source, url):
     return {"date": d, "country": country, "series": series,
-            "value": f"{float(value):g}", "unit": unit, "source": source,
+            "value": str(int(value)) if float(value) == int(float(value)) else f"{float(value):g}", "unit": unit, "source": source,
             "source_url": url, "method": "api"}
 
 
@@ -196,8 +196,199 @@ def fetch_nav(today):
     return parse_nav(http(url), year, today)
 
 
+# ---------------------------------------------------------------- press releases
+#
+# Four series exist only as a sentence in a monthly press release. Each parser
+# anchors on the sentence the publisher has used every month, and raises when it
+# is not there: a reworded release is a warning and a STALE flag, never a guess.
+# All are read from pages whose robots.txt allows it, a few requests per run.
+
+import html as _html
+import time
+
+NO_MONTHS = NAV_MONTHS
+SE_MONTHS = ["januari", "februari", "mars", "april", "maj", "juni", "juli",
+             "augusti", "september", "oktober", "november", "december"]
+PAUSE = 1.5          # seconds between requests to the same host
+NUM = r"(\d{1,3}(?:[ .\u00a0\u202f]\d{3})+|\d+)"
+
+
+def page_text(raw: str) -> str:
+    raw = re.sub(r"<(script|style)\b.*?</\1>", " ", raw, flags=re.S | re.I)
+    raw = _html.unescape(re.sub(r"<!--.*?-->|<[^>]+>", " ", raw, flags=re.S))
+    return re.sub(r"\s+", " ", raw)
+
+
+def num(s: str) -> int:
+    return int(re.sub(r"\D", "", s))
+
+
+def recent_year(mi: int, today: date) -> int:
+    """Year of the latest complete month number `mi`: a release is about the
+    month just ended, so no year needs to be read off the page."""
+    return today.year if mi < today.month else today.year - 1
+
+
+def get_text(url: str) -> str:
+    time.sleep(PAUSE)
+    return page_text(http(url).decode("utf-8", "replace"))
+
+
+# -- Norway, used cars: OFV. The statistics page carries the month just ended;
+#    the monthly used-car article carries the same figure and lets a missed
+#    month be picked up later.
+
+OFV_STAT = "https://ofv.no/statistikk"
+OFV_SITEMAP = "https://ofv.no/sitemap.xml"
+OFV_PAGE_RE = re.compile(
+    r"eierskifter\s+[—–-]\s+personbiler\s+Forrige måned\s+([a-zæøå]+)\s+(\d{4}).*?"
+    r"Eierskifter\s+" + NUM, re.I | re.S)
+OFV_ART_RE = re.compile(r"registrert\s+" + NUM + r"\s+eierskifter av personbiler i\s+([a-zæøå]+)", re.I)
+
+
+def ofv_row(y, mi, value, url, today):
+    if not complete(y, mi, today):
+        return []
+    return [row(month_end(y, mi), "NO", "used_car_sales", value, "cars", "OFV", url)]
+
+
+def parse_ofv_used_page(text: str, today: date) -> list[dict]:
+    m = OFV_PAGE_RE.search(text)
+    if not m:
+        raise ValueError("no 'Eierskifter' row for personbiler on the OFV statistics page")
+    return ofv_row(int(m.group(2)), NO_MONTHS.index(m.group(1).lower()) + 1,
+                   num(m.group(3)), OFV_STAT, today)
+
+
+def parse_ofv_used_article(text: str, url: str, today: date) -> list[dict]:
+    m = OFV_ART_RE.search(text)
+    if not m or m.group(2).lower() not in NO_MONTHS:
+        return []
+    mi = NO_MONTHS.index(m.group(2).lower()) + 1
+    return ofv_row(recent_year(mi, today), mi, num(m.group(1)), url, today)
+
+
+def ofv_used_articles(sitemap: str, today: date, days: int = 100) -> list[str]:
+    out = []
+    for block in re.findall(r"<url>(.*?)</url>", sitemap, re.S):
+        loc = re.search(r"<loc>(.*?)</loc>", block)
+        mod = re.search(r"<lastmod>(\d{4}-\d{2}-\d{2})", block)
+        if (loc and mod and "/aktuelt/" in loc.group(1) and "brukt" in loc.group(1)
+                and (today - date.fromisoformat(mod.group(1))).days <= days):
+            out.append(loc.group(1))
+    return out
+
+
+def fetch_ofv_used(today):
+    out = []
+    for url in ofv_used_articles(http(OFV_SITEMAP).decode("utf-8", "replace"), today):
+        out += parse_ofv_used_article(get_text(url), url, today)
+    return out + parse_ofv_used_page(get_text(OFV_STAT), today)   # the page wins
+
+
+# -- Sweden, used cars: Vroom's monthly "Bilmarknaden" release (dealer sales of
+#    cars up to ten years old, the series the tracker has always used).
+
+VROOM_LIST = "https://www.mynewsdesk.com/se/vroom/pressreleases"
+VROOM_RE = re.compile(r"Begagnatförsäljning[^.]{0,40}?<\s*10 år\s+([A-Za-zåäö]+)\s+(\d{4})\s+YTD\s+\d{4}\s+"
+                      # month, then year to date: each number spelled out, or the two run together
+                      r"Antal bilar\s+(\d{1,3}[ \u00a0\u202f]\d{3})\s+\d")
+
+
+def vroom_links(listing_html: str, n: int = 8) -> list[str]:
+    """Every monthly release on the first listing page (about seven). The slug
+    cannot order them: ids are created in advance and one slug has the wrong
+    year (bilmarknaden-augusti-2025 is August 2026). The month and year are
+    read from the table inside each release instead."""
+    links = re.findall(
+        r'href="(https://www\.mynewsdesk\.com/se/vroom/pressreleases/bilmarknaden-[a-z]+-\d{4}-\d+)"',
+        listing_html)
+    return list(dict.fromkeys(links))[:n]
+
+
+def parse_vroom(text: str, url: str, today: date) -> list[dict]:
+    m = VROOM_RE.search(text)
+    if not m or m.group(1).lower() not in SE_MONTHS:
+        raise ValueError(f"no used car table in the Vroom release {url}")
+    y, mi = int(m.group(2)), SE_MONTHS.index(m.group(1).lower()) + 1
+    if not complete(y, mi, today):
+        return []
+    return [row(month_end(y, mi), "SE", "used_car_sales", num(m.group(3)), "cars", "Vroom", url)]
+
+
+def fetch_vroom(today):
+    out = []
+    for url in vroom_links(http(VROOM_LIST).decode("utf-8", "replace")):
+        out += parse_vroom(get_text(url), url, today)
+    return out
+
+
+# -- Norway, homes and FINN jobs: the publishers' own press releases as
+#    distributed by NTB Kommunikasjon. Eiendom Norge's own site is NOT read (its
+#    terms and robots.txt say no); the press release is what it sends out for
+#    quoting, and each row carries the release as its source.
+
+NTB_SITEMAP = "https://kommunikasjon.ntb.no/sitemap-months/{i}.xml"
+NTB_EIENDOM_NORGE, NTB_FINN = "17847466", "4138954"
+EN_SOLD_RE = re.compile(r"I ([a-zæøå]+) ble det solgt " + NUM + r" boliger i Norge", re.I)
+EN_LISTED_RE = re.compile(r"I ([a-zæøå]+) ble det lagt ut " + NUM + r" boliger for salg i Norge", re.I)
+FINN_RE = re.compile(r"publisert\s+(\d+(?:,\d+)?)\s+prosent\s+(færre|flere)\s+stillinger i\s+([a-zæøå]+)", re.I)
+
+
+def ntb_links(sitemap: str, publisher: str, word: str) -> list[str]:
+    out = []
+    for loc in re.findall(r"<loc>(.*?)</loc>", sitemap):
+        loc = _html.unescape(loc)
+        slug = loc.split("/")[-1].split("?")[0]
+        if f"publisherId={publisher}&" in loc + "&" and word in slug and "presseinvitasjon" not in slug:
+            out.append(loc)
+    return out
+
+
+def parse_eiendom_norge(text: str, url: str, today: date) -> list[dict]:
+    out = []
+    for rx, series in ((EN_LISTED_RE, "homes_listed"), (EN_SOLD_RE, "homes_sold")):
+        m = rx.search(text)
+        if not m or m.group(1).lower() not in NO_MONTHS:
+            raise ValueError(f"no '{series}' sentence in the Eiendom Norge release {url}")
+        mi = NO_MONTHS.index(m.group(1).lower()) + 1
+        out.append(row(month_end(recent_year(mi, today), mi), "NO", series, num(m.group(2)),
+                       "homes", "Eiendom Norge (press release)", url))
+    return out
+
+
+def parse_finn_jobs(text: str, url: str, today: date) -> list[dict]:
+    m = FINN_RE.search(text)
+    if not m or m.group(3).lower() not in NO_MONTHS:
+        raise ValueError(f"no y/y sentence in the FINN jobs release {url}")
+    mi = NO_MONTHS.index(m.group(3).lower()) + 1
+    v = float(m.group(1).replace(",", ".")) / 100 * (-1 if m.group(2).lower() == "færre" else 1)
+    return [row(month_end(recent_year(mi, today), mi), "NO", "finn_job_positions_yoy", v,
+                "fraction", "FINN (press release)", url)]
+
+
+def fetch_ntb(publisher, word, parse, today):
+    """The newest matching release. NTB's sitemap 0 is the last month, 1 the one before."""
+    for i in (0, 1):
+        links = ntb_links(http(NTB_SITEMAP.format(i=i)).decode("utf-8", "replace"), publisher, word)
+        if links:
+            return parse(get_text(links[0]), links[0], today)
+        time.sleep(PAUSE)
+    raise ValueError("no matching release in NTB's last two months")
+
+
+def fetch_eiendom_norge(today):
+    return fetch_ntb(NTB_EIENDOM_NORGE, "boligpris", parse_eiendom_norge, today)
+
+
+def fetch_finn_jobs(today):
+    return fetch_ntb(NTB_FINN, "stilling", parse_finn_jobs, today)
+
+
 FETCHERS = [("OFV", fetch_ofv), ("Statistics Denmark", fetch_dst),
-            ("Statistics Sweden", fetch_scb), ("NAV", fetch_nav)]
+            ("Statistics Sweden", fetch_scb), ("NAV", fetch_nav),
+            ("OFV used cars", fetch_ofv_used), ("Vroom", fetch_vroom),
+            ("Eiendom Norge", fetch_eiendom_norge), ("FINN jobs", fetch_finn_jobs)]
 
 
 # ---------------------------------------------------------------- merge

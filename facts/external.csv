@@ -21,7 +21,7 @@ date,country,series,value,unit,source,source_url,method,fetched
 2026-08-31,NO,finn_job_positions_yoy,-0.0750,fraction,FINN,https://www.finn.no/bedriftskunde/,seed,
 2026-09-30,NO,finn_job_positions_yoy,-0.0500,fraction,FINN,https://www.finn.no/bedriftskunde/,seed,
 2026-10-31,NO,finn_job_positions_yoy,-0.1140,fraction,FINN,https://www.finn.no/bedriftskunde/,seed,
-2026-11-30,NO,finn_job_positions_yoy,-0.0060,fraction,FINN,https://www.finn.no/bedriftskunde/,seed,
+2026-11-30,NO,finn_job_positions_yoy,-0.006,fraction,FINN (press release),https://kommunikasjon.ntb.no/pressemelding/19161187/restaurantbransjen-vinner-pa-stillingsmarkedet-i-november?publisherId=4138954&lang=no,api,2026-12-19
 2003-01-31,NO,homes_listed,5243,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/,seed,
 2003-02-28,NO,homes_listed,5728,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/,seed,
 2003-03-31,NO,homes_listed,7755,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/,seed,
@@ -308,7 +308,7 @@ date,country,series,value,unit,source,source_url,method,fetched
 2026-08-31,NO,homes_listed,13077,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/,seed,
 2026-09-30,NO,homes_listed,10904,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/,seed,
 2026-10-31,NO,homes_listed,9932,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/,seed,
-2026-11-30,NO,homes_listed,6340,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/,seed,
+2026-11-30,NO,homes_listed,6340,homes,Eiendom Norge (press release),https://kommunikasjon.ntb.no/pressemelding/19162995/nedgang-i-boligprisene-i-november?publisherId=17847466&lang=no,api,2026-12-19
 2003-01-31,NO,homes_sold,3503,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/,seed,
 2003-02-28,NO,homes_sold,4203,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/,seed,
 2003-03-31,NO,homes_sold,4674,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/,seed,
@@ -595,7 +595,7 @@ date,country,series,value,unit,source,source_url,method,fetched
 2026-08-31,NO,homes_sold,9594,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/,seed,
 2026-09-30,NO,homes_sold,10491,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/,seed,
 2026-10-31,NO,homes_sold,8970,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/,seed,
-2026-11-30,NO,homes_sold,7015,homes,Eiendom Norge,https://eiendomnorge.no/boligprisstatistikk/,seed,
+2026-11-30,NO,homes_sold,7015,homes,Eiendom Norge (press release),https://kommunikasjon.ntb.no/pressemelding/19162995/nedgang-i-boligprisene-i-november?publisherId=17847466&lang=no,api,2026-12-19
 2018-01-31,NO,job_vacancies_new,44817,positions,NAV,https://www.nav.no/no/nav-og-samfunn/statistikk/arbeidssokere-og-stillinger-statistikk/ledige-stillinger,seed,
 2018-02-28,NO,job_vacancies_new,39771,positions,NAV,https://www.nav.no/no/nav-og-samfunn/statistikk/arbeidssokere-og-stillinger-statistikk/ledige-stillinger,seed,
 2018-03-31,NO,job_vacancies_new,28808,positions,NAV,https://www.nav.no/no/nav-og-samfunn/statistikk/arbeidssokere-og-stillinger-statistikk/ledige-stillinger,seed,
@@ -1694,6 +1694,8 @@ date,country,series,value,unit,source,source_url,method,fetched
 2026-07-31,NO,used_car_sales,44742,cars,OFV,https://ofv.no/bilsalget,seed,
 2026-08-31,NO,used_car_sales,45348,cars,OFV,https://ofv.no/bilsalget,seed,
 2026-09-30,NO,used_car_sales,45397,cars,OFV,https://ofv.no/bilsalget,seed,
+2026-10-31,NO,used_car_sales,47199,cars,OFV,https://ofv.no/aktuelt/elbilen-storst-i-bruktmarkedet-for-andre-maned-pa-rad,api,2026-12-19
+2026-11-30,NO,used_car_sales,41661,cars,OFV,https://ofv.no/statistikk,api,2026-12-19
 2020-01-31,SE,used_car_sales,30901.1,cars,Vroom (Mynewsdesk),https://www.mynewsdesk.com/se/vroom,seed,
 2020-02-29,SE,used_car_sales,31441.5,cars,Vroom (Mynewsdesk),https://www.mynewsdesk.com/se/vroom,seed,
 2020-03-31,SE,used_car_sales,29663.7,cars,Vroom (Mynewsdesk),https://www.mynewsdesk.com/se/vroom,seed,
@@ -1770,6 +1772,10 @@ date,country,series,value,unit,source,source_url,method,fetched
 2026-02-28,SE,used_car_sales,28196,cars,Vroom (Mynewsdesk),https://www.mynewsdesk.com/se/vroom,seed,
 2026-03-31,SE,used_car_sales,33974,cars,Vroom (Mynewsdesk),https://www.mynewsdesk.com/se/vroom,seed,
 2026-04-30,SE,used_car_sales,34103,cars,Vroom (Mynewsdesk),https://www.mynewsdesk.com/se/vroom,seed,
-2026-05-31,SE,used_car_sales,32577,cars,Vroom (Mynewsdesk),https://www.mynewsdesk.com/se/vroom,seed,
-2026-06-30,SE,used_car_sales,32430,cars,Vroom (Mynewsdesk),https://www.mynewsdesk.com/se/vroom,seed,
-2026-07-31,SE,used_car_sales,34591,cars,Vroom (Mynewsdesk),https://www.mynewsdesk.com/se/vroom,seed,
+2026-05-31,SE,used_car_sales,32577,cars,Vroom,https://www.mynewsdesk.com/se/vroom/pressreleases/bilmarknaden-maj-2026-3422744,api,2026-12-19
+2026-06-30,SE,used_car_sales,32430,cars,Vroom,https://www.mynewsdesk.com/se/vroom/pressreleases/bilmarknaden-juni-2026-3422743,api,2026-12-19
+2026-07-31,SE,used_car_sales,34591,cars,Vroom,https://www.mynewsdesk.com/se/vroom/pressreleases/bilmarknaden-juli-2026-3422742,api,2026-12-19
+2026-08-31,SE,used_car_sales,29437,cars,Vroom,https://www.mynewsdesk.com/se/vroom/pressreleases/bilmarknaden-augusti-2025-3422741,api,2026-12-19
+2026-09-30,SE,used_car_sales,30530,cars,Vroom,https://www.mynewsdesk.com/se/vroom/pressreleases/bilmarknaden-september-2026-3422740,api,2026-12-19
+2026-10-31,SE,used_car_sales,32098,cars,Vroom,https://www.mynewsdesk.com/se/vroom/pressreleases/bilmarknaden-oktober-2026-3422738,api,2026-12-19
+2026-11-30,SE,used_car_sales,26861,cars,Vroom,https://www.mynewsdesk.com/se/vroom/pressreleases/bilmarknaden-november-2026-3422737,api,2026-12-19
