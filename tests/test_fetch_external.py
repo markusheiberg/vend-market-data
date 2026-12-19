@@ -111,6 +111,22 @@ class PressReleaseTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             fx.parse_eiendom_norge("Boligprisene falt i november.", "u", TODAY)
 
+    def test_eiendom_norge_days_to_sell(self):
+        both = fx.parse_en_days("Det tok i gjennomsnitt 55 dager å selge en bolig i november, opp fra "
+                                "50 dager i oktober.", "u", TODAY)
+        self.assertEqual(by_date(both), {"2026-11-30": 55, "2026-10-31": 50})
+        self.assertEqual({r["series"] for r in both}, {"homes_days_to_sell"})
+        jan = fx.parse_en_days("Det tok i gjennomsnitt 62 dager å selge en bolig i januar, ned fra "
+                               "71 dager i desember.", "u", date(2027, 2, 4))
+        self.assertEqual(by_date(jan), {"2027-01-31": 62, "2026-12-31": 71})
+        alone = fx.parse_en_days("Det tok i gjennomsnitt 40 dager å selge en bolig i juni.", "u",
+                                 date(2026, 7, 3))
+        self.assertEqual(by_date(alone), {"2026-06-30": 40})
+        for missing in ("Det tok i gjennomsnitt 23 dager å selge en bolig i Oslo i november.",
+                        "Boligprisene falt i november."):
+            with self.assertRaises(ValueError):
+                fx.parse_en_days(missing, "u", TODAY)
+
     def test_finn_jobs_sign_and_december_year(self):
         down = fx.parse_finn_jobs("det ble publisert 0,6 prosent færre stillinger i november", "u", TODAY)
         self.assertEqual(by_date(down), {"2026-11-30": -0.006})

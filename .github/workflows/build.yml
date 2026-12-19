@@ -124,7 +124,7 @@ jobs:
           echo "Published $OUT and vend_market_data_latest.xlsx to release workbook-latest"
 
       # Market_data.xlsx (build_market_data.py): the analyst workbook. The
-      # vend-scraper-v2 daily workbook plus bilinfo, package mix, Google Trends
+      # vend-scraper-v2 daily workbook plus bilinfo, Google Trends
       # and the external statistics, in one file.
       - name: Build Market data workbook
         run: python build_market_data.py --sources sources --out Market_data.xlsx
@@ -138,9 +138,25 @@ jobs:
           cp Market_data.xlsx "Market_data_$(date -u '+%Y-%m-%d').xlsx"
           gh release upload workbook-latest Market_data.xlsx "Market_data_$(date -u '+%Y-%m-%d').xlsx" --clobber
 
-      # On a branch run nothing is published, so keep the file as a run artifact.
+      # Price_data.xlsx (build_price_data.py): prices, package mix and reported
+      # ARPA. Its own workbook so volumes and prices are not read off one file.
+      - name: Build Price data workbook
+        run: python build_price_data.py --sources sources --out Price_data.xlsx
+
+      - name: Publish Price data workbook
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cp Price_data.xlsx "Price_data_$(date -u '+%Y-%m-%d').xlsx"
+          gh release upload workbook-latest Price_data.xlsx "Price_data_$(date -u '+%Y-%m-%d').xlsx" --clobber
+
+      # On a branch run nothing is published, so keep the files as a run artifact.
       - uses: actions/upload-artifact@v4
         if: github.ref != 'refs/heads/main'
         with:
-          name: Market_data
-          path: Market_data.xlsx
+          name: workbooks
+          path: |
+            Market_data.xlsx
+            Price_data.xlsx
