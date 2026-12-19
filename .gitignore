@@ -2,3 +2,4 @@ sources/
 __pycache__/
 *.pyc
 *.xlsx
+Price_data*.xlsx

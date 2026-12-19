@@ -8,8 +8,7 @@ as extra sheets, in the order the hand-merged file used:
                                                Notes, Config, data, raw  (as built)
   from vend-scraper-v2 build_bilinfo_workbook  Bilinfo weekly / seasonal / chart
                                                data / notes, bilinfo_data
-  built here                                   Package mix cars, Package mix homes,
-                                               Google Trends,
+  built here                                   Google Trends,
                                                Cars market, Homes market, Jobs
                                                market, Stock history, external_data
 
@@ -161,11 +160,13 @@ def copy_sheet(src, wb, name: str, table_rename: dict | None = None):
 def sheet_package_cars(wb, rows: list[dict], events: list[dict]):
     ws = wb.create_sheet("Package mix cars")
     title(ws, "Package mix, dealer cars — finn.no and blocket.se (weekly sample)",
-          "Counts are a SAMPLE (5% until 2026-07-20, 10% since): use the % columns for trends. "
-          "use_in_trend = no marks a week the classification failed (events.csv); it is left out "
-          "of the monthly averages on the right.")
+          "Counts are a SAMPLE: use the % columns for trends. Until 2026-12 a random 5-10% of the "
+          "stock; since then the newest 20% of each price bucket, about one week of new listings "
+          "(sample_method). Shares are NOT comparable across that change. use_in_trend = no marks "
+          "a week the classification failed (events.csv); it is left out of the monthly averages.")
     header(ws, 4, ["month_end", "week", "site", "premium", "pluss", "basis", "total",
-                   "Premium %", "Pluss %", "Basis %", "sample_fraction", "use_in_trend", "note"])
+                   "Premium %", "Pluss %", "Basis %", "sample_fraction", "use_in_trend", "note",
+                   "sample_method"])
     monthly = defaultdict(lambda: defaultdict(list))
     r = 5
     for x in sorted(rows, key=lambda x: (x["week"], x["site"] != "finn")):
@@ -178,13 +179,14 @@ def sheet_package_cars(wb, rows: list[dict], events: list[dict]):
         ok = not note
         pcts = [100 * float(x[k] or 0) / tot if tot else None for k in ("premium", "pluss", "basis")]
         vals = [month_end(week), week, x["site"], *(int(float(x[k] or 0)) for k in ("premium", "pluss", "basis")),
-                int(tot), *pcts, float(x["sample_fraction"]), "yes" if ok else "no", note]
+                int(tot), *pcts, float(x["sample_fraction"]), "yes" if ok else "no", note,
+                x.get("sample_method") or "random"]
         for i, v in enumerate(vals):
             put(ws, r, 1 + i, v, "0.0" if i in (7, 8, 9) else None)
         if ok:
             monthly[x["site"]][month_end(week)].append(pcts)
         r += 1
-    col = 15
+    col = 16
     for site in ("finn", "blocket"):
         ws.cell(row=3, column=col, value=f"{site} dealer cars — monthly average share (%)").font = BLOCK
         header(ws, 4, ["month", "Premium", "Pluss", "Basis"], col)
@@ -193,7 +195,7 @@ def sheet_package_cars(wb, rows: list[dict], events: list[dict]):
             for j in range(3):
                 put(ws, 5 + i, col + 1 + j, statistics.mean(p[j] for p in ps), "0.0")
         col += 5
-    widths(ws, 12, 11, 24)
+    widths(ws, 12, 11, 25)
     ws.column_dimensions["M"].width = 40
     ws.freeze_panes = "A5"
 
@@ -491,7 +493,7 @@ def sheet_external_data(wb, ext: list[dict]):
 
 ORDER = ["Monthly", "QTD monthly avg", "QTD", "QoQ", "Charts Mobility", "Charts Real estate",
          "Charts Jobs", "Bilinfo weekly", "Bilinfo seasonal", "Bilinfo chart data",
-         "Package mix cars", "Package mix homes", "Google Trends",
+         "Google Trends",
          "Cars market", "Homes market", "Jobs market", "Stock history",
          "Coverage", "Notes", "Bilinfo notes", "Config", "data", "bilinfo_data", "raw",
          "external_data"]
@@ -503,8 +505,7 @@ EXTRA_NOTES = [
     "",
     "Sheets added by vend-market-data build_market_data.py",
     "Bilinfo ...      - the bilinfo.dk weekly market report workbook, as its own builder makes it.",
-    "Package mix cars - weekly dealer package sample, finn.no and blocket.se; monthly average shares on the right.",
-    "Package mix homes- weekly full crawl of finn.no used homes by package; monthly average shares on the right.",
+    "Package mix and prices are in Price_data.xlsx (build_price_data.py), with reported ARPA.",
     "Google Trends    - weekly search interest per pair and the challenger's share of the pair.",
     "Cars market      - used car sales and new registrations, NO / SE / DK: level, R3M, R12M and y/y of each.",
     "Homes market     - Eiendom Norge homes listed and sold: the same, plus year x month blocks with the 5-year average.",
@@ -540,8 +541,6 @@ def main():
         for old, new in BILINFO.items():
             copy_sheet(bwb[old], wb, new)
 
-    sheet_package_cars(wb, read_csv(src / "finn-mobility-packages" / "data" / "weekly_package_mix.csv"), events)
-    sheet_package_homes(wb, read_csv(src / "finn-bolig-packages" / "data" / "packages_history.csv"), events)
     sheet_trends(wb, read_csv(scraper / "data" / "google_trends.csv"))
     sm = series_map(ext)
     sheet_cars_market(wb, sm)

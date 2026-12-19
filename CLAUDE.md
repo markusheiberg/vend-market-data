@@ -22,7 +22,10 @@ commits `facts/`, `reference/` and `digest/`. Read `CATALOG.md` for the schema.
   tracker's history; do not edit it.
 - `build_market_data.py` builds `Market_data.xlsx`, the analyst workbook, by
   running vend-scraper-v2's workbook builders and adding sheets. A layout change
-  to the scraper sheets belongs in vend-scraper-v2, not here.
+  to the scraper sheets belongs in vend-scraper-v2, not here. It holds volumes only.
+- `build_price_data.py` builds `Price_data.xlsx`: reported ARPA, announced and
+  current price lists, recorded price changes, and the package mix for cars and
+  homes. Anything about price or mix goes there, not in `Market_data.xlsx`.
 - Tests: `python -m unittest discover -s tests` (stdlib, offline). To build
   locally, symlink the four checkouts into `sources/` and run `python build.py`.
 - Commits to `main` happen only from the workflow on `main`; a branch run prints

@@ -139,8 +139,25 @@ old. That is the reminder to type in a manual month.
 `build_market_data.py` builds the analyst workbook and `build.yml` publishes it
 to the `workbook-latest` release each morning. It runs vend-scraper-v2's two
 workbook builders, uses the daily workbook as the base and adds the bilinfo
-sheets, `Package mix cars`, `Package mix homes`, `Google Trends`, `Cars market`,
-`Homes market`, `Jobs market`, `Stock history` and `external_data`.
+sheets, `Google Trends`, `Cars market`, `Homes market`, `Jobs market`,
+`Stock history` and `external_data`. Volumes only.
+
+## `Price_data.xlsx`
+
+`build_price_data.py` builds the price workbook, published the same way. Prices,
+mix and ARPA, kept apart from the volumes:
+
+| sheet | from |
+|---|---|
+| `Reported ARPA` | `reference/reported_kpis.csv`: ARPA / ARPL per quarter, value and y/y |
+| `Announced prices` | next year's price list against the current one, row by row with % |
+| `Price changes` | `facts/price_changes.csv` |
+| `Price list` | `reference/price_list_latest.csv` |
+| `Homes package prices` | `reference/finn_homes_package_prices.csv`, year against year |
+| `Package mix cars` | finn-mobility-packages `weekly_package_mix.csv` |
+| `Package mix homes` | finn-bolig-packages `packages_history.csv` (the stock) |
+| `Homes new listings` | finn-bolig-packages `package_mix_new.csv` (new each week) |
+| `Price news` | `facts/news.csv`, price-flagged rows |
 
 ## `events.csv`
 
