@@ -15,6 +15,8 @@ own. **Read `digest/latest.md` first, then `manual/events.csv` before trusting a
 | `facts/private_cars_se.csv` | one row per weekly census × site × metric × band | Tradera vs Blocket private cars: price and days-since-published distributions, full history |
 | `facts/news.csv` | one row per article | B2B blog posts from finn and blocket |
 | `facts/external.csv` | one row per series × country × month | official market statistics: new car registrations and used car sales (NO, SE, DK), homes listed and sold (NO), NAV new vacancies. Written by `fetch_external.py`, not `build.py`; see below |
+| `manual/` | hand-kept | `events.csv`, `reported_kpis.csv` (reported ARPA and volumes), `external.csv`, `announced.csv`, `health_ack.csv`. The only files typed in by hand |
+| `health_check.py` | weekly | lists every series that has stopped arriving; `.github/workflows/health.yml` runs it on Mondays and opens a GitHub issue when anything is listed |
 | `reference/price_list_latest.csv` | one row per price | every tracked price list today |
 | `reference/finn_homes_package_prices.csv` | year × zone × package × band | what finn charges for a home listing (typed in, validated) |
 | `reference/finn_homes_geo_zone_latest.csv` | zone × price band | latest finn used-home listings by geo zone and price band |
@@ -141,7 +143,11 @@ old. That is the reminder to type in a manual month.
 to the `workbook-latest` release each morning. It runs vend-scraper-v2's two
 workbook builders, uses the daily workbook as the base and adds the bilinfo
 sheets, `Google Trends`, `Cars market`, `Homes market`, `Jobs market`,
-`Stock history` and `external_data`. Volumes only.
+`Relative position` (share of live listings against the main competitor per
+market, plus the finn x hjem and tradera x blocket overlaps), `Volume calibration`
+(scraped new listings per quarter against reported volumes), `Stock history`,
+`Splice check` (old tracker against scraper in the months both exist) and
+`external_data`. Volumes only. The arithmetic is in `volume_model.py`.
 
 ## `Price_data.xlsx`
 

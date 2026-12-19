@@ -1,0 +1,49 @@
+name: Weekly data health
+
+# Opens a GitHub issue when a series has stopped arriving, so a dead scraper
+# reaches the inbox instead of waiting for someone to read a health file.
+# Reads the committed facts only: no network, no source repos, no secrets.
+# The repo owner is notified of new issues by GitHub's own e-mail.
+
+on:
+  schedule:
+    - cron: "40 9 * * 1"     # Mondays, after every Monday export and a rebuild
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check
+        id: check
+        run: |
+          set +e
+          python health_check.py > health.md
+          echo "stale=$?" >> "$GITHUB_OUTPUT"
+          cat health.md >> "$GITHUB_STEP_SUMMARY"
+
+      # One open issue at a time: last week's is closed when a new one opens,
+      # and when everything is back.
+      - name: Open or close the issue
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh label create data-health --color B60205 --description "A series stopped arriving" --force
+          for n in $(gh issue list --label data-health --state open --json number --jq '.[].number'); do
+            gh issue close "$n" --comment "Superseded by this week's check."
+          done
+          if [[ "${{ steps.check.outputs.stale }}" != "0" ]]; then
+            gh issue create --label data-health --title "Data health $(date -u '+%Y-%m-%d'): series stopped arriving" --body-file health.md
+          fi
