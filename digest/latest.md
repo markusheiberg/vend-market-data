@@ -1,7 +1,7 @@
 # Vend market digest
 
-Generated 2026-12-19 12:49 UTC. Data up to **2026-12-18**.
-Read `CATALOG.md` for what each series means and `events.csv` before trusting a jump.
+Generated 2026-12-19 13:43 UTC. Data up to **2026-12-18**.
+Read `CATALOG.md` for what each series means and `manual/events.csv` before trusting a jump.
 
 ## Series with no value today
 
@@ -90,3 +90,5 @@ workbook does. Days are whole numbers, so one day moves sold by ~2%.
 - **E23** 2026-10-08→ongoing · wayke.se mobility_cars · info: wayke.se series ENDS 2026-10-07. From 2026-10-08 Cloudflare answers every request (robots.txt included) with a challenge, HTTP 403, from the runner and from Cloud Run. Retired 2026-12-19 (in DISABLED in vend-scraper-v2 main.py); no escalation past a fresh session is licensed. Tradera's dealer car feed is sourced from Wayke (~93% of it), so tradera.com mobility_cars dealer is the nearest live read.
 - **E24** 2026-10-20→ongoing · biltorvet.dk mobility_cars · info: biltorvet.dk dealer and private series END 2026-10-19 (NULL 2026-10-20 to 2026-12-18: a parse bug, on saved-search URLs robots.txt disallows). From 2026-12-19 one series, segment 'total': cars + vans for all sellers, from the search pages robots.txt allows. It equals the old dealer + private added together (checked to the unit 2026-12-19: 46,428 cars + 6,539 vans = 52,967); private was ~4%. For a continuous series sum the old two and append 'total'.
 - **E25** 2026-11-25→ongoing · bilhandel.dk mobility_cars · info: bilhandel.dk private stock fell 2,100 -> 325 overnight on 2026-11-25 and has held at 310-330 since, while dealer stock moved normally. A step that size on one night is a change in what the site counts under 'privat-saelger' (or a purge), not the market: do not read it as a trend, and do not compare across the date. Cause not verified on the site.
+- **E27** 2026-12-20→ongoing · * mobility_cars · break: Dealer car package sample changed on both sites from the first run after 2026-12-19: the NEWEST 20% of each price bucket (about one week of new dealer listings) instead of a random 10% of the stock. Sampled counts double again, and shares are NOT comparable across the change: before it they describe the stock, after it the week's new ads. sample_method in the source file marks each week (random / newest).
+- **E28** 2026-11-08→ongoing · tradera.com mobility_cars · info: Tradera vs Blocket private car census ended: last run 2026-11-02. From 2026-11-22 Tradera timed out the plain client on page 1 every Sunday. Probed 2026-12-19: a headless browser still gets the page, but Tradera's robots.txt now disallows every URL with sellerType= for all agents, so the census was retired instead of moved to a browser.
