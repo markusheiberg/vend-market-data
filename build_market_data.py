@@ -40,6 +40,8 @@ from openpyxl.styles import Alignment, Font, PatternFill
 from openpyxl.utils import get_column_letter
 from openpyxl.worksheet.table import Table
 
+import volume_model as vm
+
 ROOT = Path(__file__).resolve().parent
 
 TITLE = Font(bold=True, size=13)
@@ -103,7 +105,7 @@ def put(ws, row, col, value, fmt=None):
 
 
 def exclude_note(events: list[dict], site: str, vertical: str, day: date) -> str:
-    """The exclude event covering a package observation, if any (events.csv)."""
+    """The exclude event covering a package observation, if any (manual/events.csv)."""
     for e in events:
         if e["flag"] != "exclude" or not e["metric"].startswith("package"):
             continue
@@ -163,7 +165,7 @@ def sheet_package_cars(wb, rows: list[dict], events: list[dict]):
           "Counts are a SAMPLE: use the % columns for trends. Until 2026-12 a random 5-10% of the "
           "stock; since then the newest 20% of each price bucket, about one week of new listings "
           "(sample_method). Shares are NOT comparable across that change. use_in_trend = no marks "
-          "a week the classification failed (events.csv); it is left out of the monthly averages.")
+          "a week the classification failed (manual/events.csv); it is left out of the monthly averages.")
     header(ws, 4, ["month_end", "week", "site", "premium", "pluss", "basis", "total",
                    "Premium %", "Pluss %", "Basis %", "sample_fraction", "use_in_trend", "note",
                    "sample_method"])
@@ -292,6 +294,53 @@ def sheet_trends(wb, rows: list[dict]):
                 put(ws, 5 + i, mc + 1 + j, statistics.mean(by[comp]), "0.0")
     widths(ws, 12, 12, mc + len(cols))
     ws.freeze_panes = "C5"
+
+
+# Vend's own brand in each country's group, for the "share of group" column.
+OWN_BRAND = {"NO": ["FINN"], "SE": ["Blocket"], "DK": ["DBA", "Bilbasen"], "FI": ["Tori", "Oikotie"]}
+
+
+def sheet_search_interest(wb, rows: list[dict]):
+    ws = wb.create_sheet("Search interest")
+    title(ws, "Google Trends — monthly search interest for the brands in each country",
+          "From the google-traffic repo, refreshed on the 2nd of each month. Each country is ONE Trends "
+          "request: its topics are relative to each other (the group's peak month = 100) and never compare "
+          "across countries. Every refresh rescales the whole history. Own share = Vend's brand(s) / the "
+          "group excluding ChatGPT.")
+    if not rows:
+        ws["A4"] = ("No data yet: google-traffic writes data/google_trends_monthly.csv after its export "
+                    "workflow has run on main, and the build has to be able to clone that repo.")
+        return
+    by = defaultdict(lambda: defaultdict(dict))
+    for x in rows:
+        by[x["country"]][x["topic"]][d(x["month"])] = float(x["index_value"])
+    months = sorted({m for c in by.values() for t in c.values() for m in t})
+    labels, cols = ["month"], []
+    for c in sorted(by, key=lambda c: ["NO", "SE", "DK", "FI"].index(c) if c in ("NO", "SE", "DK", "FI") else 9):
+        topics = sorted(by[c], key=lambda t: (t not in OWN_BRAND.get(c, []), t == "ChatGPT", t))
+        cols.append((c, topics))
+        labels += [f"{c} {t}" for t in topics] + [f"{c} own share %", f"{c} own share y/y pp"]
+    header(ws, 4, labels)
+    share = defaultdict(dict)
+    for c, topics in cols:
+        for m in months:
+            own = [by[c][t].get(m) for t in topics if t in OWN_BRAND.get(c, [])]
+            grp = [by[c][t].get(m) for t in topics if t != "ChatGPT"]
+            if own and all(v is not None for v in grp) and sum(grp) > 0:
+                share[c][m] = 100 * sum(own) / sum(grp)
+    for i, m in enumerate(months):
+        put(ws, 5 + i, 1, month_end(m))
+        col = 2
+        for c, topics in cols:
+            for j, t in enumerate(topics):
+                put(ws, 5 + i, col + j, by[c][t].get(m), "0.0")
+            sh = share[c].get(m)
+            prev = share[c].get(date(m.year - 1, m.month, 1))
+            put(ws, 5 + i, col + len(topics), sh, "0.0")
+            put(ws, 5 + i, col + len(topics) + 1, sh - prev if sh is not None and prev is not None else None, "0.0")
+            col += len(topics) + 2
+    widths(ws, 12, 13, len(labels))
+    ws.freeze_panes = "B5"
 
 
 # ------------------------------------------------------------------ external statistics
@@ -488,6 +537,273 @@ def sheet_stock_history(wb, stock: list[dict]):
     ws.freeze_panes = "B4"
 
 
+# ------------------------------------------------------------------ calibration, position, splice
+
+K = lambda site, vertical, segment, metric="new_listings": (site, vertical, segment, metric)
+
+# label, scraped series summed, (reported metric, reported segment), note
+CALIBRATION = [
+    ("finn.no mobility, professional", [K("finn.no", "mobility_cars", "dealer"), K("finn.no", "mobility_other", "dealer")],
+     ("ads_mobility", "Norway Professional"), "cars + other mobility, dealers"),
+    ("finn.no mobility, private", [K("finn.no", "mobility_cars", "private"), K("finn.no", "mobility_other", "private")],
+     ("ads_mobility", "Norway Private"), "cars + other mobility, private"),
+    ("blocket.se mobility, professional", [K("blocket.se", "mobility_cars", "dealer"), K("blocket.se", "mobility_other", "dealer")],
+     ("ads_mobility", "Sweden Professional (like-for-like, excl. spare parts/accessories)"), "cars + other mobility, dealers"),
+    ("blocket.se mobility, private", [K("blocket.se", "mobility_cars", "private"), K("blocket.se", "mobility_other", "private")],
+     ("ads_mobility", "Sweden Private (like-for-like, excl. spare parts/accessories)"), "cars + other mobility, private"),
+    ("finn.no residential for sale", [K("finn.no", "real_estate_homes", "")],
+     ("naa_residential_for_sale", "Residential for sale"), "used homes"),
+    ("finn.no real estate total", [K("finn.no", "real_estate_homes", ""), K("finn.no", "real_estate_other", "")],
+     ("naa_total", "Norway total excl. new construction"), "used homes + leisure, plots, abroad, rentals"),
+    ("hemnet.se published listings", [K("hemnet.se", "real_estate_homes", "")],
+     ("published_listings", "Published listings during the quarter"), "for-sale; the scraped series ends 2026-10-25"),
+]
+
+# pre-silent letter series (vertical, segment) -> the scraped new listings it is read against
+PRE_SILENT = [
+    (("Mobility", "Norway Professional"), CALIBRATION[0][1]),
+    (("Mobility", "Norway Private"), CALIBRATION[1][1]),
+    (("Mobility", "Sweden Professional"), CALIBRATION[2][1]),
+    (("Mobility", "Sweden Private"), CALIBRATION[3][1]),
+    (("Real Estate", "Norway Residential for sale"), CALIBRATION[4][1]),
+    (("Real Estate", "Norway Total"), CALIBRATION[5][1]),
+    (("Jobs", "Norway Total"), [K("finn.no", "jobs_listings", "")]),
+]
+
+
+def sheet_pre_silent(wb, rows: list[dict], series: dict):
+    ws = wb.create_sheet("Pre-silent volumes")
+    title(ws, "Vend's pre-silent newsletters: the first two months of each quarter, combined",
+          "As reported about two weeks before quarter end (facts/pre_silent.csv, read from vend.com). Ads in "
+          "thousands, GMV in millions of the local currency, y/y in %. Definitions change between letters: "
+          "the note column of the data rows below carries each figure's footnote.")
+    if not rows:
+        ws["A4"] = "No data yet: fetch_pre_silent.py has not run."
+        return
+    periods = sorted({(x["period_start"], x["period_end"], x["quarter"]) for x in rows})
+    by = {(x["vertical"], x["metric"], x["segment"], x["quarter"]): x for x in rows}
+    keys = list(dict.fromkeys((x["vertical"], x["metric"], x["segment"], x["unit"])
+                              for x in sorted(rows, key=lambda x: x["period_end"], reverse=True)))
+    order = ["Mobility", "Real Estate", "Jobs", "Recommerce"]
+    keys.sort(key=lambda k: order.index(k[0]) if k[0] in order else 9)
+    ws.cell(row=3, column=5, value="Reported").font = BLOCK
+    ws.cell(row=3, column=5 + len(periods), value="y/y %").font = BLOCK
+    label = lambda p: f"{d(p[0]):%b}-{d(p[1]):%b %Y}"
+    header(ws, 4, ["vertical", "metric", "segment", "unit", *[label(p) for p in periods],
+                   *[label(p) for p in periods]])
+    r = 5
+    for k in keys:
+        vals = [*k]
+        for field in ("value", "yoy_pct"):
+            vals += [float(by[(*k[:3], p[2])][field]) if (*k[:3], p[2]) in by and by[(*k[:3], p[2])][field] != ""
+                     else None for p in periods]
+        for j, v in enumerate(vals):
+            put(ws, r, 1 + j, v, "0.0" if j >= 4 + len(periods) else NUM if j >= 4 else None)
+        r += 1
+    r += 2
+    ws.cell(row=r, column=1, value="Scraped new listings over the same two months").font = BLOCK
+    ws.cell(row=r + 1, column=1, value="Scraped = mean valid day x days in the period; it counts renewals and bumps, "
+            "so the ratio sits above 1. A stable ratio from letter to letter means the scrape tracks the reported "
+            "volume. Blank under 60% day coverage. Compare with the quarterly ratios on Volume calibration.").font = SUB
+    r += 2
+    header(ws, r, ["vertical", "segment", "period", "reported", "reported y/y %", "scraped", "valid days", "days",
+                   "scraped / reported", "ratio vs previous letter"])
+    r += 1
+    for (vertical, segment), skeys in PRE_SILENT:
+        s, prev = vm.combine(series, skeys), None
+        for p in periods:
+            x = by.get((vertical, "New approved ads", segment, p[2]))
+            if not x:
+                continue
+            tot, n, days = vm.period_flow(s, d(p[0]), d(p[1]))
+            if tot is None:
+                continue
+            rep = float(x["value"]) * 1000
+            ratio = tot / rep if n / days >= 0.6 and rep else None
+            vals = [vertical, segment, label(p), rep, float(x["yoy_pct"]) if x["yoy_pct"] != "" else None,
+                    tot, n, days, ratio, ratio / prev - 1 if ratio and prev else None]
+            for j, v in enumerate(vals):
+                put(ws, r, 1 + j, v, NUM if j in (3, 5) else "0.0" if j == 4 else "0.00" if j == 8
+                    else PCT if j == 9 else None)
+            prev = ratio or prev
+            r += 1
+        r += 1
+    r += 1
+    ws.cell(row=r, column=1, value="All rows as stored").font = BLOCK
+    cols = ["quarter", "period_start", "period_end", "vertical", "metric", "segment", "value", "unit", "yoy_pct",
+            "note", "published", "source_url"]
+    header(ws, r + 1, cols)
+    for i, x in enumerate(rows):
+        for j, c in enumerate(cols):
+            v = x[c]
+            if c in ("value", "yoy_pct"):
+                v = float(v) if v != "" else None
+            elif c in ("period_start", "period_end", "published"):
+                v = d(v) if v else None
+            put(ws, r + 2 + i, 1 + j, v)
+    widths(ws, 14, 13, 4 + 2 * len(periods))
+    ws.column_dimensions["B"].width = 26
+    ws.column_dimensions["C"].width = 30
+    ws.freeze_panes = "E5"
+
+
+L = lambda site, vertical, segment: (site, vertical, segment, "listings")
+# market, Vend's (or the incumbent's) site first
+POSITION = [
+    ("Norway, used homes", [("finn.no", [L("finn.no", "real_estate_homes", "")]),
+                            ("hjem.no", [L("hjem.no", "real_estate_homes", "")])]),
+    ("Sweden, dealer cars", [("blocket.se", [L("blocket.se", "mobility_cars", "dealer")]),
+                             ("tradera.com", [L("tradera.com", "mobility_cars", "dealer")])]),
+    ("Sweden, private cars", [("blocket.se", [L("blocket.se", "mobility_cars", "private")]),
+                              ("tradera.com", [L("tradera.com", "mobility_cars", "private")])]),
+    ("Denmark, dealer cars", [("bilbasen.dk", [L("bilbasen.dk", "mobility_cars", "dealer")]),
+                              ("bilhandel.dk", [L("bilhandel.dk", "mobility_cars", "dealer")])]),
+    ("Denmark, private cars", [("bilbasen.dk", [L("bilbasen.dk", "mobility_cars", "private")]),
+                               ("bilhandel.dk", [L("bilhandel.dk", "mobility_cars", "private")])]),
+    ("Finland, used homes", [("oikotie.fi", [L("oikotie.fi", "real_estate_homes", "")]),
+                             ("etuovi.com", [L("etuovi.com", "real_estate_homes", "")])]),
+]
+
+# old tracker series -> the scraper series that should continue it
+SPLICE = [
+    ("finn.no cars, all sellers", ("finn.no", "mobility_cars_all"),
+     [L("finn.no", "mobility_cars", "dealer"), L("finn.no", "mobility_cars", "private")]),
+    ("finn.no homes, ALL against scraper USED only", ("finn.no", "real_estate_homes_all"),
+     [L("finn.no", "real_estate_homes", "")]),
+    ("finn.no homes, ALL against scraper used + new builds", ("finn.no", "real_estate_homes_all"),
+     [L("finn.no", "real_estate_homes", ""), L("finn.no", "real_estate_homes_new", "")]),
+    ("finn.no job positions", ("finn.no", "jobs_positions"), [L("finn.no", "jobs_positions", "")]),
+    ("blocket.se cars, all sellers", ("blocket.se", "mobility_cars_all"),
+     [L("blocket.se", "mobility_cars", "dealer"), L("blocket.se", "mobility_cars", "private")]),
+    ("hjem.no homes", ("hjem.no", "real_estate_homes"), [L("hjem.no", "real_estate_homes", "")]),
+]
+
+
+def sheet_calibration(wb, series: dict, kpis: list[dict]):
+    ws = wb.create_sheet("Volume calibration")
+    title(ws, "Scraped new listings against reported volumes, per quarter",
+          "Scraped = mean valid day x days in the quarter, so missing days do not shrink it. The scrape counts "
+          "every ad published that day, renewals and bumps included, so the ratio sits above 1. What matters is "
+          "whether it is STABLE: then the scrape's y/y can stand in for the reported volume's. Ratio is blank "
+          "under 60% day coverage.")
+    header(ws, 4, ["series", "quarter", "scraped new listings", "valid days", "days", "reported", "scraped / reported",
+                   "ratio vs previous quarter", "reported series", "scraped series", "note"])
+    r = 5
+    for label, keys, (metric, segment), what in CALIBRATION:
+        rep = {k["period"]: float(k["value"]) * 1000 for k in kpis
+               if k["metric"] == metric and k["segment"] == segment and "Q" in k["period"]
+               and k["unit"].startswith("thousand")}
+        rows = vm.calibrate(vm.quarterly_flow(vm.combine(series, keys)), rep)
+        prev = None
+        for x in rows:
+            if x["scraped"] is None:
+                continue
+            drift = x["ratio"] / prev - 1 if x["ratio"] and prev else None
+            vals = [label, x["quarter"], x["scraped"], x["valid_days"], x["days"], x["reported"], x["ratio"],
+                    drift, segment, what, x["note"] or ("" if x["reported"] else "not reported yet")]
+            for j, v in enumerate(vals):
+                put(ws, r, 1 + j, v, NUM if j in (2, 5) else "0.00" if j == 6 else PCT if j == 7 else None)
+            prev = x["ratio"] or prev
+            r += 1
+        r += 1
+    widths(ws, 34, 13, 11)
+    for col, w in (("I", 44), ("J", 40), ("K", 30)):
+        ws.column_dimensions[col].width = w
+    ws.freeze_panes = "A5"
+
+
+def sheet_position(wb, series: dict, overlap: list[dict], private_se: list[dict]):
+    ws = wb.create_sheet("Relative position")
+    title(ws, "Relative position: share of live listings against the main competitor, monthly",
+          "Monthly mean of the daily stock, for months both sites have at least 10 clean days. Share = the site's "
+          "stock over the sum of the sites shown, not of the whole market. First site in each block is the "
+          "incumbent. Search interest per pair is on the Google Trends sheet.")
+    r = 4
+    for market, members in POSITION:
+        rows = vm.shares(series, members)
+        if not rows:
+            continue
+        labels = list(rows[0]["stock"])
+        ws.cell(row=r, column=1, value=market).font = BLOCK
+        header(ws, r + 1, ["month"] + labels + [f"{x} share" for x in labels] + [f"{labels[0]} share, chg vs first month"])
+        r += 2
+        first = rows[0]["share"][labels[0]]
+        for x in rows:
+            y, m = x["month"]
+            vals = [month_end(date(y, m, 1))] + [x["stock"][k] for k in labels] + [x["share"][k] for k in labels]
+            vals.append(x["share"][labels[0]] - first)
+            for j, v in enumerate(vals):
+                put(ws, r, 1 + j, v, None if j == 0 else NUM if j <= len(labels) else PCT)
+            r += 1
+        r += 1
+    if overlap:
+        ws.cell(row=r, column=1, value="Norway, used homes: finn.no x hjem.no listings matched by address (monthly)").font = BLOCK
+        cols = [("run_date", "run", None), ("finn_listings", "finn listings", NUM), ("hjem_listings", "hjem listings", NUM),
+                ("listings_on_both", "on both", NUM), ("hjem_on_finn_pct", "% of hjem also on finn", "0.0"),
+                ("finn_on_hjem_pct", "% of finn also on hjem", "0.0"), ("hjem_only_listings", "hjem only", NUM),
+                ("large_on_hjem_pct", "finn Large on hjem %", "0.0"), ("medium_on_hjem_pct", "finn Medium on hjem %", "0.0"),
+                ("small_on_hjem_pct", "finn Small on hjem %", "0.0")]
+        header(ws, r + 1, [c[1] for c in cols])
+        r += 2
+        for x in overlap:
+            for j, (k, _, fmt) in enumerate(cols):
+                v = x.get(k, "")
+                put(ws, r, 1 + j, d(v) if k == "run_date" else (float(v) if v not in ("", None) else None), fmt)
+            r += 1
+        r += 1
+    both = defaultdict(dict)
+    for x in private_se:
+        if x["site"] == "tradera.com+blocket.se":
+            both[x["date"]][x["metric"]] = float(x["value"])
+    if both:
+        ws.cell(row=r, column=1, value="Sweden, private cars: the same car on tradera.com and blocket.se (weekly census)").font = BLOCK
+        ms = sorted({m for v in both.values() for m in v})
+        header(ws, r + 1, ["week"] + ms)
+        r += 2
+        for day in sorted(both):
+            put(ws, r, 1, d(day))
+            for j, m in enumerate(ms):
+                put(ws, r, 2 + j, both[day].get(m), "0.0" if "pct" in m else NUM)
+            r += 1
+    widths(ws, 14, 15, 11)
+    ws.freeze_panes = "B4"
+
+
+def sheet_splice(wb, series: dict, stock: list[dict]):
+    ws = wb.create_sheet("Splice check")
+    title(ws, "Can the old tracker's history be joined to the scraper series? Overlapping months, side by side",
+          "Monthly means. Ratio = scraper / old tracker. A ratio near 1.00 that holds from month to month means the "
+          "two measure the same thing and the old history can carry y/y for the scraper series; a ratio that is "
+          "steady but not 1 can be rescaled; one that moves cannot be spliced.")
+    old = defaultdict(lambda: defaultdict(list))
+    for x in stock:
+        day = d(x["date"])
+        old[(x["site"], x["series"])][(day.year, day.month)].append(float(x["value"]))
+    header(ws, 4, ["series", "month", "old tracker", "scraper", "scraper / old", "verdict"])
+    r = 5
+    for label, okey, keys in SPLICE:
+        o = {ym: statistics.mean(v) for ym, v in old.get(okey, {}).items()}
+        rows = vm.splice(o, vm.monthly_mean(vm.combine(series, keys), min_days=5))
+        if not rows:
+            continue
+        ratios = [x["ratio"] for x in rows]
+        spread = max(ratios) - min(ratios)
+        mid = statistics.median(ratios)
+        verdict = ("too few months" if len(rows) < 3 else
+                   "splice as is" if spread <= 0.04 and abs(mid - 1) <= 0.03 else
+                   f"rescale by {mid:.2f}" if spread <= 0.04 else "do not splice: ratio moves")
+        for i, x in enumerate(rows):
+            y, m = x["month"]
+            for j, v in enumerate([label, month_end(date(y, m, 1)), x["old"], x["new"], x["ratio"],
+                                   verdict if i == 0 else None]):
+                put(ws, r, 1 + j, v, NUM if j in (2, 3) else "0.000" if j == 4 else None)
+            r += 1
+        r += 1
+    widths(ws, 50, 14, 6)
+    ws.column_dimensions["F"].width = 30
+    ws.freeze_panes = "A5"
+
+
 def sheet_external_data(wb, ext: list[dict]):
     ws = wb.create_sheet("external_data")
     cols = ["date", "country", "series", "value", "unit", "source", "source_url", "method", "fetched"]
@@ -504,8 +820,9 @@ def sheet_external_data(wb, ext: list[dict]):
 
 ORDER = ["Monthly", "QTD monthly avg", "QTD", "QoQ", "Charts Mobility", "Charts Real estate",
          "Charts Jobs", "Bilinfo weekly", "Bilinfo seasonal", "Bilinfo chart data",
-         "Google Trends",
-         "Cars market", "Homes market", "Jobs market", "Stock history",
+         "Google Trends", "Search interest",
+         "Cars market", "Homes market", "Jobs market", "Relative position", "Volume calibration", "Pre-silent volumes",
+         "Stock history", "Splice check",
          "Coverage", "Notes", "Bilinfo notes", "Config", "data", "bilinfo_data", "raw",
          "external_data"]
 
@@ -518,12 +835,17 @@ EXTRA_NOTES = [
     "Bilinfo ...      - the bilinfo.dk weekly market report workbook, as its own builder makes it.",
     "Package mix and prices are in Price_data.xlsx (build_price_data.py), with reported ARPA.",
     "Google Trends    - weekly search interest per pair and the challenger's share of the pair.",
+    "Pre-silent volumes - Vend's pre-silent newsletters (fetch_pre_silent.py): two-month ad volumes and GMV as reported, against the scrape.",
+    "Search interest  - google-traffic repo: monthly brand index per country and Vend's share of the group.",
     "Cars market      - used car sales and new registrations, NO / SE / DK: level, R3M, R12M and y/y of each.",
     "Homes market     - Eiendom Norge homes listed, sold and average days to sell: the same, plus year x month blocks with the 5-year average.",
     "Jobs market      - NAV new vacancies and FINN job positions y/y.",
+    "Relative position - share of live listings against the main competitor per market, plus the finn x hjem and tradera x blocket overlaps.",
+    "Volume calibration - scraped new listings per quarter against the volumes Vend and Hemnet report (manual/reported_kpis.csv).",
+    "Splice check     - the old tracker against the scraper series in the months both exist: whether history can be joined on.",
     "Stock history    - finn.no and blocket.se live stock back to 2014, from the old tracker (history only).",
     "external_data    - every external value with its source, and whether it was fetched (api) or typed in (seed, manual).",
-    "External series are fetched by fetch_external.py (statistics APIs and monthly press releases); a month it misses is added by hand in external/manual.csv.",
+    "External series are fetched by fetch_external.py (statistics APIs and monthly press releases); a month it misses is added by hand in manual/external.csv.",
 ]
 
 
@@ -539,7 +861,6 @@ def main():
     if not (scraper / "build_workbook.py").exists():
         sys.exit(f"vend-scraper-v2 checkout not found under {src}")
 
-    events = read_csv(ROOT / "events.csv")
     ext = read_csv(ROOT / "facts" / "external.csv")
     stock = read_csv(ROOT / "external" / "seed" / "stock_history.csv")
 
@@ -553,11 +874,21 @@ def main():
             copy_sheet(bwb[old], wb, new)
 
     sheet_trends(wb, read_csv(scraper / "data" / "google_trends.csv"))
+    monthly_trends = src / "google-traffic" / "data" / "google_trends_monthly.csv"
+    sheet_search_interest(wb, read_csv(monthly_trends) if monthly_trends.exists() else [])
     sm = series_map(ext)
     sheet_cars_market(wb, sm)
     sheet_homes_market(wb, sm)
     sheet_jobs_market(wb, sm)
+    listings = read_csv(ROOT / "facts" / "listings.csv")
+    series = vm.daily_series(listings)
+    overlap_path = src / "finn-bolig-packages" / "data" / "hjem_overlap_history.csv"
+    sheet_position(wb, series, read_csv(overlap_path) if overlap_path.exists() else [], listings)
+    sheet_calibration(wb, series, read_csv(ROOT / "manual" / "reported_kpis.csv"))
+    ps_path = ROOT / "facts" / "pre_silent.csv"
+    sheet_pre_silent(wb, read_csv(ps_path) if ps_path.exists() else [], series)
     sheet_stock_history(wb, stock)
+    sheet_splice(wb, series, stock)
     sheet_external_data(wb, ext)
 
     notes = wb["Notes"]

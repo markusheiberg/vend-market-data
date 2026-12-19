@@ -27,7 +27,7 @@ Inputs (defaults relative to the repo root):
   facts/listings_weekly.csv            our weekly series (Monday weeks)
   --trends  google_trends CSV          vend-scraper-v2 data/google_trends.csv
                                        (latest snapshot per comparison)
-  --kpis    reported KPI CSV           reference/reported_kpis.csv (from filings)
+  --kpis    reported KPI CSV           manual/reported_kpis.csv (from filings)
 
 Google Trends weeks start on Sunday; they are shifted +1 day to the Monday so
 they line up with our weeks. Each pair is one Trends compare request, so its two
@@ -265,7 +265,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--weekly", default=ROOT / "facts" / "listings_weekly.csv")
     ap.add_argument("--trends", default=ROOT.parent / "vend-scraper-v2" / "data" / "google_trends.csv")
-    ap.add_argument("--kpis", default=ROOT / "reference" / "reported_kpis.csv")
+    ap.add_argument("--kpis", default=ROOT / "manual" / "reported_kpis.csv")
     ap.add_argument("--out", default=ROOT / "analysis" / "marketplace_comparison.csv")
     a = ap.parse_args()
 

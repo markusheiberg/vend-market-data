@@ -116,5 +116,62 @@ class TierTest(unittest.TestCase):
         self.assertEqual(pm.quarter_end("2026Q4"), date(2026, 12, 31))
 
 
+class NewInputsTest(unittest.TestCase):
+    TIERS = [("0-30", {"B": 100.0, "P": 200.0}), ("31-100", {"B": 80.0, "P": 160.0}),
+             ("101+", {"B": 50.0, "P": 100.0})]
+
+    def test_price_at_volume(self):
+        m = pm.price_at_volume(self.TIERS, 52, True)
+        self.assertAlmostEqual(m["B"], (30 * 100 + 22 * 80) / 52)
+        self.assertAlmostEqual(pm.price_at_volume(self.TIERS, 200, True)["P"],
+                               (30 * 200 + 70 * 160 + 100 * 100) / 200)
+        self.assertEqual(pm.price_at_volume(self.TIERS, 52, False)["B"], 80.0)     # read off, not walked
+        self.assertEqual(pm.price_at_volume(self.TIERS, 5000, False)["B"], 50.0)
+        self.assertEqual(pm.tier_of(self.TIERS, 52), "31-100")
+        self.assertEqual(pm.price_at_volume([], 52, True), {})
+
+    def test_dealer_arpa(self):
+        hist = [{"package": "basis", "annual_listings": "52", "runs_in_window": "40", "dealers": "10"},
+                {"package": "premium", "annual_listings": "208", "dealers": "1"},
+                {"package": "unknown", "annual_listings": "468", "dealers": "9"}]      # not on the price list
+        got = pm.dealer_arpa(hist, self.TIERS, {"basis": "B", "premium": "P"}, True)
+        small = (30 * 100 + 22 * 80) / 52                       # 52 ads a year
+        big = (30 * 200 + 70 * 160 + 108 * 100) / 208           # 208 a year
+        self.assertAlmostEqual(got["arpa"], (520 * small + 208 * big) / 728)
+        self.assertEqual((got["ads"], got["dealers"]), (728, 11))
+        self.assertEqual(got["weeks"], 40)
+        self.assertAlmostEqual(got["tier_share"]["101+"], 208 / 728)
+        self.assertIsNone(pm.dealer_arpa([], self.TIERS, {"basis": "B"}, True))
+
+    def test_homes_new_quarters_pools_and_skips_unusable(self):
+        runs = [{"run_date": date(2026, 10, 4), "total": 300, "arpa": 5000.0, "n": {"large": 200, "medium": 90, "small": 10}},
+                {"run_date": date(2026, 10, 11), "total": 100, "arpa": 6000.0, "n": {"large": 80, "medium": 20, "small": 0}},
+                {"run_date": date(2026, 10, 18), "total": 999, "arpa": 1.0, "n": {"large": 999, "medium": 0, "small": 0}}]
+        q = pm.homes_new_quarters(runs, {date(2026, 10, 18)})["2026Q4"]
+        self.assertAlmostEqual(q["arpa"], (300 * 5000 + 100 * 6000) / 400)
+        self.assertEqual((q["runs"], q["listings"]), (2, 400))
+        self.assertAlmostEqual(q["share"]["large"], 0.7)
+
+    def test_job_mix_and_arpa(self):
+        facets = [{"run_date": "2026-12-19", "facet": "extent", "label": "Heltid", "listings": "800"},
+                  {"run_date": "2026-12-19", "facet": "extent", "label": "Deltid", "listings": "200"},
+                  {"run_date": "2026-12-19", "facet": "occupation", "label": "Sykepleier", "listings": "300"},
+                  {"run_date": "2026-12-19", "facet": "occupation", "label": "Ingeniør", "listings": "100"},
+                  {"run_date": "2026-12-19", "facet": "occupation", "label": "Ledelse", "listings": "100"},
+                  {"run_date": "2026-12-19", "facet": "industry", "label": "IT", "listings": "5"},
+                  {"run_date": "2026-12-20", "facet": "occupation", "label": "Ledelse", "listings": "100"}]
+        mix = pm.job_mix(facets)
+        self.assertEqual(len(mix), 1)                            # a day without the extent pair is left out
+        self.assertAlmostEqual(mix[0]["full_share"], 0.8)
+        prices = {("full", "K2"): 100.0, ("part", "K2"): 50.0, ("full", "K4"): 200.0, ("part", "K4"): 100.0}
+        a = pm.job_arpa(0.8, mix[0]["occupation"], {"Sykepleier": "K2", "Ingeniør": "K4"}, prices)
+        self.assertAlmostEqual(a["low"], 90.0)
+        self.assertAlmostEqual(a["high"], 180.0)
+        self.assertAlmostEqual(a["arpa"], (300 * 90 + 100 * 180) / 400)
+        self.assertAlmostEqual(a["coverage"], 0.8)
+        self.assertIsNone(pm.job_arpa(0.8, {}, {}, {("full", "K2"): 1.0}))          # no part-time price
+        self.assertIsNone(pm.job_arpa(0.8, {"x": 1}, {}, prices)["arpa"])           # nothing mapped
+
+
 if __name__ == "__main__":
     unittest.main()

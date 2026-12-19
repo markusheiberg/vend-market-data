@@ -215,24 +215,6 @@ def bilinfo(src: Path) -> list[dict]:
             out.append(row(*args, "implied_cars_added", round(S[w][0] - S[prev][0] + sold),
                            "cars_per_week", flows, flag=f))
     return out
-    first, last = max(min(stock), min(days)), min(max(stock), max(days))
-    S = interpolate_weekly(stock, first, last)
-    D = interpolate_weekly(days, first, last)
-    flag = lambda *xs: "interpolated" if any(x[1] for x in xs) else ""
-    for w in sorted(S):
-        args = (w.isoformat(), "weekly", "bilinfo.dk", "mobility_cars", "")
-        out.append(row(*args, "supply_cars", round(S[w][0]), "listings", src_tag, flag=flag(S[w])))
-        out.append(row(*args, "avg_days_to_sell", round(D[w][0], 1), "days", src_tag, flag=flag(D[w])))
-        sold = S[w][0] * 7 / D[w][0]
-        out.append(row(*args, "implied_cars_sold", round(sold), "cars_per_week",
-                       "vend-market-data: supply_cars x 7 / avg_days_to_sell", flag=flag(S[w], D[w])))
-        nxt = w + timedelta(days=7)
-        if nxt in S:
-            out.append(row(*args, "implied_cars_added", round(S[nxt][0] - S[w][0] + sold),
-                           "cars_per_week",
-                           "vend-market-data: next week's supply_cars - supply_cars + implied_cars_sold",
-                           flag=flag(S[w], S[nxt], D[w])))
-    return out
 
 
 def leboncoin(src: Path) -> list[dict]:
@@ -533,7 +515,7 @@ def build_digest(listings, price_changes, articles, events, as_of: date, now: da
     since30 = (as_of - timedelta(days=30)).isoformat()
     out = ["# Vend market digest", "",
            f"Generated {now:%Y-%m-%d %H:%M} UTC. Data up to **{as_of}**.",
-           "Read `CATALOG.md` for what each series means and `events.csv` before trusting a jump.", ""]
+           "Read `CATALOG.md` for what each series means and `manual/events.csv` before trusting a jump.", ""]
 
     if missing:
         out += ["## ⚠️ Missing inputs", "", *[f"- `{m}`" for m in missing], ""]
@@ -575,7 +557,7 @@ def build_digest(listings, price_changes, articles, events, as_of: date, now: da
             out.append(f"| {c['observed_date']} | {c['site']} | {what} | {c['field']} | "
                        f"{c['old_value']} | {c['new_value']} | {c['change_pct']}% |")
     else:
-        out.append("None (excluding glitches listed in `events.csv`).")
+        out.append("None (excluding glitches listed in `manual/events.csv`).")
     out.append("")
 
     arts = [a for a in articles if a["seen_date"] >= since30 and a["price_related"] == "1"]
@@ -596,7 +578,7 @@ def build_digest(listings, price_changes, articles, events, as_of: date, now: da
 def build(src: Path, out: Path, now: Optional[datetime] = None) -> None:
     now = now or datetime.now(timezone.utc)
     missing.clear()
-    events = load_events(out / "events.csv")
+    events = load_events(out / "manual" / "events.csv")
 
     # A source whose input is missing keeps its rows from the previous build, so a
     # broken upstream export shows up as a warning and stale data, never as data

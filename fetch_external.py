@@ -10,7 +10,7 @@ date/country/series):
   seed    external/seed/monthly_history.csv   history typed in by hand over the
                                               years, extracted once from the
                                               analyst's tracker workbook
-  manual  external/manual.csv                 series with no open source; add a
+  manual  manual/external.csv                 series with no open source; add a
                                               row a month by hand
   api     the fetchers below                  official open sources
 
@@ -48,7 +48,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "facts" / "external.csv"
 SEED = ROOT / "external" / "seed" / "monthly_history.csv"
-MANUAL = ROOT / "external" / "manual.csv"
+MANUAL = ROOT / "manual" / "external.csv"
 
 COLS = ["date", "country", "series", "value", "unit", "source", "source_url",
         "method", "fetched"]

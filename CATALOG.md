@@ -2,12 +2,12 @@
 
 This repo is the one place to read everything the Vend scrapers collect. It is
 rebuilt every morning from four source repos and contains no scraping code of its
-own. **Read `digest/latest.md` first, then `events.csv` before trusting any jump.**
+own. **Read `digest/latest.md` first, then `manual/events.csv` before trusting any jump.**
 
 | file | grain | what |
 |---|---|---|
 | `digest/latest.md` | snapshot | what moved, what broke, price changes and news, last 30 days |
-| `events.csv` | one row per known event | outages, glitches, methodology breaks, fixed bugs. Hand-maintained |
+| `manual/events.csv` | one row per known event | outages, glitches, methodology breaks, fixed bugs. Hand-maintained |
 | `facts/listings.csv` | one row per series × date × metric | every count series, in one long table |
 | `facts/listings_weekly.csv` | one row per series × ISO week × metric | the same at a weekly grain, ~40k tokens: **the file a Claude project holds**. Daily series = mean of clean days (stock needs 2, new listings 4, as the BigQuery `weekly_avg` view); weekly series pass through; dates are Mondays; `valid_days` says how many days fed the mean. `quality_flag` as in `listings.csv`: blank on every daily mean (built from clean days only), kept on weekly series, so `exclude:E##` glitch weeks and `interpolated` bilinfo weeks are marked here too |
 | `facts/prices.csv` | one row per price-row state | price lists over time: `new`, `changed`, `removed` |
@@ -15,6 +15,9 @@ own. **Read `digest/latest.md` first, then `events.csv` before trusting any jump
 | `facts/private_cars_se.csv` | one row per weekly census × site × metric × band | Tradera vs Blocket private cars: price and days-since-published distributions, full history |
 | `facts/news.csv` | one row per article | B2B blog posts from finn and blocket |
 | `facts/external.csv` | one row per series × country × month | official market statistics: new car registrations and used car sales (NO, SE, DK), homes listed and sold (NO), NAV new vacancies. Written by `fetch_external.py`, not `build.py`; see below |
+| `facts/pre_silent.csv` | one row per quarter × vertical × metric × segment | Vend's pre-silent newsletters: new approved ads (thousands) and recommerce GMV for the first two months of each quarter, with reported y/y, footnote, publish date and link. Written by `fetch_pre_silent.py`. From Q2 2025 |
+| `manual/` | hand-kept | `events.csv`, `reported_kpis.csv` (reported ARPA and volumes), `external.csv`, `announced.csv`, `health_ack.csv`. The only files typed in by hand |
+| `health_check.py` | weekly | lists every series that has stopped arriving; `.github/workflows/health.yml` runs it on Mondays and opens a GitHub issue when anything is listed |
 | `reference/price_list_latest.csv` | one row per price | every tracked price list today |
 | `reference/finn_homes_package_prices.csv` | year × zone × package × band | what finn charges for a home listing (typed in, validated) |
 | `reference/finn_homes_geo_zone_latest.csv` | zone × price band | latest finn used-home listings by geo zone and price band |
@@ -105,11 +108,11 @@ Columns: `date` (month end), `country`, `series`, `value`, `unit`, `source`,
 | `used_car_sales` | NO | OFV statistics page and monthly used-car article (Eierskifter) | api, press release |
 | `used_car_sales` | SE | Vroom "Bilmarknaden" release on Mynewsdesk (dealer sales, cars under 10 years) | api, press release |
 | `homes_listed`, `homes_sold` | NO | Eiendom Norge's monthly release on NTB Kommunikasjon | api, press release |
-| `homes_days_to_sell` | NO | the same release: national average days to sell a home. From 2024-12; the months before the fetcher existed are in `external/manual.csv`, read from the archived releases | api, press release, manual |
+| `homes_days_to_sell` | NO | the same release: national average days to sell a home. From 2024-12; the months before the fetcher existed are in `manual/external.csv`, read from the archived releases | api, press release, manual |
 | `finn_job_positions_yoy` | NO | FINN jobs monthly release on NTB Kommunikasjon (fraction, not %) | api, press release |
 
 `method` says where a value came from: `seed` (the old Excel tracker, in
-`external/seed/monthly_history.csv`), `manual` (`external/manual.csv`) or `api`.
+`external/seed/monthly_history.csv`), `manual` (`manual/external.csv`) or `api`.
 Later wins: seed, then the file as it stands, then manual, then api. So an API
 value replaces the tracker's, and official revisions flow in.
 
@@ -117,7 +120,7 @@ value replaces the tracker's, and official revisions flow in.
 release. Each parser looks for the exact sentence the publisher has used and
 fails loudly when it is missing, so a reworded release shows as a warning and a
 `STALE` flag, never as a wrong number. Then add the month by hand in
-`external/manual.csv` and fix the pattern. Each run reads only the newest
+`manual/external.csv` and fix the pattern. Each run reads only the newest
 release, so a month is picked up when the job runs within a month or so of
 publication (OFV about 100 days, Vroom about seven months).
 
@@ -141,7 +144,11 @@ old. That is the reminder to type in a manual month.
 to the `workbook-latest` release each morning. It runs vend-scraper-v2's two
 workbook builders, uses the daily workbook as the base and adds the bilinfo
 sheets, `Google Trends`, `Cars market`, `Homes market`, `Jobs market`,
-`Stock history` and `external_data`. Volumes only.
+`Relative position` (share of live listings against the main competitor per
+market, plus the finn x hjem and tradera x blocket overlaps), `Volume calibration`
+(scraped new listings per quarter against reported volumes), `Stock history`,
+`Splice check` (old tracker against scraper in the months both exist) and
+`external_data`. Volumes only. The arithmetic is in `volume_model.py`.
 
 ## `Price_data.xlsx`
 
@@ -150,9 +157,9 @@ mix and ARPA, kept apart from the volumes:
 
 | sheet | from |
 |---|---|
-| `Estimated ARPA` | `price_model.py`: published list price at the measured package mix, against reported ARPA. The gap is upsell net of discounts. Homes are priced cell by cell (zone x price band x package); cars are shown per dealer volume tier; jobs and Denmark have no mix, only the list range. Second block: blended list price growth into next year from the announced lists, weighted by the latest mix; an increase announced only outside the price pages is typed into `announced_manual.csv` |
+| `Estimated ARPA` | `price_model.py`: published list price at the measured package mix, against reported ARPA. The gap is upsell net of discounts. Homes are priced cell by cell (zone x price band x package); cars are shown per dealer volume tier; jobs and Denmark have no mix, only the list range. Second block: blended list price growth into next year from the announced lists, weighted by the latest mix; an increase announced only outside the price pages is typed into `manual/announced.csv` |
 | `Homes mix by geo` | finn-bolig-packages `geo_zone_history.csv`: the zone x price band x package grid per weekly run, with list prices |
-| `Reported ARPA` | `reference/reported_kpis.csv`: ARPA / ARPL per quarter, value and y/y |
+| `Reported ARPA` | `manual/reported_kpis.csv`: ARPA / ARPL per quarter, value and y/y |
 | `Announced prices` | next year's price list against the current one, row by row with % |
 | `Price changes` | `facts/price_changes.csv` |
 | `Price list` | `reference/price_list_latest.csv` |
@@ -162,7 +169,7 @@ mix and ARPA, kept apart from the volumes:
 | `Homes new listings` | finn-bolig-packages `package_mix_new.csv` (new each week) |
 | `Price news` | `facts/news.csv`, price-flagged rows |
 
-## `events.csv`
+## `manual/events.csv`
 
 | column | meaning |
 |---|---|
