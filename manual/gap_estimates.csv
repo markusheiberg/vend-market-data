@@ -1,0 +1,4 @@
+event_id,site,vertical,segment,date_from,date_to,anchor,note
+E21,finn.no,real_estate_homes,,2026-11-02,2026-11-16,NO:homes_listed,New listings anchored on Eiendom Norge homes listed for the month; stock interpolated.
+E21,finn.no,real_estate_homes_new,,2026-11-02,2026-11-16,,No outside series for new builds: new listings by weekday from the days around the gap; stock interpolated.
+E21,finn.no,real_estate_other,,2026-11-02,2026-11-16,,"No outside series for leisure, plots, abroad and rentals: new listings by weekday from the days around the gap; stock interpolated."
