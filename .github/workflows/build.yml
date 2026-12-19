@@ -21,6 +21,7 @@ on:
     paths:
       - "build.py"
       - "fetch_external.py"
+      - "fetch_pre_silent.py"
       - "build_market_data.py"
       - "build_price_data.py"
       - "price_model.py"
@@ -75,6 +76,14 @@ jobs:
       - name: Fetch external statistics
         continue-on-error: true
         run: python fetch_external.py
+
+      # Vend's pre-silent newsletters: the list page, plus a letter (and its PDF)
+      # only when a new one is out. Rows already stored are kept if this fails.
+      - name: Fetch pre-silent newsletters
+        continue-on-error: true
+        run: |
+          pip install --quiet pypdf
+          python fetch_pre_silent.py
 
       - name: Build
         run: |

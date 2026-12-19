@@ -25,6 +25,13 @@ commits `facts/`, `reference/` and `digest/`. Read `CATALOG.md` for the schema.
   parser must fail when its sentence is missing, never guess. Do not read
   eiendomnorge.no itself: its terms and robots.txt say no. `external/seed/` is the old Excel
   tracker's history; do not edit it.
+- **`fetch_pre_silent.py` is the other script that goes to the network**: Vend's
+  own release list on vend.com (robots.txt allows everything) and, for a letter not
+  yet stored, its page or its PDF on NTB Kommunikasjon, into `facts/pre_silent.csv`.
+  One list request a night; a letter is read once. The numbers are the first two
+  months of a quarter as Vend reported them, kept for reference. The parser raises
+  when the overview heading or a section is missing. Definitions change between
+  letters; the `note` column carries each figure's footnote.
 - `build_market_data.py` builds `Market_data.xlsx`, the analyst workbook, by
   running vend-scraper-v2's workbook builders and adding sheets. A layout change
   to the scraper sheets belongs in vend-scraper-v2, not here. It holds volumes only.

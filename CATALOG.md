@@ -15,6 +15,7 @@ own. **Read `digest/latest.md` first, then `manual/events.csv` before trusting a
 | `facts/private_cars_se.csv` | one row per weekly census × site × metric × band | Tradera vs Blocket private cars: price and days-since-published distributions, full history |
 | `facts/news.csv` | one row per article | B2B blog posts from finn and blocket |
 | `facts/external.csv` | one row per series × country × month | official market statistics: new car registrations and used car sales (NO, SE, DK), homes listed and sold (NO), NAV new vacancies. Written by `fetch_external.py`, not `build.py`; see below |
+| `facts/pre_silent.csv` | one row per quarter × vertical × metric × segment | Vend's pre-silent newsletters: new approved ads (thousands) and recommerce GMV for the first two months of each quarter, with reported y/y, footnote, publish date and link. Written by `fetch_pre_silent.py`. From Q2 2025 |
 | `manual/` | hand-kept | `events.csv`, `reported_kpis.csv` (reported ARPA and volumes), `external.csv`, `announced.csv`, `health_ack.csv`. The only files typed in by hand |
 | `health_check.py` | weekly | lists every series that has stopped arriving; `.github/workflows/health.yml` runs it on Mondays and opens a GitHub issue when anything is listed |
 | `reference/price_list_latest.csv` | one row per price | every tracked price list today |

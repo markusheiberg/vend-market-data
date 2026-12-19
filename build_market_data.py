@@ -559,6 +559,94 @@ CALIBRATION = [
      ("published_listings", "Published listings during the quarter"), "for-sale; the scraped series ends 2026-10-25"),
 ]
 
+# pre-silent letter series (vertical, segment) -> the scraped new listings it is read against
+PRE_SILENT = [
+    (("Mobility", "Norway Professional"), CALIBRATION[0][1]),
+    (("Mobility", "Norway Private"), CALIBRATION[1][1]),
+    (("Mobility", "Sweden Professional"), CALIBRATION[2][1]),
+    (("Mobility", "Sweden Private"), CALIBRATION[3][1]),
+    (("Real Estate", "Norway Residential for sale"), CALIBRATION[4][1]),
+    (("Real Estate", "Norway Total"), CALIBRATION[5][1]),
+    (("Jobs", "Norway Total"), [K("finn.no", "jobs_listings", "")]),
+]
+
+
+def sheet_pre_silent(wb, rows: list[dict], series: dict):
+    ws = wb.create_sheet("Pre-silent volumes")
+    title(ws, "Vend's pre-silent newsletters: the first two months of each quarter, combined",
+          "As reported about two weeks before quarter end (facts/pre_silent.csv, read from vend.com). Ads in "
+          "thousands, GMV in millions of the local currency, y/y in %. Definitions change between letters: "
+          "the note column of the data rows below carries each figure's footnote.")
+    if not rows:
+        ws["A4"] = "No data yet: fetch_pre_silent.py has not run."
+        return
+    periods = sorted({(x["period_start"], x["period_end"], x["quarter"]) for x in rows})
+    by = {(x["vertical"], x["metric"], x["segment"], x["quarter"]): x for x in rows}
+    keys = list(dict.fromkeys((x["vertical"], x["metric"], x["segment"], x["unit"])
+                              for x in sorted(rows, key=lambda x: x["period_end"], reverse=True)))
+    order = ["Mobility", "Real Estate", "Jobs", "Recommerce"]
+    keys.sort(key=lambda k: order.index(k[0]) if k[0] in order else 9)
+    ws.cell(row=3, column=5, value="Reported").font = BLOCK
+    ws.cell(row=3, column=5 + len(periods), value="y/y %").font = BLOCK
+    label = lambda p: f"{d(p[0]):%b}-{d(p[1]):%b %Y}"
+    header(ws, 4, ["vertical", "metric", "segment", "unit", *[label(p) for p in periods],
+                   *[label(p) for p in periods]])
+    r = 5
+    for k in keys:
+        vals = [*k]
+        for field in ("value", "yoy_pct"):
+            vals += [float(by[(*k[:3], p[2])][field]) if (*k[:3], p[2]) in by and by[(*k[:3], p[2])][field] != ""
+                     else None for p in periods]
+        for j, v in enumerate(vals):
+            put(ws, r, 1 + j, v, "0.0" if j >= 4 + len(periods) else NUM if j >= 4 else None)
+        r += 1
+    r += 2
+    ws.cell(row=r, column=1, value="Scraped new listings over the same two months").font = BLOCK
+    ws.cell(row=r + 1, column=1, value="Scraped = mean valid day x days in the period; it counts renewals and bumps, "
+            "so the ratio sits above 1. A stable ratio from letter to letter means the scrape tracks the reported "
+            "volume. Blank under 60% day coverage. Compare with the quarterly ratios on Volume calibration.").font = SUB
+    r += 2
+    header(ws, r, ["vertical", "segment", "period", "reported", "reported y/y %", "scraped", "valid days", "days",
+                   "scraped / reported", "ratio vs previous letter"])
+    r += 1
+    for (vertical, segment), skeys in PRE_SILENT:
+        s, prev = vm.combine(series, skeys), None
+        for p in periods:
+            x = by.get((vertical, "New approved ads", segment, p[2]))
+            if not x:
+                continue
+            tot, n, days = vm.period_flow(s, d(p[0]), d(p[1]))
+            if tot is None:
+                continue
+            rep = float(x["value"]) * 1000
+            ratio = tot / rep if n / days >= 0.6 and rep else None
+            vals = [vertical, segment, label(p), rep, float(x["yoy_pct"]) if x["yoy_pct"] != "" else None,
+                    tot, n, days, ratio, ratio / prev - 1 if ratio and prev else None]
+            for j, v in enumerate(vals):
+                put(ws, r, 1 + j, v, NUM if j in (3, 5) else "0.0" if j == 4 else "0.00" if j == 8
+                    else PCT if j == 9 else None)
+            prev = ratio or prev
+            r += 1
+        r += 1
+    r += 1
+    ws.cell(row=r, column=1, value="All rows as stored").font = BLOCK
+    cols = ["quarter", "period_start", "period_end", "vertical", "metric", "segment", "value", "unit", "yoy_pct",
+            "note", "published", "source_url"]
+    header(ws, r + 1, cols)
+    for i, x in enumerate(rows):
+        for j, c in enumerate(cols):
+            v = x[c]
+            if c in ("value", "yoy_pct"):
+                v = float(v) if v != "" else None
+            elif c in ("period_start", "period_end", "published"):
+                v = d(v) if v else None
+            put(ws, r + 2 + i, 1 + j, v)
+    widths(ws, 14, 13, 4 + 2 * len(periods))
+    ws.column_dimensions["B"].width = 26
+    ws.column_dimensions["C"].width = 30
+    ws.freeze_panes = "E5"
+
+
 L = lambda site, vertical, segment: (site, vertical, segment, "listings")
 # market, Vend's (or the incumbent's) site first
 POSITION = [
@@ -733,7 +821,7 @@ def sheet_external_data(wb, ext: list[dict]):
 ORDER = ["Monthly", "QTD monthly avg", "QTD", "QoQ", "Charts Mobility", "Charts Real estate",
          "Charts Jobs", "Bilinfo weekly", "Bilinfo seasonal", "Bilinfo chart data",
          "Google Trends", "Search interest",
-         "Cars market", "Homes market", "Jobs market", "Relative position", "Volume calibration",
+         "Cars market", "Homes market", "Jobs market", "Relative position", "Volume calibration", "Pre-silent volumes",
          "Stock history", "Splice check",
          "Coverage", "Notes", "Bilinfo notes", "Config", "data", "bilinfo_data", "raw",
          "external_data"]
@@ -747,6 +835,7 @@ EXTRA_NOTES = [
     "Bilinfo ...      - the bilinfo.dk weekly market report workbook, as its own builder makes it.",
     "Package mix and prices are in Price_data.xlsx (build_price_data.py), with reported ARPA.",
     "Google Trends    - weekly search interest per pair and the challenger's share of the pair.",
+    "Pre-silent volumes - Vend's pre-silent newsletters (fetch_pre_silent.py): two-month ad volumes and GMV as reported, against the scrape.",
     "Search interest  - google-traffic repo: monthly brand index per country and Vend's share of the group.",
     "Cars market      - used car sales and new registrations, NO / SE / DK: level, R3M, R12M and y/y of each.",
     "Homes market     - Eiendom Norge homes listed, sold and average days to sell: the same, plus year x month blocks with the 5-year average.",
@@ -796,6 +885,8 @@ def main():
     overlap_path = src / "finn-bolig-packages" / "data" / "hjem_overlap_history.csv"
     sheet_position(wb, series, read_csv(overlap_path) if overlap_path.exists() else [], listings)
     sheet_calibration(wb, series, read_csv(ROOT / "manual" / "reported_kpis.csv"))
+    ps_path = ROOT / "facts" / "pre_silent.csv"
+    sheet_pre_silent(wb, read_csv(ps_path) if ps_path.exists() else [], series)
     sheet_stock_history(wb, stock)
     sheet_splice(wb, series, stock)
     sheet_external_data(wb, ext)

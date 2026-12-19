@@ -50,6 +50,15 @@ def quarterly_flow(s: dict) -> dict:
     return {q: (statistics.mean(v) * quarter_days(q), len(v), quarter_days(q)) for q, v in by.items()}
 
 
+def period_flow(s: dict, first: date, last: date):
+    """A daily flow over [first, last] as a total: the mean valid day times the
+    days in the period. Returns (total, valid days, days), total None when no
+    day in the period was scraped."""
+    days = last.toordinal() - first.toordinal() + 1
+    vals = [v for d, v in s.items() if first <= d <= last]
+    return (statistics.mean(vals) * days if vals else None, len(vals), days)
+
+
 def monthly_mean(s: dict, min_days: int = 10) -> dict:
     """{(year, month): mean}, for months with at least `min_days` valid days."""
     by = defaultdict(list)
