@@ -1,0 +1,91 @@
+date,grain,country,site,vertical,segment,package,metric,value,unit,is_sample,quality_flag,source
+2026-11-02,daily,NO,finn.no,real_estate_homes,,,listings,21952,listings,0,estimate:E21,gap_estimates.py: straight line between the clean days either side
+2026-11-03,daily,NO,finn.no,real_estate_homes,,,listings,21904,listings,0,estimate:E21,gap_estimates.py: straight line between the clean days either side
+2026-11-04,daily,NO,finn.no,real_estate_homes,,,listings,21855,listings,0,estimate:E21,gap_estimates.py: straight line between the clean days either side
+2026-11-05,daily,NO,finn.no,real_estate_homes,,,listings,21807,listings,0,estimate:E21,gap_estimates.py: straight line between the clean days either side
+2026-11-06,daily,NO,finn.no,real_estate_homes,,,listings,21759,listings,0,estimate:E21,gap_estimates.py: straight line between the clean days either side
+2026-11-07,daily,NO,finn.no,real_estate_homes,,,listings,21711,listings,0,estimate:E21,gap_estimates.py: straight line between the clean days either side
+2026-11-08,daily,NO,finn.no,real_estate_homes,,,listings,21663,listings,0,estimate:E21,gap_estimates.py: straight line between the clean days either side
+2026-11-09,daily,NO,finn.no,real_estate_homes,,,listings,21614,listings,0,estimate:E21,gap_estimates.py: straight line between the clean days either side
+2026-11-10,daily,NO,finn.no,real_estate_homes,,,listings,21566,listings,0,estimate:E21,gap_estimates.py: straight line between the clean days either side
+2026-11-11,daily,NO,finn.no,real_estate_homes,,,listings,21518,listings,0,estimate:E21,gap_estimates.py: straight line between the clean days either side
+2026-11-12,daily,NO,finn.no,real_estate_homes,,,listings,21470,listings,0,estimate:E21,gap_estimates.py: straight line between the clean days either side
+2026-11-13,daily,NO,finn.no,real_estate_homes,,,listings,21422,listings,0,estimate:E21,gap_estimates.py: straight line between the clean days either side
+2026-11-14,daily,NO,finn.no,real_estate_homes,,,listings,21374,listings,0,estimate:E21,gap_estimates.py: straight line between the clean days either side
+2026-11-15,daily,NO,finn.no,real_estate_homes,,,listings,21325,listings,0,estimate:E21,gap_estimates.py: straight line between the clean days either side
+2026-11-16,daily,NO,finn.no,real_estate_homes,,,listings,21277,listings,0,estimate:E21,gap_estimates.py: straight line between the clean days either side
+2026-11-02,daily,NO,finn.no,real_estate_homes,,,new_listings,462,listings,0,estimate:E21,"gap_estimates.py: month total anchored on NO:homes_listed x the scraped/anchor ratio of the 3 full months before, spread by weekday"
+2026-11-03,daily,NO,finn.no,real_estate_homes,,,new_listings,473,listings,0,estimate:E21,"gap_estimates.py: month total anchored on NO:homes_listed x the scraped/anchor ratio of the 3 full months before, spread by weekday"
+2026-11-04,daily,NO,finn.no,real_estate_homes,,,new_listings,406,listings,0,estimate:E21,"gap_estimates.py: month total anchored on NO:homes_listed x the scraped/anchor ratio of the 3 full months before, spread by weekday"
+2026-11-05,daily,NO,finn.no,real_estate_homes,,,new_listings,373,listings,0,estimate:E21,"gap_estimates.py: month total anchored on NO:homes_listed x the scraped/anchor ratio of the 3 full months before, spread by weekday"
+2026-11-06,daily,NO,finn.no,real_estate_homes,,,new_listings,725,listings,0,estimate:E21,"gap_estimates.py: month total anchored on NO:homes_listed x the scraped/anchor ratio of the 3 full months before, spread by weekday"
+2026-11-07,daily,NO,finn.no,real_estate_homes,,,new_listings,269,listings,0,estimate:E21,"gap_estimates.py: month total anchored on NO:homes_listed x the scraped/anchor ratio of the 3 full months before, spread by weekday"
+2026-11-08,daily,NO,finn.no,real_estate_homes,,,new_listings,194,listings,0,estimate:E21,"gap_estimates.py: month total anchored on NO:homes_listed x the scraped/anchor ratio of the 3 full months before, spread by weekday"
+2026-11-09,daily,NO,finn.no,real_estate_homes,,,new_listings,462,listings,0,estimate:E21,"gap_estimates.py: month total anchored on NO:homes_listed x the scraped/anchor ratio of the 3 full months before, spread by weekday"
+2026-11-10,daily,NO,finn.no,real_estate_homes,,,new_listings,473,listings,0,estimate:E21,"gap_estimates.py: month total anchored on NO:homes_listed x the scraped/anchor ratio of the 3 full months before, spread by weekday"
+2026-11-11,daily,NO,finn.no,real_estate_homes,,,new_listings,406,listings,0,estimate:E21,"gap_estimates.py: month total anchored on NO:homes_listed x the scraped/anchor ratio of the 3 full months before, spread by weekday"
+2026-11-12,daily,NO,finn.no,real_estate_homes,,,new_listings,373,listings,0,estimate:E21,"gap_estimates.py: month total anchored on NO:homes_listed x the scraped/anchor ratio of the 3 full months before, spread by weekday"
+2026-11-13,daily,NO,finn.no,real_estate_homes,,,new_listings,725,listings,0,estimate:E21,"gap_estimates.py: month total anchored on NO:homes_listed x the scraped/anchor ratio of the 3 full months before, spread by weekday"
+2026-11-14,daily,NO,finn.no,real_estate_homes,,,new_listings,269,listings,0,estimate:E21,"gap_estimates.py: month total anchored on NO:homes_listed x the scraped/anchor ratio of the 3 full months before, spread by weekday"
+2026-11-15,daily,NO,finn.no,real_estate_homes,,,new_listings,194,listings,0,estimate:E21,"gap_estimates.py: month total anchored on NO:homes_listed x the scraped/anchor ratio of the 3 full months before, spread by weekday"
+2026-11-16,daily,NO,finn.no,real_estate_homes,,,new_listings,462,listings,0,estimate:E21,"gap_estimates.py: month total anchored on NO:homes_listed x the scraped/anchor ratio of the 3 full months before, spread by weekday"
+2026-11-02,daily,NO,finn.no,real_estate_homes_new,,,listings,17325,listings,0,estimate:E21,gap_estimates.py: straight line between the clean days either side
+2026-11-03,daily,NO,finn.no,real_estate_homes_new,,,listings,17319,listings,0,estimate:E21,gap_estimates.py: straight line between the clean days either side
+2026-11-04,daily,NO,finn.no,real_estate_homes_new,,,listings,17312,listings,0,estimate:E21,gap_estimates.py: straight line between the clean days either side
+2026-11-05,daily,NO,finn.no,real_estate_homes_new,,,listings,17306,listings,0,estimate:E21,gap_estimates.py: straight line between the clean days either side
+2026-11-06,daily,NO,finn.no,real_estate_homes_new,,,listings,17299,listings,0,estimate:E21,gap_estimates.py: straight line between the clean days either side
+2026-11-07,daily,NO,finn.no,real_estate_homes_new,,,listings,17293,listings,0,estimate:E21,gap_estimates.py: straight line between the clean days either side
+2026-11-08,daily,NO,finn.no,real_estate_homes_new,,,listings,17286,listings,0,estimate:E21,gap_estimates.py: straight line between the clean days either side
+2026-11-09,daily,NO,finn.no,real_estate_homes_new,,,listings,17280,listings,0,estimate:E21,gap_estimates.py: straight line between the clean days either side
+2026-11-10,daily,NO,finn.no,real_estate_homes_new,,,listings,17273,listings,0,estimate:E21,gap_estimates.py: straight line between the clean days either side
+2026-11-11,daily,NO,finn.no,real_estate_homes_new,,,listings,17266,listings,0,estimate:E21,gap_estimates.py: straight line between the clean days either side
+2026-11-12,daily,NO,finn.no,real_estate_homes_new,,,listings,17260,listings,0,estimate:E21,gap_estimates.py: straight line between the clean days either side
+2026-11-13,daily,NO,finn.no,real_estate_homes_new,,,listings,17253,listings,0,estimate:E21,gap_estimates.py: straight line between the clean days either side
+2026-11-14,daily,NO,finn.no,real_estate_homes_new,,,listings,17247,listings,0,estimate:E21,gap_estimates.py: straight line between the clean days either side
+2026-11-15,daily,NO,finn.no,real_estate_homes_new,,,listings,17240,listings,0,estimate:E21,gap_estimates.py: straight line between the clean days either side
+2026-11-16,daily,NO,finn.no,real_estate_homes_new,,,listings,17234,listings,0,estimate:E21,gap_estimates.py: straight line between the clean days either side
+2026-11-02,daily,NO,finn.no,real_estate_homes_new,,,new_listings,203,listings,0,estimate:E21,"gap_estimates.py: mean of the same weekday, clean days 28 before and 14 after the gap"
+2026-11-03,daily,NO,finn.no,real_estate_homes_new,,,new_listings,330,listings,0,estimate:E21,"gap_estimates.py: mean of the same weekday, clean days 28 before and 14 after the gap"
+2026-11-04,daily,NO,finn.no,real_estate_homes_new,,,new_listings,218,listings,0,estimate:E21,"gap_estimates.py: mean of the same weekday, clean days 28 before and 14 after the gap"
+2026-11-05,daily,NO,finn.no,real_estate_homes_new,,,new_listings,190,listings,0,estimate:E21,"gap_estimates.py: mean of the same weekday, clean days 28 before and 14 after the gap"
+2026-11-06,daily,NO,finn.no,real_estate_homes_new,,,new_listings,322,listings,0,estimate:E21,"gap_estimates.py: mean of the same weekday, clean days 28 before and 14 after the gap"
+2026-11-07,daily,NO,finn.no,real_estate_homes_new,,,new_listings,142,listings,0,estimate:E21,"gap_estimates.py: mean of the same weekday, clean days 28 before and 14 after the gap"
+2026-11-08,daily,NO,finn.no,real_estate_homes_new,,,new_listings,135,listings,0,estimate:E21,"gap_estimates.py: mean of the same weekday, clean days 28 before and 14 after the gap"
+2026-11-09,daily,NO,finn.no,real_estate_homes_new,,,new_listings,203,listings,0,estimate:E21,"gap_estimates.py: mean of the same weekday, clean days 28 before and 14 after the gap"
+2026-11-10,daily,NO,finn.no,real_estate_homes_new,,,new_listings,330,listings,0,estimate:E21,"gap_estimates.py: mean of the same weekday, clean days 28 before and 14 after the gap"
+2026-11-11,daily,NO,finn.no,real_estate_homes_new,,,new_listings,218,listings,0,estimate:E21,"gap_estimates.py: mean of the same weekday, clean days 28 before and 14 after the gap"
+2026-11-12,daily,NO,finn.no,real_estate_homes_new,,,new_listings,190,listings,0,estimate:E21,"gap_estimates.py: mean of the same weekday, clean days 28 before and 14 after the gap"
+2026-11-13,daily,NO,finn.no,real_estate_homes_new,,,new_listings,322,listings,0,estimate:E21,"gap_estimates.py: mean of the same weekday, clean days 28 before and 14 after the gap"
+2026-11-14,daily,NO,finn.no,real_estate_homes_new,,,new_listings,142,listings,0,estimate:E21,"gap_estimates.py: mean of the same weekday, clean days 28 before and 14 after the gap"
+2026-11-15,daily,NO,finn.no,real_estate_homes_new,,,new_listings,135,listings,0,estimate:E21,"gap_estimates.py: mean of the same weekday, clean days 28 before and 14 after the gap"
+2026-11-16,daily,NO,finn.no,real_estate_homes_new,,,new_listings,203,listings,0,estimate:E21,"gap_estimates.py: mean of the same weekday, clean days 28 before and 14 after the gap"
+2026-11-02,daily,NO,finn.no,real_estate_other,,,listings,26157,listings,0,estimate:E21,gap_estimates.py: straight line between the clean days either side
+2026-11-03,daily,NO,finn.no,real_estate_other,,,listings,26165,listings,0,estimate:E21,gap_estimates.py: straight line between the clean days either side
+2026-11-04,daily,NO,finn.no,real_estate_other,,,listings,26173,listings,0,estimate:E21,gap_estimates.py: straight line between the clean days either side
+2026-11-05,daily,NO,finn.no,real_estate_other,,,listings,26181,listings,0,estimate:E21,gap_estimates.py: straight line between the clean days either side
+2026-11-06,daily,NO,finn.no,real_estate_other,,,listings,26189,listings,0,estimate:E21,gap_estimates.py: straight line between the clean days either side
+2026-11-07,daily,NO,finn.no,real_estate_other,,,listings,26197,listings,0,estimate:E21,gap_estimates.py: straight line between the clean days either side
+2026-11-08,daily,NO,finn.no,real_estate_other,,,listings,26205,listings,0,estimate:E21,gap_estimates.py: straight line between the clean days either side
+2026-11-09,daily,NO,finn.no,real_estate_other,,,listings,26212,listings,0,estimate:E21,gap_estimates.py: straight line between the clean days either side
+2026-11-10,daily,NO,finn.no,real_estate_other,,,listings,26220,listings,0,estimate:E21,gap_estimates.py: straight line between the clean days either side
+2026-11-11,daily,NO,finn.no,real_estate_other,,,listings,26228,listings,0,estimate:E21,gap_estimates.py: straight line between the clean days either side
+2026-11-12,daily,NO,finn.no,real_estate_other,,,listings,26236,listings,0,estimate:E21,gap_estimates.py: straight line between the clean days either side
+2026-11-13,daily,NO,finn.no,real_estate_other,,,listings,26244,listings,0,estimate:E21,gap_estimates.py: straight line between the clean days either side
+2026-11-14,daily,NO,finn.no,real_estate_other,,,listings,26252,listings,0,estimate:E21,gap_estimates.py: straight line between the clean days either side
+2026-11-15,daily,NO,finn.no,real_estate_other,,,listings,26260,listings,0,estimate:E21,gap_estimates.py: straight line between the clean days either side
+2026-11-16,daily,NO,finn.no,real_estate_other,,,listings,26268,listings,0,estimate:E21,gap_estimates.py: straight line between the clean days either side
+2026-11-02,daily,NO,finn.no,real_estate_other,,,new_listings,544,listings,0,estimate:E21,"gap_estimates.py: mean of the same weekday, clean days 28 before and 14 after the gap"
+2026-11-03,daily,NO,finn.no,real_estate_other,,,new_listings,533,listings,0,estimate:E21,"gap_estimates.py: mean of the same weekday, clean days 28 before and 14 after the gap"
+2026-11-04,daily,NO,finn.no,real_estate_other,,,new_listings,483,listings,0,estimate:E21,"gap_estimates.py: mean of the same weekday, clean days 28 before and 14 after the gap"
+2026-11-05,daily,NO,finn.no,real_estate_other,,,new_listings,462,listings,0,estimate:E21,"gap_estimates.py: mean of the same weekday, clean days 28 before and 14 after the gap"
+2026-11-06,daily,NO,finn.no,real_estate_other,,,new_listings,449,listings,0,estimate:E21,"gap_estimates.py: mean of the same weekday, clean days 28 before and 14 after the gap"
+2026-11-07,daily,NO,finn.no,real_estate_other,,,new_listings,294,listings,0,estimate:E21,"gap_estimates.py: mean of the same weekday, clean days 28 before and 14 after the gap"
+2026-11-08,daily,NO,finn.no,real_estate_other,,,new_listings,422,listings,0,estimate:E21,"gap_estimates.py: mean of the same weekday, clean days 28 before and 14 after the gap"
+2026-11-09,daily,NO,finn.no,real_estate_other,,,new_listings,544,listings,0,estimate:E21,"gap_estimates.py: mean of the same weekday, clean days 28 before and 14 after the gap"
+2026-11-10,daily,NO,finn.no,real_estate_other,,,new_listings,533,listings,0,estimate:E21,"gap_estimates.py: mean of the same weekday, clean days 28 before and 14 after the gap"
+2026-11-11,daily,NO,finn.no,real_estate_other,,,new_listings,483,listings,0,estimate:E21,"gap_estimates.py: mean of the same weekday, clean days 28 before and 14 after the gap"
+2026-11-12,daily,NO,finn.no,real_estate_other,,,new_listings,462,listings,0,estimate:E21,"gap_estimates.py: mean of the same weekday, clean days 28 before and 14 after the gap"
+2026-11-13,daily,NO,finn.no,real_estate_other,,,new_listings,449,listings,0,estimate:E21,"gap_estimates.py: mean of the same weekday, clean days 28 before and 14 after the gap"
+2026-11-14,daily,NO,finn.no,real_estate_other,,,new_listings,294,listings,0,estimate:E21,"gap_estimates.py: mean of the same weekday, clean days 28 before and 14 after the gap"
+2026-11-15,daily,NO,finn.no,real_estate_other,,,new_listings,422,listings,0,estimate:E21,"gap_estimates.py: mean of the same weekday, clean days 28 before and 14 after the gap"
+2026-11-16,daily,NO,finn.no,real_estate_other,,,new_listings,544,listings,0,estimate:E21,"gap_estimates.py: mean of the same weekday, clean days 28 before and 14 after the gap"
